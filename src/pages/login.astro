@@ -1,0 +1,61 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import LoginForm from '../components/auth/LoginForm';
+import { sanitizeRedirectPath } from '../lib/authTypes';
+
+const nextPath = sanitizeRedirectPath(Astro.url.searchParams.get('next'), '/account');
+
+if (Astro.locals.user) {
+  return Astro.redirect(nextPath, 302);
+}
+
+const verifiedParam = Astro.url.searchParams.get('verified');
+const resetParam = Astro.url.searchParams.get('reset');
+const errorParam = Astro.url.searchParams.get('error');
+
+const initialNotice =
+  verifiedParam === '1'
+    ? 'Email verified. Sign in below to open your account.'
+    : resetParam === 'success'
+      ? 'Password reset complete. Sign in with your new password.'
+      : null;
+
+const initialError =
+  errorParam === 'invalid_token'
+    ? 'Verification or magic link expired. Request a new link below.'
+    : errorParam === 'oauth_failed'
+      ? 'External sign-in could not be completed. Please try again.'
+      : null;
+---
+
+<BaseLayout
+  title="Log In"
+  description="Log in to your KINETRA. athlete, coach, club admin, or scout account."
+  noIndex
+>
+  <section class="bg-canvas py-ds-section">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <div class="mx-auto w-full max-w-[500px]">
+        <SectionHeader
+          as="h1"
+          clock="48:00"
+          label="AUTH / LOG IN"
+          title="Log in to KINETRA."
+          subtitle="Access your athlete data wallet, synced kit status, and coach dashboards."
+        />
+      </div>
+
+      <LoginForm
+        client:load
+        authMode={Astro.locals.authMode}
+        csrfToken={Astro.locals.csrfToken}
+        nextPath={nextPath}
+        initialNotice={initialNotice}
+        initialError={initialError}
+      />
+    </div>
+  </section>
+</BaseLayout>

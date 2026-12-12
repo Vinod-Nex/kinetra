@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Card from '../components/ui/Card.astro';
+import DraftLawyerBanner from '../components/ui/DraftLawyerBanner.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Badge from '../components/ui/Badge.astro';
+import { SITE_CONFIG, COMPLIANCE_COPY } from '../lib/brand';
+
+const LAST_UPDATED = '2026-12-10';
+
+const cookieDetails = [
+  {
+    category: 'Essential (always on)',
+    description: 'Required for the website and platform to function. Cannot be disabled.',
+    cookies: [
+      { name: 'session', purpose: 'Authentication session (Supabase)', expiry: 'Session / 1 year (remember me)' },
+      { name: 'csrf_token', purpose: 'Cross-site request forgery protection', expiry: 'Session' },
+      { name: 'cart', purpose: 'Shopping cart state', expiry: '30 days' },
+      { name: 'kinetra_cookie_consent', purpose: 'Stores your cookie preferences', expiry: '1 year' },
+    ],
+  },
+  {
+    category: 'Analytics (opt-in)',
+    description: 'Cloudflare Web Analytics — aggregated, non-personal metrics. No cookies set. No personal data collected. Respects Do Not Track.',
+    cookies: [
+      { name: 'cf_beacon (none)', purpose: 'Page views, referrers, device type (aggregated)', expiry: 'N/A — no cookie' },
+    ],
+  },
+  {
+    category: 'Marketing (opt-in, future)',
+    description: 'Not currently active. Reserved for future personalized advertising and campaign measurement (e.g., Meta Pixel, Google Ads). Will require explicit consent.',
+    cookies: [
+      { name: '_fbp (planned)', purpose: 'Meta Pixel — conversion tracking', expiry: '90 days' },
+      { name: '_ga (planned)', purpose: 'Google Ads — conversion tracking', expiry: '90 days' },
+    ],
+  },
+];
+
+const howToManage = `
+  <h3 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-md">How to manage cookies</h3>
+  <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-md">
+    <li><strong>Preferences button:</strong> Click "Cookie preferences" in the footer or banner anytime to change settings.</li>
+    <li><strong>Browser settings:</strong> Most browsers let you block/delete cookies. Blocking essential cookies will break login and cart.</li>
+    <li><strong>Do Not Track:</strong> Cloudflare Web Analytics respects the DNT header automatically.</li>
+    <li><strong>Clear all:</strong> Clear site data for kinetra.sport in your browser settings to reset consent.</li>
+  </ul>
+`;
+
+---
+
+<BaseLayout
+  title="Cookie Policy"
+  description="Essential session cookies and privacy-first defaults for KINETRA. Cloudflare Web Analytics (no personal data, no cookies). Opt-in analytics and marketing preferences."
+  ogImage="/og-kinetra.svg"
+>
+  <div class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl max-w-3xl">
+      <Breadcrumb currentPath="/cookies" />
+      <DraftLawyerBanner />
+
+      <div class="flex flex-wrap items-center justify-between gap-ds-sm rounded-md border border-hairline bg-canvas-soft p-ds-md">
+        <p class="m-0 text-body-sm font-medium text-ink">
+          Only essential cookies are enabled by default. Update optional preferences anytime.
+        </p>
+        <button
+          type="button"
+          data-open-cookie-prefs
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-primary px-ds-lg py-2 text-body-sm font-semibold text-on-primary hover:bg-primary-hover cursor-pointer"
+        >
+          Manage cookie preferences
+        </button>
+      </div>
+
+<!-- Hero -->
+      <SectionHeader
+        clock="00:00"
+        label="LEGAL / COOKIES"
+        title="Cookie Policy"
+        subtitle="Essential cookies for authentication, session, and cart. Cloudflare Web Analytics collects no personal data and uses no cookies. Opt-in preferences for analytics and marketing."
+        as="h1"
+      />
+
+      <p class="font-mono text-eyebrow font-semibold text-primary m-0 mb-ds-lg">Last updated: {LAST_UPDATED}</p>
+
+      <!-- Summary -->
+      <Card variant="pastel-blue" radius="xl" padding="section">
+        <h2 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-md">At a glance</h2>
+        <div class="grid gap-ds-md sm:grid-cols-3">
+          <div class="flex flex-col items-center text-center p-ds-md rounded-lg bg-canvas/50">
+            <Badge variant="pilot" label="Essential" class="mb-ds-sm" />
+            <p class="font-semibold text-ink m-0 mb-ds-xs">Always on</p>
+            <p class="text-body-sm text-ink/85 m-0">Auth, session, cart, security</p>
+          </div>
+          <div class="flex flex-col items-center text-center p-ds-md rounded-lg bg-canvas/50">
+            <Badge variant="coming-soon" label="Analytics" class="mb-ds-sm" />
+            <p class="font-semibold text-ink m-0 mb-ds-xs">Opt-in</p>
+            <p class="text-body-sm text-ink/85 m-0">Cloudflare Web Analytics (no cookies)</p>
+          </div>
+          <div class="flex flex-col items-center text-center p-ds-md rounded-lg bg-canvas/50">
+            <Badge variant="coming-soon" label="Marketing" class="mb-ds-sm" />
+            <p class="font-semibold text-ink m-0 mb-ds-xs">Opt-in (future)</p>
+            <p class="text-body-sm text-ink/85 m-0">Not currently active</p>
+          </div>
+        </div>
+      </Card>
+
+      <!-- Detailed Cookie Table -->
+      <section aria-labelledby="details-heading">
+        <h2 id="details-heading" class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-lg">Cookie details</h2>
+        <div class="space-y-ds-lg">
+          {cookieDetails.map((group) => (
+            <Card variant="paper" radius="lg" padding="xl" class="border-hairline">
+              <div class="flex items-start justify-between gap-ds-md mb-ds-md">
+                <h3 class="font-display text-heading-md font-bold text-ink m-0 flex-1">{group.category}</h3>
+              </div>
+              <p class="text-body-sm text-ink/85 m-0 mb-ds-md">{group.description}</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-body-sm">
+                  <thead>
+                    <tr class="border-b border-hairline">
+                      <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs pr-ds-lg">Cookie / Identifier</th>
+                      <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs pr-ds-lg">Purpose</th>
+                      <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs">Expiry</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-hairline">
+                    {group.cookies.map((cookie) => (
+                      <tr>
+                        <td class="py-ds-sm pr-ds-lg font-mono text-ink">{cookie.name}</td>
+                        <td class="py-ds-sm pr-ds-lg text-ink/85">{cookie.purpose}</td>
+                        <td class="py-ds-sm text-ink/85">{cookie.expiry}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <!-- How to Manage -->
+      <section aria-labelledby="manage-heading" class="prose prose-ink max-w-none" set:html={howToManage} />
+
+      <!-- Cloudflare Web Analytics Note -->
+      <Card variant="elevated" radius="lg" padding="xl" class="border-hairline bg-blue-soft border-primary/30">
+        <h3 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-sm flex items-center gap-ds-sm">
+          <span aria-hidden="true">🛡️</span>
+          Cloudflare Web Analytics — privacy-first by design
+        </h3>
+        <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+          <li>No cookies, no localStorage, no fingerprinting</li>
+          <li>No personal data collected (no IP addresses stored)</li>
+          <li>Aggregated metrics only: page views, referrers, device type, country</li>
+          <li>Respects Do Not Track (DNT) header automatically</li>
+          <li>Hosted in EU, GDPR-compliant</li>
+          <li>No consent required under ePrivacy Directive</li>
+        </ul>
+      </Card>
+
+      <!-- Compliance Footer Note -->
+      <div class="rounded-md bg-canvas-soft p-ds-lg border border-hairline mt-ds-xl">
+        <div class="grid gap-ds-sm text-caption text-ink/80">
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Student start-up project:</strong> {COMPLIANCE_COPY.studentProjectNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Important notice:</strong> {COMPLIANCE_COPY.nonMedicalNotice} {COMPLIANCE_COPY.privacyNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Last updated:</strong> {LAST_UPDATED}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize cookie consent on this page
+    import { initCookieConsent, openCookiePreferences } from '../components/CookieConsent.ts';
+    
+    // Expose openCookiePreferences globally for footer link
+    (window as any).openCookiePreferences = openCookiePreferences;
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCookieConsent);
+    } else {
+      initCookieConsent();
+    }
+  </script>
+</BaseLayout>

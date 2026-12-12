@@ -1,11 +1,90 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AudienceSection from '../components/sections/AudienceSection.astro';
+import FullTimeClosing from '../components/sections/FullTimeClosing.astro';
+import HomeHero from '../components/sections/HomeHero.astro';
+import IdeaSteps from '../components/sections/IdeaSteps.astro';
+import KitTeaser from '../components/sections/KitTeaser.astro';
+import PilotSignupSection from '../components/sections/PilotSignupSection.astro';
+import PlatformFlow from '../components/sections/PlatformFlow.astro';
+import RoadmapSection from '../components/sections/RoadmapSection.astro';
+import TrustSection from '../components/sections/TrustSection.astro';
+import WhyWeWinSection from '../components/sections/WhyWeWinSection.astro';
+import { SITE_CONFIG } from '../lib/brand';
+import { buildWebSiteJsonLd } from '../lib/seo';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const webSiteJsonLd = buildWebSiteJsonLd(Astro.site?.toString() || SITE_CONFIG.siteUrl);
+const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="KINETRA. — AI Performance Vest & First-Person Game Replay"
+  description="KINETRA is an AI performance vest with a first-person camera. It fuses body data and the player's own view of the game into one replay. Workload and injury-risk insights, not medical advice."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(webSiteJsonLd)} />
+    <script is:inline>
+      if (
+        typeof window !== 'undefined' &&
+        'IntersectionObserver' in window &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        document.documentElement.classList.add('js-reveal');
+      }
+    </script>
+  </Fragment>
+
+  <HomeHero />
+  <IdeaSteps />
+  <KitTeaser />
+  <AudienceSection />
+  <PlatformFlow />
+  <TrustSection />
+  <RoadmapSection />
+  <WhyWeWinSection />
+  <script is:inline define:vars={{ turnstileSiteKey }}>
+    window.__KINETRA_TURNSTILE_KEY = turnstileSiteKey || '';
+  </script>
+  <PilotSignupSection />
+  <FullTimeClosing />
+</BaseLayout>
+
+<script>
+  const setupScrollReveal = () => {
+    const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (!targets.length) return;
+
+    if (
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      targets.forEach((el) => {
+        el.dataset.reveal = 'visible';
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset.reveal = 'visible';
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' },
+    );
+
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.dataset.reveal = 'visible';
+      } else {
+        observer.observe(el);
+      }
+    });
+  };
+
+  setupScrollReveal();
+</script>

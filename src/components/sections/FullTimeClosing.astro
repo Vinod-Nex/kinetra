@@ -1,0 +1,28 @@
+---
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import { SITE_CONFIG } from '../../lib/brand';
+---
+
+<section aria-labelledby="full-time-heading" class="bg-canvas py-ds-section sm:py-16">
+  <div class="container-kinetra">
+    <Card variant="pastel-blue" radius="xl" padding="section" class="text-center">
+      <div class="mx-auto flex max-w-3xl flex-col items-center gap-ds-lg">
+        <SectionHeader
+          headingId="full-time-heading"
+          clock="90:00"
+          label="FULL TIME"
+          title={SITE_CONFIG.tagline}
+          subtitle="First-person replay and body telemetry, owned by the athlete and ready for the next session."
+          align="center"
+        />
+
+        <div class="flex flex-wrap justify-center gap-ds-sm">
+          <Button href="/pilot" variant="primary">Join the pilot</Button>
+          <Button href="/kit" variant="secondary">Explore the kit</Button>
+        </div>
+      </div>
+    </Card>
+  </div>
+</section>

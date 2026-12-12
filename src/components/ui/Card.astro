@@ -1,0 +1,53 @@
+---
+export interface Props {
+  variant?:
+    | 'paper'
+    | 'soft'
+    | 'elevated'
+    | 'pastel-purple'
+    | 'pastel-blue'
+    | 'blue-band'
+    | 'blue-nested'
+    | 'dark-band'
+    | 'dark-overlay';
+  radius?: 'sm' | 'md' | 'lg' | 'xl';
+  padding?: 'md' | 'xl' | 'section';
+  class?: string;
+}
+
+const {
+  variant = 'paper',
+  radius = 'md',
+  padding = 'xl',
+  class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  paper: 'bg-canvas border border-hairline text-ink',
+  soft: 'bg-canvas-soft border border-hairline text-ink',
+  elevated: 'bg-surface border border-hairline text-ink shadow-card',
+  'pastel-purple': 'bg-accent-purple-soft text-ink',
+  'pastel-blue': 'bg-blue-soft text-ink',
+  'blue-band': 'bg-primary text-on-primary',
+  'blue-nested': 'bg-blue-light/25 border border-blue-light/60 text-on-primary',
+  'dark-band': 'bg-surface-dark text-on-dark',
+  'dark-overlay': 'bg-surface-overlay text-on-dark',
+};
+
+const radiusClasses = {
+  sm: 'rounded-sm',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  xl: 'rounded-xl',
+}[radius];
+
+const paddingClasses = {
+  md: 'p-ds-md',
+  xl: 'p-ds-xl',
+  section: 'p-ds-xl sm:p-ds-section',
+}[padding];
+---
+
+<div class={`${variantClasses[variant]} ${radiusClasses} ${paddingClasses} ${className}`.trim()}>
+  <slot />
+</div>

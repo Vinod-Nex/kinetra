@@ -1,0 +1,118 @@
+---
+import { COMPLIANCE_COPY, FOOTER_COLUMNS, SITE_CONFIG, SOCIAL_LINKS } from '../lib/brand';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer aria-label="Site footer" class="border-t border-hairline bg-canvas pt-ds-section pb-ds-xxl">
+  <div class="container-kinetra flex flex-col gap-ds-xxl">
+    <div class="grid grid-cols-1 gap-ds-xxl lg:grid-cols-12">
+      <div class="flex flex-col gap-ds-md lg:col-span-4">
+        <a
+          href="/"
+          class="inline-flex w-fit items-center font-display text-[1.5rem] font-extrabold tracking-tight text-ink no-underline"
+        >
+          KINETRA<span class="text-primary">.</span>
+        </a>
+        <p class="m-0 max-w-sm text-body-sm text-ink/80">
+          {SITE_CONFIG.tagline}
+        </p>
+
+        <div class="mt-ds-xs flex flex-wrap items-center gap-ds-xs">
+          {
+            SOCIAL_LINKS.map((social) => (
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${social.name} (${social.handle})`}
+                class="inline-flex min-h-[44px] items-center gap-ds-xs rounded-full border border-hairline bg-canvas px-ds-md py-ds-xs text-caption font-semibold text-ink shadow-pill no-underline transition hover:bg-canvas-soft hover:text-primary motion-reduce:transition-none"
+              >
+                {social.name === 'Instagram' && (
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.5" cy="6.5" r="1"></circle>
+                  </svg>
+                )}
+                {social.name === 'TikTok' && (
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                  </svg>
+                )}
+                {social.name === 'YouTube' && (
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+                    <polygon points="10,9 15,12 10,15" fill="currentColor"></polygon>
+                  </svg>
+                )}
+                {social.name === 'LinkedIn' && (
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="4"></rect>
+                    <path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"></path>
+                  </svg>
+                )}
+                <span>{social.name}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-ds-xl sm:grid-cols-4 lg:col-span-8">
+        {
+          FOOTER_COLUMNS.map((col) => (
+            <div class="flex flex-col gap-ds-sm">
+              <h2 class="m-0 font-mono text-eyebrow font-bold uppercase tracking-wider text-ink">
+                {col.heading}
+              </h2>
+              <ul class="m-0 flex list-none flex-col gap-ds-xxs p-0">
+                {col.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="inline-flex min-h-[36px] items-center text-body-sm text-ink/75 no-underline transition-colors hover:text-primary motion-reduce:transition-none"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+                {col.heading === 'Legal' && (
+                  <li>
+                    <button
+                      type="button"
+                      data-open-cookie-prefs
+                      class="inline-flex min-h-[36px] items-center bg-transparent border-0 p-0 text-left text-body-sm text-ink/75 hover:text-primary cursor-pointer"
+                    >
+                      Cookie preferences
+                    </button>
+                  </li>
+                )}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="rounded-md bg-canvas-soft p-ds-lg">
+      <div class="grid grid-cols-1 gap-ds-sm text-caption text-ink/80 md:grid-cols-2">
+        <p class="m-0">
+          <strong class="font-semibold text-ink">Student start-up project:</strong> {COMPLIANCE_COPY.studentProjectNotice}
+        </p>
+        <p class="m-0">
+          <strong class="font-semibold text-ink">Important notice:</strong> {COMPLIANCE_COPY.nonMedicalNotice} {COMPLIANCE_COPY.privacyNotice}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-start justify-between gap-ds-sm border-t border-hairline pt-ds-md text-caption text-ink/75 sm:flex-row sm:items-center">
+      <p class="m-0">
+        &copy; {currentYear} {SITE_CONFIG.brandName} All rights reserved.
+      </p>
+      <p class="m-0 font-mono text-caption uppercase tracking-wider">
+        <span class="font-bold text-primary">90:00</span> / FULL TIME
+      </p>
+    </div>
+  </div>
+</footer>

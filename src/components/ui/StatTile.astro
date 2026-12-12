@@ -1,0 +1,39 @@
+---
+import Badge from './Badge.astro';
+
+export interface Props {
+  value: string;
+  unit?: string;
+  label: string;
+  illustrative?: boolean;
+  note?: string;
+  class?: string;
+}
+
+const {
+  value,
+  unit,
+  label,
+  illustrative = true,
+  note,
+  class: className = '',
+} = Astro.props;
+---
+
+<div
+  class={`flex flex-col justify-between gap-ds-sm rounded-sm bg-canvas border border-hairline p-ds-xl ${className}`.trim()}
+>
+  <div class="flex items-center justify-between gap-ds-xs">
+    <span class="font-mono text-eyebrow uppercase tracking-wider text-ink/75">{label}</span>
+    {illustrative && <Badge variant="illustrative" label="Illustrative" />}
+  </div>
+
+  <div class="flex items-baseline gap-ds-xs font-mono">
+    <span class="text-[2rem] sm:text-[2.5rem] font-bold leading-none text-ink tabular-nums">
+      {value}
+    </span>
+    {unit && <span class="text-body-sm font-semibold text-primary">{unit}</span>}
+  </div>
+
+  {note && <p class="m-0 text-caption text-ink/75">{note}</p>}
+</div>

@@ -1,0 +1,123 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MatchClockBar from '../components/MatchClockBar.astro';
+import { SITE_CONFIG } from '../lib/brand';
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonicalUrl,
+  buildOrganizationJsonLd,
+  generateBreadcrumbs,
+  resolvePageOgImage,
+  type SeoMetaProps,
+} from '../lib/seo';
+
+export interface Props extends SeoMetaProps {}
+
+const {
+  title,
+  description = SITE_CONFIG.defaultDescription,
+  canonicalPath = Astro.url.pathname,
+  ogImage,
+  ogType = 'website',
+  noIndex = false,
+} = Astro.props;
+
+const resolvedOgImage = ogImage && ogImage !== '/og-kinetra.svg'
+  ? ogImage
+  : resolvePageOgImage(Astro.url.pathname);
+
+const pageTitle = title
+  ? title.includes(SITE_CONFIG.brandName)
+    ? title
+    : `${title} — ${SITE_CONFIG.brandName}`
+  : SITE_CONFIG.defaultTitle;
+
+const canonicalUrl = buildCanonicalUrl(canonicalPath, Astro.site);
+const ogImageUrl = buildCanonicalUrl(resolvedOgImage, Astro.site);
+const siteBase = Astro.site?.toString() || SITE_CONFIG.siteUrl;
+const organizationJsonLd = buildOrganizationJsonLd(siteBase);
+const isRoot = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const breadcrumbJsonLd = !isRoot
+  ? buildBreadcrumbJsonLd(generateBreadcrumbs(Astro.url.pathname), siteBase)
+  : null;
+
+// Cloudflare Web Analytics token from env (optional; privacy-first, no cookies needed)
+const CF_ANALYTICS_TOKEN =
+  import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? import.meta.env.CF_ANALYTICS_TOKEN;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content={SITE_CONFIG.themeColor} />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:locale" content={SITE_CONFIG.locale} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter / Social Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Organization & BreadcrumbList Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
+    {breadcrumbJsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+    )}
+    
+    <!-- Cloudflare Web Analytics (privacy-first, no cookies, no personal data) -->
+    {CF_ANALYTICS_TOKEN && (
+      <script
+        defer
+        data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+      ></script>
+    )}
+    
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col bg-canvas text-ink">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <MatchClockBar />
+    <Header
+      currentPath={Astro.url.pathname}
+      initialUser={Astro.locals?.user ?? undefined}
+      initialCsrfToken={Astro.locals?.csrfToken ?? undefined}
+    />
+    <main id="main-content" tabindex="-1" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    
+    <!-- Cookie Consent Initialization -->
+    <script>
+      import { initCookieConsent } from '../components/CookieConsent.ts';
+      initCookieConsent();
+    </script>
+  </body>
+</html>

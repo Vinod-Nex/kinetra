@@ -1,0 +1,296 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Card from '../components/ui/Card.astro';
+import DraftLawyerBanner from '../components/ui/DraftLawyerBanner.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Badge from '../components/ui/Badge.astro';
+import { SITE_CONFIG, COMPLIANCE_COPY } from '../lib/brand';
+
+const LAST_UPDATED = '2026-12-10';
+
+const termsSections = [
+  {
+    id: 'acceptance',
+    title: '1. Acceptance of terms',
+    content: `
+      <p class="m-0 mb-ds-md">By accessing or using the KINETRA. website (<strong>kinetra.sport</strong>), mobile application, web platform, or purchasing KINETRA. hardware, you agree to these Terms of Service ("Terms"). If you do not agree, do not use our services.</p>
+      <p class="m-0">These Terms form a binding legal agreement between you ("you", "your", "athlete", "user") and KINETRA Student Start-up Project ("KINETRA.", "we", "us", "our").</p>
+    `,
+  },
+  {
+    id: 'services',
+    title: '2. Description of services',
+    content: `
+      <p class="m-0 mb-ds-md">KINETRA. provides:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li><strong>Hardware:</strong> AI performance vest with chest camera, back sensor pod, charger, and carry accessories (the "Kit")</li>
+        <li><strong>Mobile App:</strong> Live Bluetooth metrics, Wi-Fi video transfer, synced replay, personal AI coaching feedback</li>
+        <li><strong>Web Platform:</strong> Dashboards for coaches, teams, and scouts with athlete-controlled data permissions</li>
+        <li><strong>Pilot Program:</strong> Limited 2027 build-and-pilot access for selected clubs, coaches, and universities</li>
+      </ul>
+      <p class="m-0 mb-ds-md"><strong>No subscription.</strong> The EUR 799 kit price (planned, incl. VAT) includes hardware, app, platform, and free software updates until the Gen 1 model generation leaves support (Gen 2 planned 2032).</p>
+      <div class="rounded-lg bg-blue-soft p-ds-md">
+        <p class="m-0 text-body-sm text-primary"><strong>Student start-up status:</strong> ${COMPLIANCE_COPY.studentProjectNotice}</p>
+      </div>
+    `,
+  },
+  {
+    id: 'eligibility',
+    title: '3. Eligibility & accounts',
+    content: `
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+        <li>You must be at least 16 years old (or age of digital consent in your jurisdiction) to create an account.</li>
+        <li>Minors require verified guardian consent — see <a href="/privacy#minors" class="text-primary underline hover:no-underline">Privacy Policy §7</a>.</li>
+        <li>You are responsible for maintaining account credentials and all activity under your account.</li>
+        <li>One account per natural person. Club/team accounts use shared access via athlete-controlled sharing, not shared credentials.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'pilot',
+    title: '4. 2027 Pilot program',
+    content: `
+      <p class="m-0 mb-ds-md">The 2027 pilot is a limited validation program. Key terms:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Registration expresses interest — <strong>does not guarantee a place</strong>.</li>
+        <li>Places limited to 5 pilot clubs + university partners.</li>
+        <li>Pilot participants provide feedback, telemetry, and video for validation studies.</li>
+        <li>Pilot hardware is pre-production; specs may change before general availability.</li>
+        <li>No cost to pilot participants for hardware; return required if not proceeding to purchase.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'orders',
+    title: '5. Orders, pricing & payment (future)',
+    content: `
+      <p class="m-0 mb-ds-md">The shop is currently in <strong>preview mode</strong>. No paid orders are accepted yet. When live:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Prices in EUR, VAT-inclusive for EU customers.</li>
+        <li>Planned price: EUR 799 for complete Kit (subject to confirmation before launch).</li>
+        <li>Payment via Stripe (PCI DSS compliant). No card data stored on our servers.</li>
+        <li>Pre-order deposits (if any) are fully refundable until shipment.</li>
+        <li>Club logo add-on pricing confirmed before production.</li>
+      </ul>
+      <p class="m-0 text-body-sm text-ink/80">Final terms will be published and lawyer-reviewed before paid checkout goes live.</p>
+    `,
+  },
+  {
+    id: 'shipping',
+    title: '6. Shipping & delivery',
+    content: `
+      <p class="m-0 mb-ds-md">Planned shipping scope and timelines:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>EU first; other regions phased.</li>
+        <li>Expected first customer deliveries: 2028 (after 2027 pilot & testing).</li>
+        <li>Shipping costs and import duties (if any) stated at checkout.</li>
+        <li>Risk passes to you on delivery. Inspect within 48h; report damage via <a href="/support" class="text-primary underline hover:no-underline">Support</a>.</li>
+      </ul>
+      <p class="m-0 text-body-sm text-ink/80">Full policy: <a href="/shipping-returns" class="text-primary underline hover:no-underline">Shipping & Returns</a>.</p>
+    `,
+  },
+  {
+    id: 'warranty',
+    title: '7. Warranty & updates',
+    content: `
+      <p class="m-0 mb-ds-md">Hardware warranty and software update commitment:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li><strong>Hardware:</strong> 2-year limited warranty against defects in materials/workmanship (EU consumer law minimum). Details: <a href="/warranty" class="text-primary underline hover:no-underline">Warranty</a>.</li>
+        <li><strong>Software:</strong> Free firmware, app, and platform updates until Gen 1 leaves support (Gen 2 planned 2032).</li>
+        <li><strong>No planned obsolescence:</strong> Gen 1 data remains accessible and exportable after Gen 2 launch.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'data',
+    title: '8. Data & privacy',
+    content: `
+      <p class="m-0 mb-ds-md">Your data is governed by our <a href="/privacy" class="text-primary underline hover:no-underline">Privacy Policy</a>. Key principles:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>You own your video and biometric data — we are the processor.</li>
+        <li>Sharing is explicit, granular, and revocable (Data Wallet model).</li>
+        <li>GDPR-first with extra safeguards for minors.</li>
+        <li>No sale of athlete data. Ever.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'medical-disclaimer',
+    title: '9. No medical advice — critical disclaimer',
+    content: `
+      <div class="rounded-lg bg-accent-purple-soft border border-accent-purple/35 p-ds-lg mb-ds-md" role="alert">
+        <h3 class="font-display text-body-lg font-bold text-ink m-0 mb-ds-sm flex items-center gap-ds-sm">
+          <span aria-hidden="true">⚠️</span>
+          KINETRA. is not a medical device.
+        </h3>
+        <p class="text-body-sm text-ink/85 m-0 mb-ds-sm">
+          <strong>KINETRA. provides workload and injury-risk insights only — not medical advice, diagnosis, or injury prevention guarantees.</strong>
+        </p>
+        <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+          <li>Do not use KINETRA. data for medical decisions.</li>
+          <li>Consult qualified healthcare professionals for any health concerns.</li>
+          <li>Workload metrics are estimates based on sensor fusion algorithms — not clinical measurements.</li>
+          <li>No accuracy claim is made until 2027 pilot results are published and peer-reviewed.</li>
+          <li>CE marking (MDR 2017/745) and FIFA EPTS testing are planned — not yet obtained.</li>
+        </ul>
+      </div>
+    `,
+  },
+  {
+    id: 'ip',
+    title: '10. Intellectual property',
+    content: `
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+        <li>KINETRA. hardware, firmware, software, algorithms, and brand are our property (or licensed).</li>
+        <li>Your recordings and derived replays are yours — you grant us a license only to process them for the service.</li>
+        <li>No reverse engineering, decompilation, or extraction of proprietary algorithms.</li>
+        <li>Club logos uploaded for custom kits: you warrant rights; we use only for your order.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'conduct',
+    title: '11. Acceptable use',
+    content: `
+      <p class="m-0 mb-ds-md">You agree not to:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Share others' data without their explicit consent.</li>
+        <li>Use the Kit in sports/conditions it's not rated for (swimming, combat sports, extreme temps).</li>
+        <li>Attempt to access, modify, or disrupt the platform, APIs, or other users' data.</li>
+        <li>Use KINETRA. for illegal activities or in violation of sports governing body rules.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'liability',
+    title: '12. Limitation of liability',
+    content: `
+      <p class="m-0 mb-ds-md">To the maximum extent permitted by law:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>KINETRA. is provided "as is" and "as available" without warranties of any kind.</li>
+        <li>We are not liable for indirect, incidental, special, or consequential damages.</li>
+        <li>Total liability shall not exceed the amount you paid for the Kit (or EUR 799 if no payment).</li>
+        <li>This limitation does not apply to personal injury from defective products (consumer law) or fraud.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'termination',
+    title: '13. Termination',
+    content: `
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+        <li>You may close your account anytime — data deleted per <a href="/privacy#retention" class="text-primary underline hover:no-underline">retention policy</a>.</li>
+        <li>We may suspend/terminate for material breach, fraud, or legal requirement.</li>
+        <li>Pilot participation may be ended by either party with 14 days' notice.</li>
+        <li>Surviving clauses: IP, Liability, Data, Governing Law.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'governing-law',
+    title: '14. Governing law & disputes',
+    content: `
+      <p class="m-0 mb-ds-md">These Terms are governed by the laws of Ireland (EU).</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+        <li>Exclusive jurisdiction: Irish courts (or your local consumer court if you're an EU consumer).</li>
+        <li>We prefer good-faith resolution — contact us first at <a href="mailto:${SITE_CONFIG.contactEmail}" class="text-primary underline hover:no-underline">${SITE_CONFIG.contactEmail}</a>.</li>
+        <li>EU consumers may also use the <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:no-underline">ODR platform</a>.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'changes',
+    title: '15. Changes to these terms',
+    content: `
+      <p class="m-0 mb-ds-md">We may update these Terms. Material changes:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Notified via email and in-app 30 days before effective date.</li>
+        <li>Continued use after notice = acceptance.</li>
+        <li>You may terminate if you disagree.</li>
+      </ul>
+      <p class="m-0 text-body-sm text-ink/80">Last updated: ${LAST_UPDATED}</p>
+    `,
+  },
+  {
+    id: 'contact',
+    title: '16. Contact',
+    content: `
+      <div class="space-y-ds-sm">
+        <p class="m-0"><strong>KINETRA Student Start-up Project</strong></p>
+        <p class="m-0">Email: <a href="mailto:${SITE_CONFIG.contactEmail}" class="text-primary underline hover:no-underline">${SITE_CONFIG.contactEmail}</a></p>
+        <p class="m-0">Address: Unit placeholder, City placeholder, Country placeholder</p>
+        <p class="m-0 mt-ds-md">Response time: within 5 working days.</p>
+      </div>
+    `,
+  },
+];
+
+---
+
+<BaseLayout
+  title="Terms of Service"
+  description="Terms of use for the KINETRA. website, e-shop preview, web platform, and pilot program. Workload insights are not medical advice."
+  ogImage="/og-kinetra.svg"
+>
+  <div class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl max-w-4xl">
+      <Breadcrumb currentPath="/terms" />
+      <DraftLawyerBanner />
+
+<!-- Hero -->
+      <SectionHeader
+        clock="00:00"
+        label="LEGAL / TERMS"
+        title="Terms of Service"
+        subtitle="Terms governing the KINETRA. student start-up website, pilot program applications, and future e-shop orders. Workload insights are not medical advice."
+        as="h1"
+      />
+
+      <p class="font-mono text-eyebrow font-semibold text-primary m-0 mb-ds-lg">Last updated: {LAST_UPDATED}</p>
+
+      <!-- Table of Contents -->
+      <Card variant="paper" radius="lg" padding="xl" class="border-hairline">
+        <h2 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-md">Table of contents</h2>
+        <nav aria-label="Terms of service sections">
+          <ul class="list-none m-0 p-0 space-y-ds-xs columns-1 sm:columns-2 lg:columns-3">
+            {termsSections.map((section) => (
+              <li>
+                <a href={`#${section.id}`} class="text-body-sm text-primary no-underline hover:underline">
+                  {section.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Card>
+
+      <!-- Sections -->
+      <div class="space-y-ds-xxl">
+        {termsSections.map((section) => (
+          <section id={section.id} aria-labelledby={`${section.id}-heading`} class="scroll-mt-24">
+            <h2 id={`${section.id}-heading`} class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-lg">
+              {section.title}
+            </h2>
+            <div class="prose prose-ink max-w-none" set:html={section.content} />
+          </section>
+        ))}
+      </div>
+
+      <!-- Compliance Footer Note -->
+      <div class="rounded-md bg-canvas-soft p-ds-lg border border-hairline mt-ds-xl">
+        <div class="grid gap-ds-sm text-caption text-ink/80">
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Student start-up project:</strong> {COMPLIANCE_COPY.studentProjectNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Important notice:</strong> {COMPLIANCE_COPY.nonMedicalNotice} {COMPLIANCE_COPY.privacyNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Last updated:</strong> {LAST_UPDATED}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

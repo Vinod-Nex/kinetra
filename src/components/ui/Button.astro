@@ -1,0 +1,51 @@
+---
+export interface Props {
+  variant?: 'primary' | 'secondary' | 'dark' | 'ghost';
+  size?: 'md' | 'sm';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  disabled = false,
+  class: className = '',
+  ariaLabel,
+  ...rest
+} = Astro.props;
+
+const baseClasses =
+  'inline-flex items-center justify-center gap-ds-xs rounded-full font-semibold transition duration-150 motion-reduce:transition-none active:scale-[0.98] active:translate-y-px motion-reduce:active:transform-none disabled:bg-canvas-soft disabled:text-faint disabled:pointer-events-none cursor-pointer no-underline select-none whitespace-nowrap';
+
+const sizeClasses = {
+  md: 'min-h-[44px] px-ds-xl py-ds-sm text-[1rem] leading-[1.5] tracking-[0.16px]',
+  sm: 'min-h-[40px] px-ds-lg py-ds-xs text-[0.9rem] leading-none tracking-[0.144px]',
+}[size];
+
+const variantClasses = {
+  primary: 'bg-primary text-on-primary hover:bg-primary/92',
+  secondary: 'bg-canvas text-ink border border-hairline shadow-pill hover:bg-canvas-soft',
+  dark: 'bg-surface-dark text-on-dark hover:bg-surface-overlay',
+  ghost: 'bg-transparent text-ink hover:bg-canvas-soft',
+}[variant];
+
+const classes = `${baseClasses} ${sizeClasses} ${variantClasses} ${className}`.trim();
+---
+
+{
+  href ? (
+    <a href={href} class={classes} aria-label={ariaLabel} aria-disabled={disabled ? 'true' : undefined} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} disabled={disabled} aria-label={ariaLabel} {...rest}>
+      <slot />
+    </button>
+  )
+}

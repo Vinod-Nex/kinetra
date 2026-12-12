@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Card from '../components/ui/Card.astro';
+import DraftLawyerBanner from '../components/ui/DraftLawyerBanner.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Badge from '../components/ui/Badge.astro';
+import { SITE_CONFIG, COMPLIANCE_COPY } from '../lib/brand';
+
+const LAST_UPDATED = '2026-12-10';
+
+const shippingInfo = [
+  {
+    title: 'Where we ship (planned)',
+    content: `
+      <p class="m-0 mb-ds-md">Initial launch targets the European Union. Other regions phased based on demand and regulatory readiness.</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+        <li><strong>Phase 1 (2028):</strong> EU member states — VAT included, DDP (delivered duty paid) where feasible</li>
+        <li><strong>Phase 2 (2029+):</strong> UK, Switzerland, Norway, EEA</li>
+        <li><strong>Phase 3:</strong> North America, APAC — subject to CE/FDA/FCC and local regulations</li>
+      </ul>
+      <p class="mt-ds-md text-caption text-ink/80 m-0">Final country list confirmed before paid checkout goes live.</p>
+    `,
+  },
+  {
+    title: 'Shipping costs & timeline',
+    content: `
+      <p class="m-0 mb-ds-md">Exact rates confirmed at checkout. Indicative plan:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li><strong>Standard (EU):</strong> €15–25, 3–5 business days</li>
+        <li><strong>Express (EU):</strong> €30–45, 1–2 business days</li>
+        <li><strong>Free shipping threshold:</strong> To be determined (likely €500+)</li>
+      </ul>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-body-sm">
+          <thead>
+            <tr class="border-b border-hairline">
+              <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs pr-ds-lg">Stage</th>
+              <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs pr-ds-lg">Estimated</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            <tr><td class="py-ds-sm pr-ds-lg font-medium text-ink">Order confirmed → processing</td><td class="py-ds-sm text-ink/85">1–2 business days</td></tr>
+            <tr><td class="py-ds-sm pr-ds-lg font-medium text-ink">Processing → dispatched</td><td class="py-ds-sm text-ink/85">1 business day</td></tr>
+            <tr><td class="py-ds-sm pr-ds-lg font-medium text-ink">In transit (EU standard)</td><td class="py-ds-sm text-ink/85">3–5 business days</td></tr>
+            <tr><td class="py-ds-sm pr-ds-lg font-medium text-ink">In transit (EU express)</td><td class="py-ds-sm text-ink/85">1–2 business days</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-ds-md text-caption text-ink/80 m-0">Tracking provided on dispatch. Delays possible during peak periods or customs.</p>
+    `,
+  },
+  {
+    title: 'VAT & customs',
+    content: `
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+        <li>All displayed prices include EU VAT at the Irish rate (23%).</li>
+        <li>VAT may be adjusted at checkout based on your delivery country (EU OSS scheme).</li>
+        <li>Non-EU orders: import duties and taxes are your responsibility (DDU).</li>
+        <li>Business customers with valid EU VAT ID: reverse charge may apply (B2B).</li>
+      </ul>
+    `,
+  },
+];
+
+const returnsInfo = [
+  {
+    title: '14-day right of withdrawal (EU consumers)',
+    content: `
+      <p class="m-0 mb-ds-md">Under EU consumer law, you may cancel your order within <strong>14 calendar days</strong> of receiving the Kit, for any reason.</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Notify us via <a href="mailto:${SITE_CONFIG.contactEmail}" class="text-primary underline hover:no-underline">${SITE_CONFIG.contactEmail}</a> or the withdrawal form (provided with delivery).</li>
+        <li>Return the Kit in original condition, with all accessories and packaging.</li>
+        <li>We refund the full price paid (including standard shipping) within 14 days of receiving the return.</li>
+        <li>Return shipping cost: borne by you (unless item is faulty or not as described).</li>
+      </ul>
+    `,
+  },
+  {
+    title: 'Faulty or incorrect items',
+    content: `
+      <p class="m-0 mb-ds-md">If the Kit arrives damaged, defective, or incorrect:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Contact us within 48 hours of delivery with photos and description.</li>
+        <li>We cover return shipping and arrange replacement or full refund.</li>
+        <li>Your statutory rights under EU consumer law are unaffected.</li>
+      </ul>
+    `,
+  },
+  {
+    title: 'Pilot hardware returns',
+    content: `
+      <p class="m-0 mb-ds-md">2027 pilot participants return hardware at the end of the pilot if not proceeding to purchase:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Pre-paid return label provided.</li>
+        <li>No cost to pilot participants.</li>
+        <li>Condition expectations communicated at pilot start.</li>
+      </ul>
+    `,
+  },
+  {
+    title: 'Custom/Logo items',
+    content: `
+      <p class="m-0 mb-ds-md">Custom colourways and club logo add-ons are made to order and <strong>not eligible for standard withdrawal</strong> unless faulty. This will be clearly confirmed before you commit.</p>
+    `,
+  },
+];
+
+const processInfo = `
+  <h3 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-md">How to start a return</h3>
+  <ol class="list-decimal list-inside text-body-sm text-ink/85 m-0 space-y-ds-md">
+    <li>Email <a href="mailto:${SITE_CONFIG.contactEmail}" class="text-primary underline hover:no-underline">${SITE_CONFIG.contactEmail}</a> with order number, reason, and photos (if faulty).</li>
+    <li>We'll issue an RMA (Return Merchandise Authorization) and return label (if eligible).</li>
+    <li>Pack the Kit securely in original packaging with all accessories.</li>
+    <li>Drop off at designated carrier point. Keep proof of postage.</li>
+    <li>Refund processed within 14 days of our warehouse receiving the return.</li>
+  </ol>
+`;
+
+---
+
+<BaseLayout
+  title="Shipping & Returns"
+  description="Planned EU shipping, VAT-inclusive pricing, and returns policy for KINETRA. kits. 14-day EU withdrawal right, faulty item coverage, pilot hardware returns."
+  ogImage="/og-kinetra.svg"
+>
+  <div class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl max-w-3xl">
+      <Breadcrumb currentPath="/shipping-returns" />
+      <DraftLawyerBanner />
+
+<!-- Hero -->
+      <SectionHeader
+        clock="00:00"
+        label="SUPPORT / SHIPPING"
+        title="Shipping & Returns"
+        subtitle="Planned shipping windows, VAT-inclusive EUR 799 kit terms, and return policies ahead of the 2028 launch."
+        as="h1"
+      />
+
+      <p class="font-mono text-eyebrow font-semibold text-primary m-0 mb-ds-lg">Last updated: {LAST_UPDATED}</p>
+
+      <!-- Shipping Section -->
+      <section aria-labelledby="shipping-heading">
+        <h2 id="shipping-heading" class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-lg">Shipping</h2>
+        <div class="space-y-ds-xl">
+          {shippingInfo.map((item) => (
+            <Card variant="paper" radius="lg" padding="xl" class="border-hairline">
+              <h3 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-md">{item.title}</h3>
+              <div class="prose prose-ink max-w-none" set:html={item.content} />
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <!-- Returns Section -->
+      <section aria-labelledby="returns-heading" class="pt-ds-xl">
+        <h2 id="returns-heading" class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-lg">Returns & refunds</h2>
+        <div class="space-y-ds-xl">
+          {returnsInfo.map((item) => (
+            <Card variant="paper" radius="lg" padding="xl" class="border-hairline">
+              <h3 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-md">{item.title}</h3>
+              <div class="prose prose-ink max-w-none" set:html={item.content} />
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <!-- Process Section -->
+      <section aria-labelledby="process-heading" class="pt-ds-xl">
+        <div class="prose prose-ink max-w-none" set:html={processInfo} />
+      </section>
+
+      <!-- Compliance Footer Note -->
+      <div class="rounded-md bg-canvas-soft p-ds-lg border border-hairline mt-ds-xl">
+        <div class="grid gap-ds-sm text-caption text-ink/80">
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Student start-up project:</strong> {COMPLIANCE_COPY.studentProjectNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Important notice:</strong> {COMPLIANCE_COPY.nonMedicalNotice} {COMPLIANCE_COPY.privacyNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Last updated:</strong> {LAST_UPDATED}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

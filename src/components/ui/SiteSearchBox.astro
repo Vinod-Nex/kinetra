@@ -1,0 +1,107 @@
+---
+const SEARCH_INDEX = [
+  { title: 'Home — KINETRA.', href: '/', keywords: 'hero match clock overview ai vest' },
+  { title: 'Kit — Hardware & Vest Diagram', href: '/kit', keywords: 'camera electrodes back pod gps battery specs' },
+  { title: 'How It Works — Sensor to Coach', href: '/how-it-works', keywords: 'record sync rewind improve industry 5 web 3 data wallet' },
+  { title: 'Replay Demo — Illustrative Player', href: '/replay-demo', keywords: 'video telemetry speed heart rate rewind' },
+  { title: 'Shop — KINETRA Complete Kit (EUR 799)', href: '/shop', keywords: 'buy reserve pre-order eur 799 size colour' },
+  { title: 'Hardware Setup & Simulator', href: '/setup', keywords: 'bluetooth wifi calibration pairing simulator troubleshooting' },
+  { title: 'Join the 2027 Pilot', href: '/pilot', keywords: 'clubs athletes university study validation apply' },
+  { title: 'About Us & Team', href: '/about', keywords: 'student startup seminar cyberspace december 2026 mission values' },
+  { title: 'Roadmap (2027–2032)', href: '/roadmap', keywords: 'validate first milestones ispo munich gen 2' },
+  { title: 'Evidence & Pilot Testing', href: '/evidence', keywords: 'accuracy study ce fifa epts notify results' },
+  { title: 'Contact', href: '/contact', keywords: 'email hello message inquiries' },
+  { title: 'Support Centre', href: '/support', keywords: 'help ticket contact support troubleshooting' },
+  { title: 'FAQ', href: '/faq', keywords: 'questions answers pricing battery subscription sports' },
+  { title: 'Privacy Policy (GDPR)', href: '/privacy', keywords: 'gdpr data wallet minors rights processors' },
+  { title: 'Terms of Service', href: '/terms', keywords: 'legal pre-order conditions consumer' },
+  { title: 'Cookie Policy & Preferences', href: '/cookies', keywords: 'cookies essential analytics cloudflare consent' },
+  { title: 'Shipping & Returns', href: '/shipping-returns', keywords: 'delivery eu vat withdrawal 14 days refund' },
+  { title: 'Warranty & Free Updates', href: '/warranty', keywords: '2 year warranty firmware updates gen 1' },
+  { title: 'Account & Data Wallet', href: '/account', keywords: 'profile sessions export delete my kit' },
+  { title: 'Web Dashboard', href: '/dashboard', keywords: 'coach athlete scout analytics replay' },
+  { title: 'Log In / Register', href: '/login', keywords: 'sign in password magic link google' },
+];
+---
+
+<div class="mx-auto w-full max-w-lg text-left" data-site-search>
+  <form
+    id="error-page-search-form"
+    role="search"
+    aria-label="Search KINETRA. pages"
+    class="flex flex-col gap-ds-xs sm:flex-row"
+  >
+    <label for="error-site-search" class="sr-only">Search KINETRA. pages</label>
+    <input
+      id="error-site-search"
+      type="search"
+      placeholder="Search pages (e.g. kit, shop, setup, privacy)..."
+      autocomplete="off"
+      class="min-h-[46px] flex-1 rounded-[14px] border border-hairline bg-canvas-soft px-ds-md text-body text-ink placeholder:text-ink/70"
+    />
+    <button
+      type="submit"
+      class="inline-flex min-h-[46px] items-center justify-center rounded-full bg-primary px-ds-lg py-2 text-body-sm font-semibold text-on-primary hover:bg-primary-hover cursor-pointer"
+    >
+      Search
+    </button>
+  </form>
+
+  <ul
+    id="error-search-results"
+    class="m-0 mt-ds-sm hidden list-none flex-col gap-1 rounded-md border border-hairline bg-canvas p-ds-xs shadow-card"
+    aria-live="polite"
+  >
+  </ul>
+</div>
+
+<script define:vars={{ SEARCH_INDEX }}>
+  const form = document.getElementById('error-page-search-form');
+  const input = document.getElementById('error-site-search');
+  const resultsList = document.getElementById('error-search-results');
+
+  if (form && input && resultsList) {
+    const renderMatches = (query) => {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        resultsList.innerHTML = '';
+        resultsList.classList.add('hidden');
+        resultsList.classList.remove('flex');
+        return [];
+      }
+
+      const matches = SEARCH_INDEX.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.href.toLowerCase().includes(q) ||
+          item.keywords.toLowerCase().includes(q),
+      ).slice(0, 6);
+
+      resultsList.classList.remove('hidden');
+      resultsList.classList.add('flex');
+
+      if (matches.length === 0) {
+        resultsList.innerHTML =
+          '<li class="px-ds-sm py-2 text-body-sm text-ink/80">No matching route found. Try "kit", "shop", "setup", or "privacy".</li>';
+        return [];
+      }
+
+      resultsList.innerHTML = matches
+        .map(
+          (m) =>
+            `<li><a href="${m.href}" class="flex min-h-[40px] items-center justify-between rounded-sm px-ds-sm py-1.5 text-body-sm font-semibold text-ink no-underline hover:bg-blue-soft hover:text-primary"><span>${m.title}</span><span class="font-mono text-caption text-primary">${m.href}</span></a></li>`,
+        )
+        .join('');
+      return matches;
+    };
+
+    input.addEventListener('input', () => renderMatches(input.value));
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const matches = renderMatches(input.value);
+      if (matches.length > 0) {
+        window.location.assign(matches[0].href);
+      }
+    });
+  }
+</script>

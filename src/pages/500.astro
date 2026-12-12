@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderPage from '../components/PlaceholderPage.astro';
+import SiteSearchBox from '../components/ui/SiteSearchBox.astro';
+import { SITE_CONFIG, COMPLIANCE_COPY } from '../lib/brand';
+---
+
+<BaseLayout
+  title="Server Error"
+  description="Something went wrong on our end. Please try again, search another page, or contact support."
+  noIndex
+>
+  <div class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl">
+      <PlaceholderPage
+        clock="90:00"
+        sectionLabel="500 / SERVER ERROR"
+        title="Something went wrong on our end"
+        description="We dropped the ball. Reload the page, search KINETRA. routes below, or contact our team."
+        badgeVariant="purple"
+        badgeLabel="500"
+        primaryCta={{ label: 'Back to home', href: '/' }}
+        secondaryCta={{ label: 'Contact support', href: '/support' }}
+      />
+
+      <div class="mx-auto flex w-full max-w-xl flex-col gap-ds-lg text-center">
+        <SiteSearchBox />
+
+        <p class="text-body-sm text-ink/85 m-0">
+          If this persists, email us at{' '}
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}`}
+            class="text-primary underline hover:no-underline"
+          >
+            {SITE_CONFIG.contactEmail}
+          </a>{' '}
+          with the time and what you were doing.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-ds-sm">
+          <a href="/kit" class="inline-flex min-h-[40px] items-center px-ds-md py-ds-xs rounded-full border border-hairline bg-canvas text-ink text-body-sm font-medium no-underline hover:bg-canvas-soft shadow-pill">Kit</a>
+          <a href="/setup" class="inline-flex min-h-[40px] items-center px-ds-md py-ds-xs rounded-full border border-hairline bg-canvas text-ink text-body-sm font-medium no-underline hover:bg-canvas-soft shadow-pill">Setup</a>
+          <a href="/shop" class="inline-flex min-h-[40px] items-center px-ds-md py-ds-xs rounded-full border border-hairline bg-canvas text-ink text-body-sm font-medium no-underline hover:bg-canvas-soft shadow-pill">Shop</a>
+          <button
+            type="button"
+            onclick="window.location.reload()"
+            class="inline-flex min-h-[44px] items-center justify-center gap-ds-xs rounded-full border border-hairline bg-canvas text-ink px-ds-xl py-ds-sm font-semibold text-base no-underline hover:bg-canvas-soft transition-colors shadow-pill cursor-pointer"
+          >
+            Try again
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-md bg-canvas-soft p-ds-lg border border-hairline">
+        <div class="grid gap-ds-sm text-caption text-ink/80">
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Student start-up project:</strong> {COMPLIANCE_COPY.studentProjectNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Important notice:</strong> {COMPLIANCE_COPY.nonMedicalNotice}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

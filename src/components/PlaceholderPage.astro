@@ -1,0 +1,73 @@
+---
+import Badge from './ui/Badge.astro';
+import Button from './ui/Button.astro';
+import Card from './ui/Card.astro';
+import SectionHeader from './ui/SectionHeader.astro';
+import { COMPLIANCE_COPY } from '../lib/brand';
+
+export interface Props {
+  clock: string;
+  sectionLabel: string;
+  title: string;
+  description: string;
+  mode?: 'static' | 'ssr';
+  badgeVariant?: 'illustrative' | 'pilot' | 'coming-soon' | 'purple';
+  badgeLabel?: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const {
+  clock,
+  sectionLabel,
+  title,
+  description,
+  mode = 'static',
+  badgeVariant = 'coming-soon',
+  badgeLabel = 'Placeholder',
+  primaryCta = { label: 'Back to home', href: '/' },
+  secondaryCta = { label: 'Join the pilot', href: '/pilot' },
+} = Astro.props;
+---
+
+<section class="bg-canvas py-ds-section sm:py-16">
+  <div class="container-kinetra flex flex-col gap-ds-xxl">
+    <div class="flex flex-wrap items-center gap-ds-sm">
+      <Badge variant={badgeVariant} label={badgeLabel} />
+      <Badge
+        variant={mode === 'ssr' ? 'pilot' : 'illustrative'}
+        label={mode === 'ssr' ? 'Server-rendered route (session)' : 'Static route'}
+      />
+    </div>
+
+    <SectionHeader
+      clock={clock}
+      label={sectionLabel}
+      title={title}
+      subtitle={description}
+      as="h1"
+    />
+
+    <Card variant="pastel-blue" radius="lg" padding="section" class="max-w-3xl">
+      <div class="flex flex-col gap-ds-md">
+        <p class="m-0 font-mono text-eyebrow font-bold uppercase tracking-wider text-primary">
+          Foundation scaffold
+        </p>
+        <p class="m-0 text-body text-ink">
+          This route is wired into the KINETRA. navigation shell and DESIGN.md component system. Full content and interactive modules will be added in upcoming milestones.
+        </p>
+        <p class="m-0 text-caption text-ink/80">
+          {COMPLIANCE_COPY.studentProjectNotice}
+        </p>
+        <div class="mt-ds-xs flex flex-wrap gap-ds-sm">
+          <Button href={primaryCta.href} variant="primary">
+            {primaryCta.label}
+          </Button>
+          <Button href={secondaryCta.href} variant="secondary">
+            {secondaryCta.label}
+          </Button>
+        </div>
+      </div>
+    </Card>
+  </div>
+</section>

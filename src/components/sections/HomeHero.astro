@@ -1,0 +1,189 @@
+---
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import { COMPLIANCE_COPY, SITE_CONFIG } from '../../lib/brand';
+
+const heroHudStats = [
+  { label: 'SPEED', value: '27.4', unit: 'km/h' },
+  { label: 'DIST', value: '8.3', unit: 'km' },
+  { label: 'HR', value: '176', unit: 'bpm' },
+  { label: 'IMPACT', value: '6.2', unit: 'g' },
+] as const;
+---
+
+<section aria-labelledby="hero-heading" class="bg-canvas pt-ds-lg pb-ds-section sm:pt-ds-xxl sm:pb-16 lg:py-16">
+  <div class="container-kinetra grid grid-cols-1 items-center gap-ds-xxl lg:grid-cols-12 lg:gap-ds-xl">
+    <!-- Copy column -->
+    <div class="flex flex-col gap-ds-lg lg:col-span-6">
+      <p class="m-0 inline-flex items-center gap-ds-xs font-mono text-eyebrow font-bold uppercase tracking-wider text-ink/75">
+        <span class="inline-block size-2 rounded-full bg-primary" aria-hidden="true"></span>
+        <span>00:00</span>
+        <span aria-hidden="true">/</span>
+        <span>KICK-OFF</span>
+      </p>
+
+      <h1
+        id="hero-heading"
+        class="m-0 font-display text-[2.25rem] font-bold leading-[1.03] tracking-normal text-ink sm:text-[3rem] lg:text-[3.75rem]"
+      >
+        {SITE_CONFIG.tagline}
+      </h1>
+
+      <p class="m-0 max-w-xl text-body-lg leading-[1.65] text-ink/85 sm:text-lead">
+        {SITE_CONFIG.oneLine}
+      </p>
+
+      <div class="flex flex-col gap-ds-sm sm:flex-row sm:flex-wrap sm:items-center">
+        <Button href="/pilot" variant="primary">Join the pilot</Button>
+        <Button href="/replay-demo" variant="secondary">Watch the replay demo</Button>
+      </div>
+
+      <p class="m-0 text-caption text-ink/75">
+        {COMPLIANCE_COPY.nonMedicalNotice}
+      </p>
+    </div>
+
+    <!-- Right side visual: DESIGN.md video-card (white surface, rounded-lg 44px, Level 2 soft shadow) -->
+    <div class="lg:col-span-6">
+      <Card variant="elevated" radius="lg" padding="md" class="sm:p-ds-xl">
+        <div class="flex flex-wrap items-center justify-between gap-ds-xs pb-ds-sm">
+          <div class="inline-flex items-center gap-ds-xs font-mono text-caption font-bold uppercase tracking-wider text-ink">
+            <span class="size-2.5 rounded-full bg-accent-purple motion-safe:animate-pulse" aria-hidden="true"></span>
+            <span>REC</span>
+            <span class="text-hairline" aria-hidden="true">|</span>
+            <span class="text-ink/75">CAM-01 POV</span>
+          </div>
+          <Badge variant="illustrative" label="Illustrative replay screen" />
+        </div>
+
+        <!-- Viewfinder Frame (surface-dark screen inside white video-card) -->
+        <div class="relative overflow-hidden rounded-md border border-hairline bg-surface-dark">
+          <svg
+            viewBox="0 0 640 360"
+            width="640"
+            height="360"
+            class="block h-auto w-full"
+            role="img"
+            aria-label="Illustrative first-person game replay showing an open teammate pass lane on the left wing and an AI coaching tip"
+          >
+            <defs>
+              <linearGradient id="pitch-sky-light" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1f1f21" />
+                <stop offset="100%" stop-color="#2b2c2f" />
+              </linearGradient>
+            </defs>
+
+            <rect width="640" height="360" fill="url(#pitch-sky-light)" />
+            <rect x="0" y="72" width="640" height="30" fill="#1f1f21" opacity="0.85" />
+            <line x1="0" y1="102" x2="640" y2="102" stroke="#4d8ced" stroke-opacity="0.55" stroke-width="1.5" />
+
+            <!-- Perspective turf bands -->
+            <polygon points="85,102 215,102 60,360 -90,360" fill="#1f1f21" opacity="0.45" />
+            <polygon points="340,102 470,102 610,360 410,360" fill="#1f1f21" opacity="0.45" />
+
+            <!-- Pitch lines -->
+            <line x1="120" y1="102" x2="-40" y2="360" stroke="#e4e2e7" stroke-opacity="0.28" stroke-width="1.5" />
+            <line x1="520" y1="102" x2="680" y2="360" stroke="#e4e2e7" stroke-opacity="0.28" stroke-width="1.5" />
+            <polygon points="210,102 430,102 485,186 155,186" fill="none" stroke="#e4e2e7" stroke-opacity="0.35" stroke-width="1.5" />
+            <ellipse cx="320" cy="186" rx="54" ry="18" fill="none" stroke="#e4e2e7" stroke-opacity="0.35" stroke-width="1.5" />
+
+            <!-- Open teammate on left wing -->
+            <circle cx="152" cy="158" r="24" fill="#4d8ced" fill-opacity="0.18" stroke="#4d8ced" stroke-width="1.5" stroke-dasharray="4 3" />
+            <circle cx="152" cy="138" r="7" fill="#ffffff" />
+            <path d="M142 148 h20 l3 22 h-26 z" fill="#4d8ced" />
+            <line x1="146" y1="170" x2="143" y2="188" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+            <line x1="158" y1="170" x2="162" y2="188" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+            <text x="152" y="206" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="11" font-weight="700">OPEN RUN</text>
+
+            <!-- Closing defender -->
+            <circle cx="388" cy="154" r="7" fill="#f8eefe" />
+            <path d="M377 164 h22 l3 23 h-28 z" fill="#964ac0" />
+            <line x1="382" y1="187" x2="378" y2="206" stroke="#f8eefe" stroke-width="3" stroke-linecap="round" />
+            <line x1="394" y1="187" x2="399" y2="206" stroke="#f8eefe" stroke-width="3" stroke-linecap="round" />
+            <text x="388" y="224" text-anchor="middle" fill="#f8eefe" font-family="monospace" font-size="11" font-weight="600">PRESS</text>
+
+            <!-- Dashed pass lane -->
+            <path
+              d="M320 330 Q235 250 166 172"
+              fill="none"
+              stroke="#4d8ced"
+              stroke-width="3.5"
+              stroke-dasharray="9 7"
+              stroke-linecap="round"
+            />
+            <polygon points="160,165 174,169 166,180" fill="#4d8ced" />
+
+            <!-- First-person possession ball -->
+            <circle cx="320" cy="336" r="14" fill="#ffffff" stroke="#1868db" stroke-width="2" />
+            <polygon points="320,327 327,333 324,341 316,341 313,333" fill="#1f1f21" />
+
+            <!-- Viewfinder brackets -->
+            <path d="M18 42 V18 H42" fill="none" stroke="#4d8ced" stroke-width="2.5" stroke-linecap="square" />
+            <path d="M598 18 H622 V42" fill="none" stroke="#4d8ced" stroke-width="2.5" stroke-linecap="square" />
+            <path d="M18 318 V342 H42" fill="none" stroke="#4d8ced" stroke-width="2.5" stroke-linecap="square" />
+            <path d="M598 342 H622 V318" fill="none" stroke="#4d8ced" stroke-width="2.5" stroke-linecap="square" />
+
+            <!-- Center reticle -->
+            <circle cx="320" cy="180" r="14" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" />
+            <line x1="312" y1="180" x2="328" y2="180" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1" />
+            <line x1="320" y1="172" x2="320" y2="188" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1" />
+          </svg>
+
+          <!-- AI TIP bubble (Discovery Purple accent-purple-soft per DESIGN.md) -->
+          <div class="border-t border-surface-overlay bg-canvas px-ds-md py-ds-sm">
+            <div class="flex items-start gap-ds-sm rounded-sm bg-accent-purple-soft px-ds-md py-ds-xs">
+              <span class="mt-0.5 shrink-0 rounded-full bg-accent-purple px-ds-xs py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-on-dark">
+                AI TIP
+              </span>
+              <p class="m-0 text-body-sm font-semibold text-ink">
+                Scan left before you receive: the open pass was missed
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 HUD Tiles (Illustrative) -->
+        <div
+          class="mt-ds-sm grid grid-cols-2 gap-ds-xs sm:grid-cols-4"
+          aria-label="Illustrative replay HUD telemetry"
+        >
+          {
+            heroHudStats.map((stat) => (
+              <div class="rounded-sm bg-canvas-soft px-ds-sm py-ds-sm">
+                <p class="m-0 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink/75">
+                  {stat.label}
+                </p>
+                <p class="m-0 mt-1 flex items-baseline gap-1 font-mono text-ink tabular-nums">
+                  <span class="text-body-lg font-bold">{stat.value}</span>
+                  <span class="text-[11px] font-semibold text-primary">{stat.unit}</span>
+                </p>
+              </div>
+            ))
+          }
+        </div>
+
+        <!-- Replay scrub bar at 67:14 of 90:00 -->
+        <div class="mt-ds-md flex flex-col gap-ds-xxs px-ds-xxs" aria-label="Illustrative replay timeline at 67 minutes 14 seconds of 90 minutes">
+          <div class="flex items-center justify-between font-mono text-[11px] text-ink/75 tabular-nums">
+            <span>00:00</span>
+            <span class="font-bold text-primary">67:14 / 90:00</span>
+            <span>90:00</span>
+          </div>
+          <div class="relative h-2.5 w-full rounded-full border border-hairline bg-canvas-soft">
+            <div class="h-full w-[74.7%] rounded-full bg-primary"></div>
+            <span
+              class="absolute top-0 left-[71%] h-full w-1.5 rounded-xs bg-accent-purple"
+              title="Illustrative impact marker"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="absolute top-1/2 left-[74.7%] size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-canvas bg-primary shadow-pill"
+              aria-hidden="true"
+            ></span>
+          </div>
+        </div>
+      </Card>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,405 @@
+---
+import Badge from '../ui/Badge.astro';
+import PhoneFrame from '../ui/PhoneFrame.astro';
+
+export interface SetupStep {
+  id: number;
+  title: string;
+  description: string;
+  detail: string;
+  highlightedComponent: 'camera' | 'electrodes' | 'pod' | 'flex' | 'all';
+  phoneScreen: 'charge' | 'home' | 'app-store' | 'pair' | 'wifi' | 'calibrate' | 'record' | 'sync';
+}
+
+const steps: SetupStep[] = [
+  {
+    id: 1,
+    title: 'Charge and check',
+    description: 'Charge the back pod and the chest camera before your first session.',
+    detail:
+      'Confirm both units power on smoothly and check the indicator LEDs on the pod and camera. Charging times and final LED states are placeholders (To be confirmed).',
+    highlightedComponent: 'all',
+    phoneScreen: 'charge',
+  },
+  {
+    id: 2,
+    title: 'Put it on',
+    description: 'Fit the vest snugly so the pod, chest camera, and electrodes sit in position.',
+    detail:
+      'Place the sensor pod between the shoulder blades, mount the chest camera centered on the chest, secure the chest band with built-in electrodes against the skin, and route the flex cable over the shoulder.',
+    highlightedComponent: 'all',
+    phoneScreen: 'home',
+  },
+  {
+    id: 3,
+    title: 'Install the app and log in',
+    description: 'Get the mobile companion app and sign in to your KINETRA. account.',
+    detail:
+      'iOS App Store and Google Play downloads are marked Coming 2027 (placeholders). Once installed, log in to link the vest to your personal data wallet.',
+    highlightedComponent: 'all',
+    phoneScreen: 'app-store',
+  },
+  {
+    id: 4,
+    title: 'Pair by Bluetooth',
+    description: 'Scan nearby Bluetooth devices and select your KINETRA-XXXX unit.',
+    detail:
+      'Choose KINETRA-XXXX from the discovery list and enter the 6-digit pairing code shown on setup. Live body metrics stream via Bluetooth.',
+    highlightedComponent: 'pod',
+    phoneScreen: 'pair',
+  },
+  {
+    id: 5,
+    title: 'Connect Wi-Fi for video upload',
+    description: 'Choose your club or home Wi-Fi network for automatic post-session upload.',
+    detail:
+      'Video uploads automatically via Wi-Fi after your session finishes so Bluetooth stays free for live telemetry. 5 GHz compatibility: To be confirmed.',
+    highlightedComponent: 'pod',
+    phoneScreen: 'wifi',
+  },
+  {
+    id: 6,
+    title: 'Calibrate',
+    description: 'Stand still outdoors for 10 seconds to acquire GPS and inspect the camera view.',
+    detail:
+      'Wait for the 10–25 Hz multi-constellation GPS fix outdoors and confirm the 4K chest camera captures a clear level field of view.',
+    highlightedComponent: 'camera',
+    phoneScreen: 'calibrate',
+  },
+  {
+    id: 7,
+    title: 'Record',
+    description: 'Tap Start session — the REC indicator and 90-minute match clock begin.',
+    detail:
+      'The chest camera captures first-person video while the back pod logs GPS and 9-axis high-g motion alongside chest-band heart rate.',
+    highlightedComponent: 'all',
+    phoneScreen: 'record',
+  },
+  {
+    id: 8,
+    title: 'Sync and replay',
+    description: 'Upload via Wi-Fi after play, wait for AI sync, and open your replay.',
+    detail:
+      'Our AI platform fuses video and body streams second by second into one replay with personal coaching feedback in the app and web dashboard.',
+    highlightedComponent: 'all',
+    phoneScreen: 'sync',
+  },
+];
+
+const legendItems = [
+  { num: '1', text: 'Chest AI camera, 4K wide-angle lens, on-board AI chip.' },
+  { num: '2', text: 'Heart-rate electrodes, built into the chest band.' },
+  { num: '3', text: 'Back sensor pod, GPS, 9-axis motion and impact sensor, about 2.5 to 3 h battery.' },
+];
+---
+
+<style>
+  .setup-stepper[data-highlight="camera"] .vest-svg .highlight-camera,
+  .setup-stepper[data-highlight="electrodes"] .vest-svg .highlight-electrodes,
+  .setup-stepper[data-highlight="pod"] .vest-svg .highlight-pod {
+    filter: drop-shadow(0 0 8px #4d8ced);
+  }
+
+  .setup-stepper[data-highlight="camera"] .vest-svg .part-group:not(.highlight-camera),
+  .setup-stepper[data-highlight="electrodes"] .vest-svg .part-group:not(.highlight-electrodes),
+  .setup-stepper[data-highlight="pod"] .vest-svg .part-group:not(.highlight-pod) {
+    opacity: 0.3;
+  }
+
+  .print-only {
+    display: none;
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+    .print-only {
+      display: block !important;
+    }
+    [data-step-panel] {
+      display: block !important;
+      break-inside: avoid;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e4e2e7;
+      padding-bottom: 8px;
+    }
+  }
+</style>
+
+<div
+  class="setup-stepper flex flex-col gap-ds-xl"
+  data-setup-stepper
+  data-highlight={steps[0].highlightedComponent}
+  data-active-step="1"
+>
+  <!-- Top Controls Row: Step Tabs + Print Quick-Start Button -->
+  <div class="no-print flex flex-wrap items-center justify-between gap-ds-md">
+    <div
+      class="flex flex-wrap gap-ds-xs"
+      role="tablist"
+      aria-label="8-step hardware setup guide"
+    >
+      {steps.map((s, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`step-tab-${s.id}`}
+          data-step-tab={s.id}
+          data-highlight-target={s.highlightedComponent}
+          data-screen-target={s.phoneScreen}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-controls={`step-panel-${s.id}`}
+          tabindex={idx === 0 ? 0 : -1}
+          class={`inline-flex min-h-[44px] items-center gap-ds-xs rounded-full border px-ds-md py-2 text-body-sm font-semibold transition-colors motion-reduce:transition-none cursor-pointer ${
+            idx === 0
+              ? 'border-primary bg-primary text-on-primary'
+              : 'border-hairline bg-canvas text-ink shadow-pill hover:bg-canvas-soft'
+          }`}
+        >
+          <span
+            class="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-dark font-mono text-caption font-bold text-on-dark"
+          >
+            {s.id}
+          </span>
+          <span class="hidden sm:inline">{s.title}</span>
+        </button>
+      ))}
+    </div>
+
+    <button
+      type="button"
+      id="print-quickstart-btn"
+      class="inline-flex min-h-[44px] items-center gap-ds-xs rounded-full border border-hairline bg-canvas px-ds-md py-2 text-body-sm font-semibold text-ink shadow-pill hover:bg-canvas-soft cursor-pointer"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M6 9V2h12v7" />
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+        <rect x="6" y="14" width="12" height="8" />
+      </svg>
+      <span>Print quick-start card</span>
+    </button>
+  </div>
+
+  <!-- Main Step Content + Highlighted Vest SVG + Synced Phone Mockup -->
+  <div class="grid grid-cols-1 gap-ds-xl lg:grid-cols-12 lg:items-start">
+    <!-- Left Column: Active Step Detail Cards + Reused Vest Schematic -->
+    <div class="flex flex-col gap-ds-lg lg:col-span-7">
+      <div class="rounded-lg border border-hairline bg-canvas p-ds-lg shadow-card sm:p-ds-xl">
+        {steps.map((s, idx) => (
+          <article
+            id={`step-panel-${s.id}`}
+            data-step-panel={s.id}
+            role="tabpanel"
+            aria-labelledby={`step-tab-${s.id}`}
+            hidden={idx !== 0}
+          >
+            <div class="flex items-center justify-between gap-2">
+              <Badge variant="illustrative" label={`Step ${s.id} of ${steps.length}`} />
+              <a
+                href={`#step-${s.id}`}
+                class="font-mono text-caption font-semibold text-primary underline underline-offset-4"
+              >
+                #step-{s.id}
+              </a>
+            </div>
+            <h2 class="m-0 mt-ds-sm font-display text-heading-lg text-ink">{s.title}</h2>
+            <p class="m-0 mt-ds-xs text-lead text-ink">{s.description}</p>
+            <p class="m-0 mt-ds-xs text-body text-ink/85">{s.detail}</p>
+          </article>
+        ))}
+
+        <!-- Shared Previous / Next Controls -->
+        <nav
+          class="no-print mt-ds-lg flex items-center justify-between gap-ds-sm border-t border-hairline pt-ds-md"
+          aria-label="Step navigation"
+        >
+          <button
+            type="button"
+            id="step-prev-btn"
+            disabled
+            class="inline-flex min-h-[44px] items-center gap-ds-xs rounded-full border border-hairline bg-canvas px-ds-lg py-2 text-body-sm font-semibold text-ink shadow-pill hover:bg-canvas-soft disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+          >
+            &#8592; Previous
+          </button>
+
+          <span id="step-counter-label" class="font-mono text-caption font-bold text-ink/80">
+            Step 1 of 8
+          </span>
+
+          <button
+            type="button"
+            id="step-next-btn"
+            class="inline-flex min-h-[44px] items-center gap-ds-xs rounded-full bg-primary px-ds-lg py-2 text-body-sm font-semibold text-on-primary hover:bg-primary-hover cursor-pointer"
+          >
+            Next step &#8594;
+          </button>
+        </nav>
+      </div>
+
+      <!-- Reused Vest SVG Diagram Highlighting Active Component -->
+      <div class="rounded-lg bg-surface-dark p-ds-lg text-on-dark shadow-card">
+        <p class="m-0 mb-ds-sm font-mono text-caption font-bold uppercase tracking-wider text-blue-soft">
+          Vest hardware focus
+        </p>
+        <svg
+          class="vest-svg block h-auto w-full"
+          viewBox="0 0 720 380"
+          width="720"
+          height="380"
+          role="img"
+          aria-label="KINETRA front and back vest schematic showing chest AI camera, heart-rate chest band, and back sensor pod"
+        >
+          <text x="180" y="28" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2">FRONT</text>
+          <text x="540" y="28" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2">BACK</text>
+          <line x1="360" y1="24" x2="360" y2="356" stroke="#2b2c2f" stroke-width="2" stroke-dasharray="4 4" />
+
+          <!-- Front & Back garment base -->
+          <path d="M110 60 L146 52 C156 84 204 84 214 52 L250 60 L282 122 L248 148 L244 338 L116 338 L112 148 L78 122 Z" fill="#2b2c2f" stroke="#4d8ced" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M470 60 L506 52 C518 70 562 70 574 52 L610 60 L642 122 L608 148 L604 338 L476 338 L472 148 L438 122 Z" fill="#2b2c2f" stroke="#4d8ced" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M180 144 C180 108 214 88 228 56" fill="none" stroke="#4d8ced" stroke-width="2.5" stroke-dasharray="6 4" />
+          <path d="M588 56 C580 86 558 102 548 110" fill="none" stroke="#4d8ced" stroke-width="2.5" stroke-dasharray="6 4" />
+
+          <!-- Chest band + electrodes (2) -->
+          <g class="part-group highlight-electrodes transition-opacity duration-300">
+            <rect x="115" y="172" width="130" height="28" rx="4" fill="#964ac0" stroke="#f8eefe" stroke-opacity="0.6" stroke-width="1.5" />
+            <circle cx="144" cy="186" r="15" fill="#964ac0" stroke="#ffffff" stroke-width="2.5" />
+            <text x="144" y="191" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14" font-weight="800">2</text>
+          </g>
+
+          <!-- Chest AI camera (1) -->
+          <g class="part-group highlight-camera transition-opacity duration-300">
+            <rect x="158" y="142" width="44" height="28" rx="7" fill="#1f1f21" stroke="#4d8ced" stroke-width="2.5" />
+            <circle cx="180" cy="156" r="7.5" fill="#1868db" stroke="#ffffff" stroke-width="1.75" />
+            <circle cx="216" cy="130" r="15" fill="#1868db" stroke="#ffffff" stroke-width="2.5" />
+            <text x="216" y="135" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14" font-weight="800">1</text>
+          </g>
+
+          <!-- Back pod (3) -->
+          <g class="part-group highlight-pod transition-opacity duration-300">
+            <rect x="514" y="106" width="52" height="62" rx="10" fill="#1f1f21" stroke="#4d8ced" stroke-width="2.5" />
+            <line x1="528" y1="126" x2="552" y2="126" stroke="#e9f2fe" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="528" y1="137" x2="552" y2="137" stroke="#e9f2fe" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="528" y1="148" x2="552" y2="148" stroke="#e9f2fe" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="584" cy="100" r="15" fill="#1868db" stroke="#ffffff" stroke-width="2.5" />
+            <text x="584" y="105" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14" font-weight="800">3</text>
+          </g>
+        </svg>
+
+        <ol class="m-0 mt-ds-md grid list-none grid-cols-1 gap-ds-xs p-0 text-caption text-blue-soft sm:grid-cols-3">
+          {legendItems.map((item) => (
+            <li>
+              <strong class="font-mono text-on-dark">{item.num}.</strong> {item.text}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <!-- Right Column: Step-Linked PhoneFrame.astro Companion Preview -->
+    <aside class="no-print lg:col-span-5 lg:sticky lg:top-24">
+      <PhoneFrame screen="charge" channel="stepper-phone-change" />
+    </aside>
+  </div>
+
+  <!-- Print-only Footer -->
+  <div class="print-only rounded-md border border-hairline bg-canvas-soft p-ds-md">
+    <p class="m-0 text-caption text-ink">
+      <strong>Quick-start card note:</strong> Hardware details not in the brand specification are To be confirmed during the 2027 pilot. See full guide at kinetra.sport/setup.
+    </p>
+  </div>
+</div>
+
+<script>
+  const setupRoot = document.querySelector<HTMLElement>('[data-setup-stepper]');
+  if (setupRoot && setupRoot.dataset.bound !== 'true') {
+    setupRoot.dataset.bound = 'true';
+
+    const tabs = Array.from(setupRoot.querySelectorAll<HTMLButtonElement>('[data-step-tab]'));
+    const panels = Array.from(setupRoot.querySelectorAll<HTMLElement>('[data-step-panel]'));
+    const prevBtn = document.getElementById('step-prev-btn') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('step-next-btn') as HTMLButtonElement | null;
+    const counter = document.getElementById('step-counter-label');
+    const printBtn = document.getElementById('print-quickstart-btn');
+
+    let current = 1;
+
+    const activateStep = (stepNum: number, updateHash = true) => {
+      const clamped = Math.max(1, Math.min(8, stepNum));
+      current = clamped;
+
+      const activeTab = tabs.find((t) => Number(t.dataset.stepTab) === clamped);
+      const highlight = activeTab?.dataset.highlightTarget ?? 'all';
+      const screen = activeTab?.dataset.screenTarget ?? 'home';
+
+      setupRoot.dataset.highlight = highlight;
+      setupRoot.dataset.activeStep = String(clamped);
+
+      tabs.forEach((tab) => {
+        const isCurrent = Number(tab.dataset.stepTab) === clamped;
+        tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        tab.tabIndex = isCurrent ? 0 : -1;
+        tab.className = `inline-flex min-h-[44px] items-center gap-ds-xs rounded-full border px-ds-md py-2 text-body-sm font-semibold transition-colors motion-reduce:transition-none cursor-pointer ${
+          isCurrent
+            ? 'border-primary bg-primary text-on-primary'
+            : 'border-hairline bg-canvas text-ink shadow-pill hover:bg-canvas-soft'
+        }`;
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = Number(panel.dataset.stepPanel) !== clamped;
+      });
+
+      if (prevBtn) prevBtn.disabled = clamped <= 1;
+      if (nextBtn) nextBtn.disabled = clamped >= 8;
+      if (counter) counter.textContent = `Step ${clamped} of 8`;
+
+      window.dispatchEvent(
+        new CustomEvent('stepper-phone-change', {
+          detail: { screen },
+        }),
+      );
+
+      if (updateHash && window.location.hash !== `#step-${clamped}`) {
+        window.history.replaceState(null, '', `#step-${clamped}`);
+      }
+    };
+
+    const syncFromHash = () => {
+      const match = /^#step-(\d+)$/.exec(window.location.hash);
+      if (match) {
+        const num = Number(match[1]);
+        if (num >= 1 && num <= 8) {
+          activateStep(num, false);
+        }
+      }
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        activateStep(Number(tab.dataset.stepTab));
+      });
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx: number | null = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp')
+          nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+
+        if (nextIdx !== null) {
+          e.preventDefault();
+          tabs[nextIdx].focus();
+          activateStep(Number(tabs[nextIdx].dataset.stepTab));
+        }
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => activateStep(current - 1));
+    nextBtn?.addEventListener('click', () => activateStep(current + 1));
+    printBtn?.addEventListener('click', () => window.print());
+
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+  }
+</script>

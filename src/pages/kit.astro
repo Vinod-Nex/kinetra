@@ -1,0 +1,400 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import VestDiagram from '../components/sections/VestDiagram.astro';
+import { HARDWARE_SPECS } from '../data/products';
+import { KINETRA_KIT, SHOP_CONFIG } from '../data/products';
+import { buildProductJsonLd, buildCanonicalUrl } from '../lib/seo';
+
+const allSpecs = HARDWARE_SPECS;
+
+const comparisons = [
+  {
+    name: 'GPS vests',
+    summary: 'Body data only.',
+    detail:
+      'Tracks running speed, distance, and workload from between the shoulder blades without capturing what the player actually saw before each decision.',
+    featured: false,
+  },
+  {
+    name: 'Stand cameras',
+    summary: 'Video from the stand.',
+    detail:
+      'Captures high tactical footage from the touchline or gantry, separated from heart rate, high-g impacts, and the player\'s own field of view.',
+    featured: false,
+  },
+  {
+    name: 'KINETRA.',
+    summary: "Both from the player's own point of view.",
+    detail:
+      'Fuses 4K first-person chest camera footage with GPS, 9-axis motion, heart rate, and impact data second by second into one replay.',
+    featured: true,
+  },
+] as const;
+
+const customizationOptions = [
+  {
+    title: 'Custom colours',
+    detail: 'Team and personal colourways tailored to your kit.',
+  },
+  {
+    title: 'Club logos',
+    detail: 'Club crest placement for squads, academies, and universities.',
+  },
+  {
+    title: 'Add-ons',
+    detail: 'Modular spares and team charging accessories.',
+  },
+  {
+    title: 'Special editions',
+    detail: 'Limited run designs with pilot partners and ambassadors.',
+  },
+] as const;
+
+const productJsonLd = buildProductJsonLd(Astro.site?.toString());
+const canonicalUrl = buildCanonicalUrl('/kit', Astro.site);
+---
+
+<BaseLayout
+  title="The Hardware Kit"
+  description="Inspect the KINETRA. AI performance vest: 4K chest AI camera, built-in heart-rate electrodes, 10–25 Hz GPS back sensor pod, mobile app, and web platform."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(productJsonLd)} />
+    <link rel="canonical" href={canonicalUrl} />
+  </Fragment>
+
+  <!-- Breadcrumb -->
+  <Breadcrumb currentPath="/kit" class="container-kinetra pb-ds-md" />
+
+  <!-- 1. HERO -->
+  <section aria-labelledby="kit-hero-heading" class="bg-canvas pt-ds-lg pb-ds-section sm:pt-ds-xxl sm:pb-16">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <div class="flex flex-wrap items-center gap-ds-sm">
+        <Badge variant="pilot" label="2027 Pilot Planned" />
+        <Badge variant="coming-soon" label="2028 Athlete Launch" />
+      </div>
+
+      <SectionHeader
+        headingId="kit-hero-heading"
+        clock="00:00"
+        label="THE KIT"
+        title="One kit: vest, AI camera, app and web platform."
+        subtitle="Everything needed to capture first-person video and body data on the pitch, sync both streams, and review the moments that matter."
+        as="h1"
+      />
+
+      <div class="flex flex-wrap gap-ds-sm">
+        <Button href="/shop" variant="primary">Reserve your kit</Button>
+        <Button href="/how-it-works" variant="secondary">How the platform works</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 & 3. INTERACTIVE VEST DIAGRAM -->
+  <section aria-labelledby="diagram-section-heading" class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <SectionHeader
+        headingId="diagram-section-heading"
+        clock="09:00"
+        label="HARDWARE ARCHITECTURE"
+        title="Three connected modules in one vest"
+        subtitle="Inspect front and back placement, hover or select any numbered component, or isolate the electronics from the garment."
+      />
+
+      <VestDiagram />
+    </div>
+  </section>
+
+  <!-- 4. SPEC TABLE -->
+  <section aria-labelledby="spec-table-heading" class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <SectionHeader
+        headingId="spec-table-heading"
+        clock="18:00"
+        label="SPECIFICATIONS"
+        title="Verified hardware baseline"
+        subtitle="Only confirmed architecture targets from the brand specification are listed. Unverified details remain clearly marked for the 2027 pilot."
+      />
+
+      <div class="overflow-hidden rounded-md border border-hairline bg-canvas">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-hairline bg-canvas-soft">
+              <th scope="col" class="px-ds-sm py-ds-sm font-mono text-eyebrow font-bold uppercase tracking-wider text-ink/75 sm:px-ds-md">
+                Specification
+              </th>
+              <th scope="col" class="px-ds-sm py-ds-sm font-mono text-eyebrow font-bold uppercase tracking-wider text-ink/75 sm:px-ds-md">
+                Detail
+              </th>
+              <th scope="col" class="hidden px-ds-md py-ds-sm font-mono text-eyebrow font-bold uppercase tracking-wider text-ink/75 sm:table-cell">
+                Status
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            {
+              allSpecs.map((row) => (
+                <tr class="bg-canvas">
+                  <th scope="row" class="px-ds-sm py-ds-sm align-top text-body-sm font-semibold text-ink sm:px-ds-md sm:whitespace-nowrap">
+                    {row.label}
+                  </th>
+                  <td class="px-ds-sm py-ds-sm align-top text-body-sm text-ink/85 sm:px-ds-md">
+                    <span>{row.value}</span>
+                    <div class="mt-1 sm:hidden">
+                      <Badge
+                        variant={row.status === 'Planned spec' ? 'illustrative' : row.status === 'Testing planned' ? 'pilot' : 'coming-soon'}
+                        label={row.status}
+                      />
+                    </div>
+                  </td>
+                  <td class="hidden px-ds-md py-ds-sm align-top whitespace-nowrap sm:table-cell">
+                    <Badge
+                      variant={row.status === 'Planned spec' ? 'illustrative' : row.status === 'Testing planned' ? 'pilot' : 'coming-soon'}
+                      label={row.status}
+                    />
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOW THE PARTS TALK TO EACH OTHER -->
+  <section aria-labelledby="comms-heading" class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra">
+      <Card variant="pastel-blue" radius="xl" padding="section" class="flex flex-col gap-ds-xxl">
+        <SectionHeader
+          headingId="comms-heading"
+          clock="27:00"
+          label="CONNECTIVITY"
+          title="How the parts talk to each other"
+          subtitle="Wired power and sync on the body, low-energy metrics to the phone, and high-bandwidth video over Wi-Fi."
+        />
+
+        <!-- Mobile vertical flow (readable full-size cards on narrow screens) -->
+        <ol class="m-0 flex list-none flex-col gap-ds-sm p-0 md:hidden">
+          <li class="rounded-md border border-hairline bg-surface-dark p-ds-md text-on-dark">
+            <p class="m-0 font-bold">Back Sensor Pod</p>
+            <p class="m-0 mt-0.5 font-mono text-caption text-blue-soft">GPS · 9-Axis · Battery</p>
+          </li>
+          <li class="px-ds-sm font-mono text-caption font-bold text-primary">↓ FLEX CABLE (over shoulder)</li>
+          <li class="rounded-md bg-primary p-ds-md text-on-primary">
+            <p class="m-0 font-bold">Chest AI Camera</p>
+            <p class="m-0 mt-0.5 font-mono text-caption text-on-primary/90">4K Wide · Edge AI</p>
+          </li>
+          <li class="px-ds-sm font-mono text-caption font-bold text-accent-purple">↓ BLUETOOTH (live metrics)</li>
+          <li class="rounded-md border border-accent-purple bg-accent-purple-soft p-ds-md text-ink">
+            <p class="m-0 font-bold">Mobile App</p>
+            <p class="m-0 mt-0.5 font-mono text-caption text-ink/75">Replay · AI Feedback</p>
+          </li>
+          <li class="px-ds-sm font-mono text-caption font-bold text-primary">↓ WI-FI (video upload)</li>
+          <li class="rounded-md border border-primary bg-blue-soft p-ds-md text-ink">
+            <p class="m-0 font-bold">Cloud AI Platform</p>
+            <p class="m-0 mt-0.5 font-mono text-caption text-primary">Sync · Web Platform</p>
+          </li>
+        </ol>
+
+        <!-- Desktop horizontal animated SVG diagram -->
+        <div class="hidden rounded-md border border-hairline bg-canvas p-ds-lg shadow-card md:block sm:p-ds-xl">
+          <svg
+            viewBox="0 0 960 220"
+            width="960"
+            height="220"
+            class="block h-auto w-full"
+            role="img"
+            aria-label="Animated connectivity flow: Back sensor pod and chest AI camera linked by over-shoulder flex cable, Bluetooth sending live metrics to the mobile phone, and Wi-Fi uploading video to the cloud AI platform."
+          >
+            <!-- Node 1: Back Sensor Pod -->
+            <rect x="16" y="64" width="152" height="92" rx="20" fill="#1f1f21" />
+            <text x="92" y="102" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">Back Sensor Pod</text>
+            <text x="92" y="124" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="11">GPS · 9-Axis · Battery</text>
+
+            <!-- Link 1: Flex Cable (104px gap) -->
+            <line x1="168" y1="110" x2="272" y2="110" stroke="#1868db" stroke-width="3" stroke-dasharray="6 6" class="kit-flow-line" />
+            <text x="220" y="92" text-anchor="middle" fill="#1868db" font-family="monospace" font-size="11" font-weight="700">FLEX CABLE</text>
+
+            <!-- Node 2: Chest AI Camera -->
+            <rect x="272" y="64" width="152" height="92" rx="20" fill="#1868db" />
+            <text x="348" y="102" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">Chest AI Camera</text>
+            <text x="348" y="124" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="11">4K Wide · Edge AI</text>
+
+            <!-- Link 2: Bluetooth to Phone (104px gap) -->
+            <line x1="424" y1="110" x2="528" y2="110" stroke="#964ac0" stroke-width="3" stroke-dasharray="6 6" class="kit-flow-line" />
+            <text x="476" y="92" text-anchor="middle" fill="#964ac0" font-family="monospace" font-size="11" font-weight="700">BLUETOOTH</text>
+            <text x="476" y="134" text-anchor="middle" fill="#292a2e" font-family="monospace" font-size="11">Live metrics</text>
+
+            <!-- Node 3: Mobile App -->
+            <rect x="528" y="64" width="152" height="92" rx="20" fill="#f8eefe" stroke="#964ac0" stroke-width="2" />
+            <text x="604" y="102" text-anchor="middle" fill="#292a2e" font-family="sans-serif" font-size="14" font-weight="700">Mobile App</text>
+            <text x="604" y="124" text-anchor="middle" fill="#292a2e" font-family="monospace" font-size="11">Replay · AI Feedback</text>
+
+            <!-- Link 3: Wi-Fi to Cloud (108px gap) -->
+            <line x1="680" y1="110" x2="788" y2="110" stroke="#1868db" stroke-width="3" stroke-dasharray="6 6" class="kit-flow-line" />
+            <text x="734" y="92" text-anchor="middle" fill="#1868db" font-family="monospace" font-size="11" font-weight="700">WI-FI</text>
+            <text x="734" y="134" text-anchor="middle" fill="#292a2e" font-family="monospace" font-size="11">Video upload</text>
+
+            <!-- Node 4: Cloud AI Platform -->
+            <rect x="788" y="64" width="156" height="92" rx="20" fill="#e9f2fe" stroke="#1868db" stroke-width="2" />
+            <text x="866" y="102" text-anchor="middle" fill="#292a2e" font-family="sans-serif" font-size="14" font-weight="700">Cloud AI</text>
+            <text x="866" y="124" text-anchor="middle" fill="#1868db" font-family="monospace" font-size="11">Sync · Web Platform</text>
+          </svg>
+        </div>
+      </Card>
+    </div>
+  </section>
+
+  <!-- 6. HOW KINETRA IS DIFFERENT -->
+  <section aria-labelledby="comparison-heading" class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl">
+      <SectionHeader
+        headingId="comparison-heading"
+        clock="45:00"
+        label="COMPARISON"
+        title="How KINETRA. is different"
+        subtitle="Built around the missing link between tracking vests and touchline cameras."
+      />
+
+      <div class="grid grid-cols-1 gap-ds-md md:grid-cols-3">
+        {
+          comparisons.map((col) => (
+            <Card
+              variant={col.featured ? 'blue-band' : 'soft'}
+              radius="md"
+              padding="xl"
+              class="flex flex-col gap-ds-md"
+            >
+              <p
+                class={`m-0 font-mono text-eyebrow font-bold uppercase tracking-wider ${
+                  col.featured ? 'text-on-primary' : 'text-ink/75'
+                }`}
+              >
+                {col.name}
+              </p>
+              <h3 class={`m-0 font-display text-heading-md ${col.featured ? 'text-on-primary' : 'text-ink'}`}>
+                {col.summary}
+              </h3>
+              <p class={`m-0 text-body ${col.featured ? 'text-on-primary' : 'text-ink/80'}`}>
+                {col.detail}
+              </p>
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SOFTWARE INCLUDED -->
+  <section aria-labelledby="software-included-heading" class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl">
+      <SectionHeader
+        headingId="software-included-heading"
+        clock="54:00"
+        label="SOFTWARE INCLUDED"
+        title="App and web platform out of the box"
+      />
+
+      <div class="grid grid-cols-1 gap-ds-md md:grid-cols-2">
+        <Card variant="pastel-purple" radius="md" padding="section" class="flex flex-col justify-between gap-ds-lg">
+          <div class="flex flex-col gap-ds-sm">
+            <Badge variant="purple" label="Mobile app" class="w-fit" />
+            <h3 class="m-0 font-display text-heading-md text-ink">Mobile app</h3>
+            <p class="m-0 text-body text-ink/85">
+              Synced first-person replay and personal AI feedback on technique, workload, and injury-risk insights.
+            </p>
+          </div>
+          <a href="/how-it-works" class="inline-flex min-h-[44px] w-fit items-center gap-ds-xs text-body font-bold text-primary no-underline hover:underline">
+            <span>See how sync works</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </Card>
+
+        <Card variant="pastel-blue" radius="md" padding="section" class="flex flex-col justify-between gap-ds-lg">
+          <div class="flex flex-col gap-ds-sm">
+            <Badge variant="illustrative" label="Web platform" class="w-fit" />
+            <h3 class="m-0 font-display text-heading-md text-ink">Web platform</h3>
+            <p class="m-0 text-body text-ink/85">
+              Dashboards for coaches, teams, and scouts to inspect athlete-shared clips, session load, and movement trends.
+            </p>
+          </div>
+          <a href="/dashboard" class="inline-flex min-h-[44px] w-fit items-center gap-ds-xs text-body font-bold text-primary no-underline hover:underline">
+            <span>Open web dashboard</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. MAKE IT YOURS -->
+  <section aria-labelledby="custom-heading" class="bg-canvas-soft py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl">
+      <SectionHeader
+        headingId="custom-heading"
+        clock="72:00"
+        label="MAKE IT YOURS"
+        title="Personalize your kit"
+        subtitle="Gen 2 is planned for 2032. Free updates continue iPhone-style until the model generation leaves support."
+      />
+
+      <div class="grid grid-cols-1 gap-ds-md sm:grid-cols-2 lg:grid-cols-4">
+        {
+          customizationOptions.map((item) => (
+            <Card variant="paper" radius="sm" padding="xl" class="flex flex-col gap-ds-sm">
+              <Badge variant="coming-soon" label="Coming soon" class="w-fit" />
+              <h3 class="m-0 font-display text-body-lg font-bold text-ink">{item.title}</h3>
+              <p class="m-0 text-body-sm text-ink/80">{item.detail}</p>
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PRICE STRIP -->
+  <section aria-labelledby="price-strip-heading" class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra">
+      <Card variant="blue-band" radius="lg" padding="section">
+        <div class="flex flex-col justify-between gap-ds-xl md:flex-row md:items-center">
+          <div class="flex flex-col gap-ds-sm">
+            <p class="m-0 font-mono text-eyebrow font-bold uppercase tracking-wider text-on-primary">
+              90:00 / COMPLETE KIT PRICE
+            </p>
+            <h2 id="price-strip-heading" class="m-0 font-display text-display-md text-on-primary">
+              EUR 799 <span class="text-lead font-semibold text-on-primary">incl. VAT</span>
+            </h2>
+            <p class="m-0 text-lead text-on-primary">
+              No subscription. Includes vest hardware, mobile app, web platform, and free updates until the model generation leaves support.
+            </p>
+          </div>
+
+          <Button href="/shop" variant="dark" class="w-fit shrink-0">
+            Reserve your kit
+          </Button>
+        </div>
+      </Card>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .kit-flow-line {
+      stroke-dashoffset: 0;
+      animation: kit-dash-flow 1.4s linear infinite;
+    }
+
+    @keyframes kit-dash-flow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Card from '../components/ui/Card.astro';
+import DraftLawyerBanner from '../components/ui/DraftLawyerBanner.astro';
+import Badge from '../components/ui/Badge.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import { SITE_CONFIG, COMPLIANCE_COPY } from '../lib/brand';
+import { buildItemListJsonLd } from '../lib/seo';
+
+const LAST_UPDATED = '2026-12-10';
+
+const milestones = [
+  {
+    year: '2026',
+    title: 'Concept & project launch',
+    description: 'Originated in December 2026 as a student start-up project in the Seminar: Business ideas on cyberspace, establishing the hardware architecture and GDPR-first data wallet model.',
+    details: [
+      'Hardware topology defined: chest AI camera + chest-band electrodes + back pod',
+      'GDPR-first data wallet & minor protection architecture specified',
+      'Initial web presence, e-shop prototype, and pilot waitlist launched',
+    ],
+    status: 'Done',
+    statusVariant: 'illustrative',
+  },
+  {
+    year: '2027',
+    title: 'Build and pilot',
+    description: '5 pilot clubs, university validation study, CE and FIFA EPTS testing planned. Hardware finalization, firmware, mobile app, and web platform development.',
+    details: [
+      '5 pilot clubs across football, basketball, and rugby',
+      'University validation study: accuracy, comfort, synchronization',
+      'CE marking preparation and testing',
+      'FIFA EPTS testing protocol development',
+      'Gen 1 hardware production validation',
+    ],
+    status: 'In progress',
+    statusVariant: 'pilot',
+  },
+  {
+    year: '2028',
+    title: 'Launch to individual athletes',
+    description: 'Own e-shop launch, ambassador program, POV replays shared by users. First customer deliveries of the complete kit (vest, chest camera, back pod, app, web platform).',
+    details: [
+      'E-shop live at kinetra.sport/shop',
+      'Ambassador program with semi-pro and pro athletes',
+      'User-generated POV replay sharing platform',
+      'No subscription — EUR 799 incl. VAT for complete kit',
+      'Free software updates until Gen 2 (planned 2032)',
+    ],
+    status: 'Planned',
+    statusVariant: 'coming-soon',
+  },
+  {
+    year: '2029',
+    title: 'Clubs, academies and universities',
+    description: 'Distributor network, team/academy sales, ISPO Munich trade show appearance. Bulk orders with club logo customization.',
+    details: [
+      'EU distributor partnerships',
+      'Club and academy bulk ordering',
+      'Custom team crest/logo add-on program',
+      'ISPO Munich 2029 trade show appearance (planned)',
+      'University research collaborations expand',
+    ],
+    status: 'Planned',
+    statusVariant: 'coming-soon',
+  },
+  {
+    year: '2032',
+    title: 'Gen 2 kit',
+    description: 'Next-generation hardware with improved sensors, longer battery, smaller form factor. Informed by 5 years of pilot and customer data.',
+    details: [
+      'Reduced weight and profile',
+      'Extended battery life (>4h session)',
+      'Higher GPS rate and IMU precision',
+      'On-device AI inference upgrades',
+      'Backward compatible with Gen 1 data platform',
+    ],
+    status: 'Planned',
+    statusVariant: 'coming-soon',
+  },
+];
+
+const statusVariants: Record<string, 'illustrative' | 'pilot' | 'coming-soon' | 'purple'> = {
+  'In progress': 'pilot',
+  'Planned': 'coming-soon',
+  'Done': 'illustrative',
+};
+
+const itemListJsonLd = buildItemListJsonLd(
+  milestones.map((m) => ({
+    name: `${m.year}: ${m.title}`,
+    description: m.description,
+    url: `/roadmap#${m.year.toLowerCase()}`,
+  })),
+  Astro.site?.toString()
+);
+---
+
+<BaseLayout
+  title="Roadmap"
+  description="KINETRA. milestone roadmap: 2027 pilot & testing, 2028 athlete launch, 2029 clubs & ISPO Munich, 2032 Gen 2. Validate first. Then scale."
+  ogImage="/og-kinetra.svg"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(itemListJsonLd)} />
+  </Fragment>
+
+  <div class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl">
+      <Breadcrumb currentPath="/roadmap" />
+      <DraftLawyerBanner />
+
+<!-- Headline -->
+      <SectionHeader
+        clock="00:00"
+        label="ROADMAP"
+        title="Validate first. Then scale."
+        subtitle="Our milestone plan from 2027 pilot through 2032 Gen 2. Every phase is evidence-gated — we ship when data supports it."
+        as="h1"
+      />
+
+      <!-- Timeline -->
+      <section aria-labelledby="timeline-heading" class="relative">
+        <h2 id="timeline-heading" class="sr-only">Milestone timeline</h2>
+        
+        <!-- Vertical line -->
+        <div class="hidden lg:block absolute left-10 top-0 bottom-0 w-0.5 bg-hairline" aria-hidden="true"></div>
+        
+        <div class="space-y-ds-xxl relative">
+          {milestones.map((milestone, index) => (
+            <article class="flex gap-ds-lg relative" itemscope itemtype="https://schema.org/ItemListElement">
+              <meta itemprop="position" content={index + 1} />
+              
+              <!-- Year badge + status -->
+              <div class="flex flex-col items-center shrink-0 lg:w-20 relative z-10">
+                <div 
+                  class="size-20 lg:size-20 rounded-full bg-primary text-on-primary flex items-center justify-center font-display text-[1.5rem] font-bold shadow-card relative z-10"
+                  aria-hidden="true"
+                >
+                  {milestone.year}
+                </div>
+                <Badge 
+                  variant={statusVariants[milestone.status] ?? 'coming-soon'} 
+                  label={milestone.status}
+                  class="mt-ds-md whitespace-nowrap"
+                />
+              </div>
+              
+              <!-- Content -->
+              <div class="flex-1 min-w-0 pt-ds-xs lg:pt-0">
+                <Card variant="elevated" radius="lg" padding="xl" class="h-full">
+                  <div class="flex items-start justify-between gap-ds-md mb-ds-md">
+                    <h3 itemprop="name" class="font-display text-heading-md font-bold text-ink m-0 flex-1">
+                      {milestone.title}
+                    </h3>
+                  </div>
+                  
+                  <p itemprop="description" class="text-body text-ink/80 m-0 mb-ds-lg">{milestone.description}</p>
+                  
+                  <details class="group">
+                    <summary class="flex items-center gap-ds-sm cursor-pointer text-body-sm font-semibold text-primary hover:text-primary/80 select-none">
+                      <span>View details</span>
+                      <svg class="size-4 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <ul class="mt-ds-md space-y-ds-xs list-disc list-inside text-body-sm text-ink/85" role="list">
+                      {milestone.details.map((detail) => (
+                        <li>{detail}</li>
+                      ))}
+                    </ul>
+                  </details>
+                </Card>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="text-center pt-ds-xl">
+        <div class="flex flex-col items-center gap-ds-md max-w-xl mx-auto">
+          <p class="text-body text-ink/85 m-0">
+            Want to be part of the 2027 pilot? Places are limited.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-ds-sm">
+            <a href="/pilot" class="inline-flex min-h-[44px] items-center justify-center gap-ds-xs rounded-full bg-primary text-on-primary px-ds-xl py-ds-sm font-semibold text-base leading-[1.5] tracking-[0.16px] no-underline hover:bg-primary/92 transition-colors">
+              Join the 2027 pilot
+            </a>
+            <a href="/evidence" class="inline-flex min-h-[44px] items-center justify-center gap-ds-xs rounded-full border border-hairline bg-canvas text-ink px-ds-xl py-ds-sm font-semibold text-base leading-[1.5] tracking-[0.16px] no-underline hover:bg-canvas-soft transition-colors shadow-pill">
+              See the evidence plan
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compliance Footer Note -->
+      <div class="rounded-md bg-canvas-soft p-ds-lg border border-hairline mt-ds-xl">
+        <div class="grid gap-ds-sm text-caption text-ink/80">
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Student start-up project:</strong> {COMPLIANCE_COPY.studentProjectNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Important notice:</strong> {COMPLIANCE_COPY.nonMedicalNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Last updated:</strong> {LAST_UPDATED}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

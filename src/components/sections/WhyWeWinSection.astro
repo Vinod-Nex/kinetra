@@ -1,0 +1,45 @@
+---
+import Card from '../ui/Card.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const advantages = [
+  {
+    code: '01',
+    title: 'First-person video and body data in one replay',
+    body: 'See the exact pitch angle the athlete saw, fused second by second with speed, distance, heart rate, workload, and impact telemetry.',
+  },
+  {
+    code: '02',
+    title: 'Built for many sports',
+    body: 'Designed from the ground up across football, basketball, and rugby — with an early focus on women’s teams and individual athletes.',
+  },
+  {
+    code: '03',
+    title: 'Credibility through published pilot results, not unsupported claims',
+    body: 'University validation studies, CE testing, and FIFA EPTS testing are planned before broad commercial scale.',
+  },
+] as const;
+---
+
+<section aria-labelledby="why-win-heading" class="bg-canvas py-ds-section sm:py-16" data-reveal>
+  <div class="container-kinetra flex flex-col gap-ds-xxl">
+    <SectionHeader
+      headingId="why-win-heading"
+      clock="78:00"
+      label="WHY WE CAN WIN"
+      title="Why athletes and clubs choose KINETRA."
+    />
+
+    <div class="grid grid-cols-1 gap-ds-md md:grid-cols-3">
+      {
+        advantages.map((item) => (
+          <Card variant="soft" radius="md" padding="xl" class="flex flex-col gap-ds-sm">
+            <span class="font-mono text-eyebrow font-bold text-primary">{item.code}</span>
+            <h3 class="m-0 font-display text-heading-md text-ink">{item.title}</h3>
+            <p class="m-0 text-body text-ink/80">{item.body}</p>
+          </Card>
+        ))
+      }
+    </div>
+  </div>
+</section>

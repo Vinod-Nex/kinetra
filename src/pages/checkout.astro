@@ -1,0 +1,20 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderPage from '../components/PlaceholderPage.astro';
+---
+
+<BaseLayout title="Checkout" description="Session-backed checkout placeholder for KINETRA. hardware orders." noIndex>
+  <PlaceholderPage
+    clock="41:00"
+    sectionLabel="SHOP / CHECKOUT"
+    title="Checkout"
+    description="Server-rendered checkout shell for future VAT-inclusive EUR 799 kit orders. No live payment processing is active in W1."
+    mode="ssr"
+    badgeVariant="coming-soon"
+    badgeLabel="Checkout Shell"
+    primaryCta={{ label: 'Back to cart', href: '/cart' }}
+    secondaryCta={{ label: 'Sample order status', href: '/order/demo-0001' }}
+  />
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+export interface Props {
+  clock: string;
+  label: string;
+  title: string;
+  subtitle?: string;
+  headingId?: string;
+  as?: 'h1' | 'h2' | 'h3';
+  align?: 'left' | 'center';
+  tone?: 'default' | 'on-dark' | 'on-primary';
+  class?: string;
+}
+
+const {
+  clock,
+  label,
+  title,
+  subtitle,
+  headingId,
+  as = 'h2',
+  align = 'left',
+  tone = 'default',
+  class: className = '',
+} = Astro.props;
+
+const HeadingTag = as;
+const alignClasses =
+  align === 'center' ? 'text-center items-center mx-auto max-w-3xl' : 'text-left items-start max-w-3xl';
+
+const headingSize =
+  as === 'h1'
+    ? 'font-display text-[2.25rem] sm:text-[3rem] lg:text-[4.375rem] leading-[1.03] font-bold tracking-normal'
+    : as === 'h2'
+      ? 'font-display text-[1.75rem] sm:text-[2.1875rem] lg:text-[3rem] leading-[1.14] font-bold tracking-normal'
+      : 'font-display text-[1.35rem] sm:text-[1.6875rem] leading-[1.33] font-bold tracking-normal';
+
+const eyebrowColor = tone === 'default' ? 'text-ink/75' : 'text-on-dark';
+const dotColor = tone === 'default' ? 'bg-primary' : 'bg-on-dark';
+const titleColor = tone === 'default' ? 'text-ink' : 'text-on-dark';
+const subtitleColor = tone === 'default' ? 'text-ink/80' : 'text-on-dark';
+---
+
+<header class={`flex flex-col gap-ds-md ${alignClasses} ${className}`.trim()}>
+  <p class={`inline-flex items-center gap-ds-xs font-mono text-eyebrow font-bold uppercase tracking-wider m-0 ${eyebrowColor}`}>
+    <span class={`inline-block size-2 rounded-full ${dotColor}`} aria-hidden="true"></span>
+    <span>{clock}</span>
+    <span aria-hidden="true">/</span>
+    <span>{label}</span>
+  </p>
+
+  <HeadingTag id={headingId} class={`${headingSize} ${titleColor} m-0`}>
+    {title}
+  </HeadingTag>
+
+  {
+    subtitle && (
+      <p class={`text-[1.0625rem] sm:text-lead ${subtitleColor} m-0`}>
+        {subtitle}
+      </p>
+    )
+  }
+</header>

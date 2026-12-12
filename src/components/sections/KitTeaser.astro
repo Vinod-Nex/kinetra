@@ -1,0 +1,186 @@
+---
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const hardwarePoints = [
+  {
+    num: '1',
+    title: 'Chest AI camera',
+    detail: '4K wide-angle lens, on-board AI chip.',
+  },
+  {
+    num: '2',
+    title: 'Heart-rate electrodes',
+    detail: 'Built into the chest band.',
+  },
+  {
+    num: '3',
+    title: 'Back sensor pod',
+    detail:
+      'Between the shoulder blades: multi-constellation GPS 10 to 25 Hz, 9-axis motion and high-g impact sensor, battery about 2.5 to 3 h.',
+  },
+] as const;
+---
+
+<section aria-labelledby="what-we-sell-heading" class="bg-canvas py-ds-section sm:py-16" data-reveal>
+  <div class="container-kinetra flex flex-col gap-ds-xxl">
+    <SectionHeader
+      headingId="what-we-sell-heading"
+      clock="18:00"
+      label="WHAT WE SELL"
+      title="One complete kit. Everything included."
+      subtitle="Vest hardware, mobile app, and web platform built to work together without ongoing fees."
+    />
+
+    <!-- Signature oversized pastel feature card (rounded-xl 72px, accent-purple-soft #f8eefe) -->
+    <Card variant="pastel-purple" radius="xl" padding="section">
+      <div class="grid grid-cols-1 items-center gap-ds-xxl lg:grid-cols-12">
+        <!-- Small Vest Drawing + Replay Scrub Bar -->
+        <div class="flex flex-col gap-ds-md lg:col-span-5">
+          <div class="rounded-md bg-canvas p-ds-lg shadow-card">
+            <div class="mb-ds-sm flex items-center justify-between">
+              <span class="font-mono text-caption font-semibold uppercase tracking-wider text-ink/75">GEN 1 HARDWARE</span>
+              <Badge variant="purple" label="3-part kit" />
+            </div>
+
+            <svg
+              viewBox="0 0 320 300"
+              width="320"
+              height="300"
+              class="mx-auto block h-auto w-full max-w-[280px]"
+              role="img"
+              aria-label="Diagram of KINETRA performance vest showing (1) Chest AI camera, (2) Heart-rate electrodes in the chest band, and (3) Back sensor pod between shoulder blades"
+            >
+              <!-- Vest Silhouette -->
+              <path
+                d="M95 36 L132 36 C138 56 182 56 188 36 L225 36 L252 84 L224 108 L220 262 L100 262 L96 108 L68 84 Z"
+                fill="#1f1f21"
+                stroke="#2b2c2f"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+
+              <!-- Collar depth -->
+              <path d="M132 36 C140 64 180 64 188 36" fill="none" stroke="#8c8f97" stroke-width="2" />
+
+              <!-- Flex cable over shoulder (links camera 1 and back pod 3) -->
+              <path
+                d="M160 116 C160 88 188 76 196 42"
+                fill="none"
+                stroke="#4d8ced"
+                stroke-width="2.5"
+                stroke-dasharray="4 3"
+              />
+
+              <!-- (2) Chest Band + Heart-Rate Electrodes -->
+              <rect x="98" y="138" width="124" height="22" rx="4" fill="#964ac0" />
+              <rect x="108" y="144" width="24" height="10" rx="2" fill="#f8eefe" fill-opacity="0.35" stroke="#ffffff" stroke-width="1" />
+              <rect x="188" y="144" width="24" height="10" rx="2" fill="#f8eefe" fill-opacity="0.35" stroke="#ffffff" stroke-width="1" />
+
+              <!-- (1) Chest AI Camera -->
+              <rect x="142" y="114" width="36" height="24" rx="6" fill="#2b2c2f" stroke="#4d8ced" stroke-width="2" />
+              <circle cx="160" cy="126" r="6" fill="#1868db" stroke="#ffffff" stroke-width="1.5" />
+              <circle cx="160" cy="126" r="2" fill="#ffffff" />
+
+              <!-- (3) Back Sensor Pod (dashed outline between shoulder blades) -->
+              <rect x="140" y="64" width="40" height="26" rx="5" fill="#2b2c2f" stroke="#e4e2e7" stroke-width="1.5" stroke-dasharray="3 2" />
+
+              <!-- Numbered callouts (1), (2), (3) -->
+              <circle cx="62" cy="126" r="13" fill="#1868db" />
+              <text x="62" y="130" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="800">1</text>
+              <line x1="75" y1="126" x2="140" y2="126" stroke="#1868db" stroke-width="1.5" />
+
+              <circle cx="62" cy="166" r="13" fill="#964ac0" />
+              <text x="62" y="170" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="800">2</text>
+              <line x1="75" y1="166" x2="112" y2="152" stroke="#964ac0" stroke-width="1.5" />
+
+              <circle cx="258" cy="77" r="13" fill="#1f1f21" />
+              <text x="258" y="81" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="800">3</text>
+              <line x1="182" y1="77" x2="245" y2="77" stroke="#292a2e" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <!-- Replay scrub bar under product visual -->
+          <div class="flex flex-col gap-ds-xxs px-ds-xs">
+            <div class="flex items-center justify-between font-mono text-[11px] font-semibold text-ink/75">
+              <span>KIT / LIVE SYNC</span>
+              <span class="text-primary">BLE + WI-FI</span>
+            </div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-canvas border border-hairline">
+              <div class="h-full w-2/3 rounded-full bg-primary"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specs & Pricing Details -->
+        <div class="flex flex-col gap-ds-lg lg:col-span-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-ds-md border-b border-hairline pb-ds-md">
+            <div>
+              <p class="m-0 font-mono text-eyebrow font-bold uppercase tracking-wider text-primary">Complete kit</p>
+              <p class="m-0 mt-1 font-display text-display-md font-bold leading-none text-ink">
+                EUR 799 <span class="whitespace-nowrap text-body-sm font-semibold text-ink/75">incl. VAT</span>
+              </p>
+            </div>
+            <Badge variant="coming-soon" label="2028 Launch Planned" />
+          </div>
+
+          <p class="m-0 text-body-lg font-semibold text-ink">
+            No subscription, free updates until the model generation leaves support.
+          </p>
+
+          <ol class="m-0 flex list-none flex-col gap-ds-sm p-0">
+            {
+              hardwarePoints.map((pt) => (
+                <li class="flex items-start gap-ds-sm rounded-sm border border-hairline bg-canvas p-ds-md">
+                  <span class="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-soft font-mono text-caption font-bold text-primary">
+                    {pt.num}
+                  </span>
+                  <div class="flex flex-col gap-ds-xxs">
+                    <span class="text-body font-semibold text-ink">{pt.title}</span>
+                    <span class="text-body-sm text-ink/80">{pt.detail}</span>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+
+          <p class="m-0 text-body-sm text-ink/80">
+            A flex cable over the shoulder links camera and pod. Bluetooth sends live metrics, Wi-Fi uploads video. Extras include custom colours, club logos, add-ons, and special editions.
+          </p>
+
+          <div class="flex flex-wrap gap-ds-sm">
+            <Button href="/shop" variant="primary">View kit in shop</Button>
+            <Button href="/kit" variant="secondary">Explore the kit</Button>
+          </div>
+        </div>
+      </div>
+    </Card>
+
+    <!-- App & Web Platform Two Cards -->
+    <div class="grid grid-cols-1 gap-ds-md md:grid-cols-2">
+      <Card variant="pastel-blue" radius="md" padding="xl" class="flex flex-col justify-between gap-ds-md">
+        <div class="flex flex-col gap-ds-sm">
+          <span class="font-mono text-eyebrow font-bold uppercase tracking-wider text-primary">SOFTWARE 01</span>
+          <h3 class="m-0 font-display text-heading-md text-ink">Mobile app</h3>
+          <p class="m-0 text-body text-ink/85">
+            Synced replay and personal AI feedback on iOS and Android. Receive live metrics via Bluetooth and upload full 4K match video over Wi-Fi.
+          </p>
+        </div>
+        <p class="m-0 font-mono text-caption font-semibold text-primary">Included with complete kit</p>
+      </Card>
+
+      <Card variant="pastel-blue" radius="md" padding="xl" class="flex flex-col justify-between gap-ds-md">
+        <div class="flex flex-col gap-ds-sm">
+          <span class="font-mono text-eyebrow font-bold uppercase tracking-wider text-primary">SOFTWARE 02</span>
+          <h3 class="m-0 font-display text-heading-md text-ink">Web platform</h3>
+          <p class="m-0 text-body text-ink/85">
+            Dashboards for coaches, teams and scouts. Review synced clips, compare workload blocks, and manage athlete-controlled sharing.
+          </p>
+        </div>
+        <p class="m-0 font-mono text-caption font-semibold text-primary">Included with complete kit</p>
+      </Card>
+    </div>
+  </div>
+</section>

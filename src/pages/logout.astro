@@ -1,0 +1,106 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import { verifyCsrfSubmission } from '../lib/authSecurity';
+import { performSignOut } from '../lib/authService';
+
+let csrfError = false;
+const deletedAccount = Astro.url.searchParams.get('deleted') === '1';
+
+if (Astro.request.method === 'POST') {
+  try {
+    const formData = await Astro.request.formData();
+    const submittedCsrf = formData.get('csrfToken')?.toString() ?? '';
+    if (verifyCsrfSubmission(Astro.request, Astro.cookies, submittedCsrf)) {
+      await performSignOut({
+        request: Astro.request,
+        cookies: Astro.cookies,
+        scope: 'local',
+      });
+      Astro.locals.user = null;
+    } else {
+      csrfError = true;
+    }
+  } catch {
+    csrfError = true;
+  }
+}
+
+const stillLoggedIn = Boolean(Astro.locals.user);
+---
+
+<BaseLayout
+  title="Log Out"
+  description="Your KINETRA. session status and sign-out confirmation."
+  noIndex
+>
+  <section class="bg-canvas py-ds-section">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <div class="mx-auto w-full max-w-[560px]">
+        <SectionHeader
+          as="h1"
+          clock="53:00"
+          label="AUTH / SIGN OUT"
+          title={stillLoggedIn ? 'Confirm sign out' : 'You are logged out'}
+          subtitle={
+            deletedAccount
+              ? 'Your account data and active cookies have been removed.'
+              : stillLoggedIn
+                ? 'Confirm below to clear your active session and authentication cookies on this browser.'
+                : 'Your session and cookies have been cleared safely.'
+          }
+        />
+
+        <Card variant="paper" radius="md" padding="xl" class="mt-ds-lg border border-hairline">
+          {
+            csrfError && (
+              <div
+                role="alert"
+                class="mb-ds-md rounded-sm border border-accent-purple/40 bg-accent-purple-soft px-ds-md py-ds-sm text-body-sm font-semibold text-ink"
+              >
+                Security token expired. Click the button below to finish logging out.
+              </div>
+            )
+          }
+
+          {
+            stillLoggedIn ? (
+              <div class="flex flex-col gap-ds-md">
+                <p class="m-0 text-body text-ink/85">
+                  Signed in as <strong class="text-ink">{Astro.locals.user?.email}</strong>.
+                </p>
+                <form action="/logout" method="post" class="flex flex-wrap gap-ds-sm">
+                  <input type="hidden" name="csrfToken" value={Astro.locals.csrfToken} />
+                  <Button type="submit" variant="primary">
+                    Log out now
+                  </Button>
+                  <Button href="/account" variant="secondary">
+                    Stay in account
+                  </Button>
+                </form>
+              </div>
+            ) : (
+              <div class="flex flex-col gap-ds-md">
+                <p class="m-0 text-body text-ink/85">
+                  See what you saw. Understand what you did. Improve what comes next.
+                </p>
+                <div class="flex flex-wrap gap-ds-sm">
+                  <Button href="/login" variant="primary">
+                    Log in again
+                  </Button>
+                  <Button href="/" variant="secondary">
+                    Back to home
+                  </Button>
+                </div>
+              </div>
+            )
+          }
+        </Card>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

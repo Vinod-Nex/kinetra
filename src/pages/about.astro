@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Card from '../components/ui/Card.astro';
+import DraftLawyerBanner from '../components/ui/DraftLawyerBanner.astro';
+import Badge from '../components/ui/Badge.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import { SITE_CONFIG, COMPLIANCE_COPY } from '../lib/brand';
+import type { AstroGlobal } from 'astro';
+
+const LAST_UPDATED = '2026-12-10';
+
+const team = [
+  {
+    name: '[Name Surname]',
+    role: 'CEO & Co-founder',
+    bio: 'Former student-athlete turned founder. Leads strategy, fundraising, and athlete-first product vision.',
+    linkedin: 'https://linkedin.com/in/placeholder',
+  },
+  {
+    name: '[Name Surname]',
+    role: 'CTO & Co-founder',
+    bio: 'Embedded systems and AI engineer. Architects the sensor fusion pipeline and on-device inference.',
+    linkedin: 'https://linkedin.com/in/placeholder',
+  },
+  {
+    name: '[Name Surname]',
+    role: 'Head of Product',
+    bio: 'Product leader with sports-tech experience. Owns the replay experience and coach/athlete workflows.',
+    linkedin: 'https://linkedin.com/in/placeholder',
+  },
+  {
+    name: '[Name Surname]',
+    role: 'Head of Sport Science',
+    bio: 'PhD in biomechanics. Validates workload models, designs pilot protocols, and leads university partnerships.',
+    linkedin: 'https://linkedin.com/in/placeholder',
+  },
+];
+
+const values = [
+  {
+    title: 'Athlete-first',
+    description: 'Every decision starts with the person wearing the vest. Data ownership, comfort, and actionable insight come before engagement metrics or upsell.',
+  },
+  {
+    title: 'Evidence over hype',
+    description: 'Claims are published, not promised. We run pilot studies, university validation, and regulatory testing before shipping. No accuracy or injury-prevention claim is made until results are peer-reviewed.',
+  },
+  {
+    title: 'Your data is yours',
+    description: 'Video and biometric data belong to the athlete. Sharing is explicit, revocable, and auditable. GDPR-first architecture with extra safeguards for minors.',
+  },
+];
+
+const mission = 'KINETRA. exists to give every athlete the same replay power once reserved for elite pros. By fusing first-person video with body telemetry, we turn subjective memory into objective review — so coaches coach better, athletes learn faster, and teams win more.';
+
+---
+
+<BaseLayout
+  title="About"
+  description="About KINETRA., the student start-up building an athlete-first AI performance vest with first-person replay. Our story, mission, values, and team."
+  ogImage="/og-kinetra.svg"
+>
+  <div class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl">
+      <!-- Breadcrumb -->
+      <Breadcrumb currentPath="/about" />
+
+            <DraftLawyerBanner />
+
+<!-- Hero Section -->
+      <SectionHeader
+        clock="00:00"
+        label="ABOUT"
+        title="Built for athletes who own their game"
+        subtitle="KINETRA. is a student start-up project creating multi-sport first-person replay and wearable telemetry with human-centric data ownership."
+        as="h1"
+      />
+
+      <!-- Mission -->
+      <section aria-labelledby="mission-heading" class="max-w-3xl">
+        <h2 id="mission-heading" class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-md">
+          Our mission
+        </h2>
+        <p class="text-body-lg text-ink/80 m-0">{mission}</p>
+        <p class="mt-ds-md text-caption text-ink/80 m-0">
+          {COMPLIANCE_COPY.studentProjectNotice}
+        </p>
+      </section>
+
+      <!-- Values -->
+      <section aria-labelledby="values-heading" class="max-w-3xl">
+        <h2 id="values-heading" class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-lg">
+          Our values
+        </h2>
+        <div class="grid gap-ds-lg md:grid-cols-3">
+          {values.map((value) => (
+            <Card variant="elevated" radius="lg" padding="xl" class="flex flex-col">
+              <h3 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-sm">
+                {value.title}
+              </h3>
+              <p class="text-body text-ink/80 m-0 flex-1">{value.description}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <!-- Story -->
+      <section aria-labelledby="story-heading" class="max-w-3xl">
+        <h2 id="story-heading" class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-md">
+          Our story
+        </h2>
+        <div class="prose prose-ink max-w-none">
+          <p class="text-body text-ink/80 m-0 mb-ds-md">
+            KINETRA. began in <strong>December 2026</strong> as a student start-up project in the <em>Seminar: Business ideas on cyberspace</em> at university. The founding team — athletes, engineers, and sport scientists — shared a frustration: elite replay tools were locked behind six-figure budgets, while grassroots and semi-pro players had nothing but memory.
+          </p>
+          <p class="text-body text-ink/80 m-0 mb-ds-md">
+            We asked: what if the player's own point of view — the first-person perspective — could be fused with workload data into a single, shareable replay? No sideline cameras. No manual tagging. Just the vest, the camera, and the athlete's truth.
+          </p>
+          <p class="text-body text-ink/80 m-0 mb-ds-md">
+            The <strong>2027 pilot year</strong> is our build-and-validate phase: five pilot clubs, a university validation study, and planned CE marking and FIFA EPTS testing. General availability targets 2028 after evidence is published.
+          </p>
+          <p class="text-body text-ink/80 m-0">
+            <strong>Legal entity:</strong> {SITE_CONFIG.legalName}<br />
+            <strong>Contact:</strong> <a href={`mailto:${SITE_CONFIG.contactEmail}`} class="text-primary underline hover:no-underline">{SITE_CONFIG.contactEmail}</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- Team -->
+      <section aria-labelledby="team-heading" class="max-w-3xl">
+        <div class="flex items-center justify-between mb-ds-lg">
+          <h2 id="team-heading" class="font-display text-heading-lg font-bold text-ink m-0">
+            The team
+          </h2>
+          <Badge variant="pilot" label="Student Start-up" />
+        </div>
+        <div class="grid gap-ds-lg sm:grid-cols-2 lg:grid-cols-4">
+          {team.map((member) => (
+            <Card variant="elevated" radius="lg" padding="xl" class="flex flex-col">
+              <div class="flex items-center gap-ds-sm mb-ds-sm">
+                <div class="size-10 rounded-full bg-blue-soft flex items-center justify-center">
+                  <span class="text-caption font-bold text-primary" aria-hidden="true">
+                    {member.name.charAt(1).toUpperCase()}{member.role.charAt(0).toUpperCase()}
+                  </span>
+                </div>
+                <div>
+                  <p class="font-display text-body-sm font-bold text-ink m-0">{member.name}</p>
+                  <p class="text-caption text-ink/80 m-0">{member.role}</p>
+                </div>
+              </div>
+              <p class="text-body-sm text-ink/80 m-0 flex-1 mb-ds-md">{member.bio}</p>
+              <a
+                href={member.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-ds-xs text-caption font-semibold text-primary no-underline hover:underline"
+              >
+                LinkedIn
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <!-- Compliance Footer Note -->
+      <div class="rounded-md bg-canvas-soft p-ds-lg border border-hairline mt-ds-xl">
+        <div class="grid gap-ds-sm text-caption text-ink/80">
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Student start-up project:</strong> {COMPLIANCE_COPY.studentProjectNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Important notice:</strong> {COMPLIANCE_COPY.nonMedicalNotice} {COMPLIANCE_COPY.privacyNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Last updated:</strong> {LAST_UPDATED}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

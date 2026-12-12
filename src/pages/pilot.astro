@@ -1,0 +1,360 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormField from '../components/ui/FormField.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Toast from '../components/ui/Toast.astro';
+
+const roleOptions = [
+  { value: 'Athlete', label: 'Athlete' },
+  { value: 'Coach', label: 'Coach' },
+  { value: 'Club or academy', label: 'Club or academy' },
+  { value: 'University', label: 'University' },
+  { value: 'Other', label: 'Other' },
+];
+
+const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
+const supabaseConfigured = Boolean(
+  (import.meta.env.PUBLIC_SUPABASE_URL ?? '').trim() && (import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '').trim(),
+);
+const resendConfigured = Boolean((import.meta.env.RESEND_API_KEY ?? '').trim());
+const demoMode = !supabaseConfigured || !resendConfigured;
+---
+
+<BaseLayout
+  title="Help us test KINETRA."
+  description="Apply for the limited 2027 KINETRA. build and pilot. Places are limited for athletes, coaches, clubs, and universities."
+  noIndex
+>
+  <SectionHeader
+    headingId="pilot-heading"
+    as="h1"
+    clock="45:00"
+    label="PILOT 2027"
+    title="Help us test KINETRA."
+    subtitle="Athlete, coach or club? Help us test KINETRA."
+  />
+
+  <p id="pilot-intro" class="m-0 text-body-sm text-ink/80 max-w-2xl">
+    Pilot places are limited. 2027 is the build and pilot year: selected clubs, coaches, and universities help validate the vest,
+    camera, and replay app ahead of CE and FIFA EPTS testing. Register your interest below.
+  </p>
+
+  {demoMode && (
+    <p class="m-0 mt-ds-xs text-caption text-ink/60 font-mono">
+      Demo mode: submissions are logged locally and no external email is sent. Configure Supabase and Resend to go live.
+    </p>
+  )}
+
+  <div id="pilot-form-wrap" class="mt-ds-section">
+    <Card variant="elevated" radius="md" padding="section" class="max-w-2xl">
+      <form
+        id="pilot-form"
+        data-turnstile-key={turnstileSiteKey || undefined}
+        data-demo={demoMode}
+        class="flex flex-col gap-ds-md"
+      >
+        <div class="grid grid-cols-1 gap-ds-md sm:grid-cols-2">
+          <FormField
+            id="pilot-name"
+            name="name"
+            type="text"
+            label="Name"
+            placeholder="Alex Morgan"
+            autocomplete="name"
+            required
+          />
+          <FormField
+            id="pilot-email"
+            name="email"
+            type="email"
+            label="Email"
+            placeholder="alex@club.example"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="grid grid-cols-1 gap-ds-md sm:grid-cols-2">
+          <FormField
+            id="pilot-role"
+            name="role"
+            type="select"
+            label="Role"
+            options={roleOptions}
+            required
+          />
+          <FormField
+            id="pilot-sport"
+            name="sport"
+            type="text"
+            label="Sport"
+            placeholder="Football"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <FormField
+          id="pilot-message"
+          name="message"
+          type="textarea"
+          label="Message"
+          placeholder="Tell us about your team, training schedule, and what you want to test."
+          rows={4}
+          required
+        />
+
+        <div class="flex items-start gap-ds-sm">
+          <input
+            id="pilot-consent"
+            name="consent"
+            type="checkbox"
+            value="on"
+            class="mt-[3px] shrink-0 rounded-sm border-hairline text-primary focus:ring-primary"
+          />
+          <label for="pilot-consent" class="text-body-sm text-ink/90 leading-[1.5] cursor-pointer select-none">
+            I consent to KINETRA. storing my name, email, and message so the team can contact me about the pilot. You can ask to see,
+            correct, or delete your data at any time under our GDPR-first privacy approach.
+          </label>
+        </div>
+        <p id="pilot-consent-error" role="alert" hidden class="m-0 mt-ds-xs text-caption font-semibold text-accent-purple">
+          You must consent to us storing your details to contact you.
+        </p>
+
+        <!-- Honeypot: hidden field left blank by humans; bots tend to fill it. -->
+        <label style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0" aria-hidden="true">
+          Leave this field blank
+        </label>
+        <input
+          id="pilot-honeypot"
+          name="website"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+          style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0"
+          aria-hidden="true"
+        />
+
+        <div id="pilot-turnstile" class="mt-ds-xs"></div>
+
+        <div class="mt-ds-xs flex flex-col sm:flex-row sm:items-end sm:justify-between gap-ds-md">
+          <p id="pilot-banner" role="alert" aria-live="polite" hidden class="m-0 text-caption font-semibold text-accent-purple"></p>
+          <Button id="pilot-submit" type="submit" variant="primary">
+            Send pilot application
+          </Button>
+        </div>
+      </form>
+
+      <div id="pilot-live" aria-live="polite" class="mt-ds-md hidden"></div>
+    </Card>
+  </div>
+
+  <div id="pilot-success-wrap" hidden class="mt-ds-section">
+    <Card variant="elevated" radius="md" padding="section" class="max-w-2xl">
+      <div class="flex flex-col items-center gap-ds-md text-center">
+        <span class="inline-flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary font-bold text-body-lg">
+          ✔
+        </span>
+        <h2 class="font-display text-[1.75rem] font-bold text-ink m-0">Thank you, pilot applicant.</h2>
+        <p class="m-0 text-body text-ink/80">
+          Your interest has been recorded{demoMode ? ' (demo mode: logged locally)' : ''}. We will be in touch about next steps.
+        </p>
+      </div>
+
+      <div class="mt-ds-section border-t border-hairline pt-ds-xl">
+        <h3 class="font-semibold text-ink m-0 mb-ds-md">What happens next</h3>
+        <ol class="list-decimal list-inside gap-ds-sm m-0 text-body-sm text-ink/80">
+          <li><strong>We reply within 5 working days.</strong> You will hear from the KINETRA. team by email.</li>
+          <li><strong>A short call.</strong> We confirm your level, kit size, training goals, and pilot dates.</li>
+          <li><strong>Kit allocation.</strong> Pilot units are assigned as places become available during the 2027 build and pilot year.</li>
+        </ol>
+      </div>
+
+      <div class="mt-ds-lg flex flex-col sm:flex-row gap-ds-md justify-center">
+        <Button as="a" href="/contact" variant="secondary">Contact the team</Button>
+        <Button as="a" href="/faq" variant="secondary">Read the FAQ</Button>
+      </div>
+    </Card>
+  </div>
+
+  <script>
+    import { actions, isInputError } from 'astro:actions';
+
+    (() => {
+    const form = document.getElementById('pilot-form');
+    const formWrap = document.getElementById('pilot-form-wrap');
+    const successWrap = document.getElementById('pilot-success-wrap');
+    const live = document.getElementById('pilot-live');
+    const banner = document.getElementById('pilot-banner');
+    const submitBtn = document.getElementById('pilot-submit');
+    const demoNote = document.getElementById('pilot-demo-note');
+
+    if (!form || !submitBtn) return;
+
+    const turnstileKey = form.dataset.turnstileKey ?? '';
+    const isDemo = form.dataset.demo === 'true';
+
+    let widgetId = null;
+
+    function loadTurnstile() {
+      if (!turnstileKey || window.turnstile) return;
+      const script = document.createElement('script');
+      script.src = `https://challenges.cloudflare.com/turnstile/v0/?apiKey=${encodeURIComponent(turnstileKey)}&render=onload`;
+      script.async = true;
+      script.onload = () => {
+        if (window.turnstile) {
+          widgetId = window.turnstile.render('pilot-turnstile', {
+            sitekey: turnstileKey,
+            callback: () => {},
+            'expired-callback': () => {},
+          });
+        }
+      };
+      document.head.appendChild(script);
+    }
+    loadTurnstile();
+
+    function clearErrors() {
+      banner.hidden = true;
+      banner.textContent = '';
+      live.textContent = '';
+      form.querySelectorAll('[id$="-error"]').forEach((el) => {
+        el.hidden = true;
+        el.textContent = '';
+      });
+      form.querySelectorAll('input, select, textarea').forEach((el) => el.removeAttribute('aria-invalid'));
+    }
+
+    function showFieldError(name, message) {
+      const input = document.getElementById(`pilot-${name}`);
+      const errorEl = document.getElementById(`pilot-${name}-error`);
+      if (input) input.setAttribute('aria-invalid', 'true');
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.hidden = false;
+      }
+    }
+
+    const fieldIds = {
+      name: 'pilot-name',
+      email: 'pilot-email',
+      role: 'pilot-role',
+      sport: 'pilot-sport',
+      message: 'pilot-message',
+      consent: 'pilot-consent',
+    };
+
+    // Inline clearing: remove a field error as soon as the user edits it.
+    form.addEventListener('input', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement)) return;
+      const id = target.id;
+      const errorEl = document.getElementById(`${id}-error`);
+      if (errorEl && !errorEl.hidden) {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+        target.removeAttribute('aria-invalid');
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        live.textContent = 'Please fix the highlighted errors before sending.';
+        return;
+      }
+
+      if (widgetId !== null) {
+        const token = window.turnstile.getResponse(widgetId) ?? '';
+        if (!token) {
+          banner.textContent = 'Please complete the security check.';
+          banner.hidden = false;
+          live.textContent = 'Please complete the security check.';
+          return;
+        }
+      }
+
+      const formData = new FormData(form);
+      const payload = {
+        name: String(formData.get('name') ?? ''),
+        email: String(formData.get('email') ?? ''),
+        role: String(formData.get('role') ?? ''),
+        sport: String(formData.get('sport') ?? ''),
+        message: String(formData.get('message') ?? ''),
+        consent: formData.get('consent') === 'on',
+        turnstileToken: widgetId !== null ? (window.turnstile.getResponse(widgetId) ?? '') : '',
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.setAttribute('aria-busy', 'true');
+      live.textContent = 'Sending your application…';
+
+      try {
+        const result = await actions.pilotSignup(payload);
+
+        if (result.error) {
+          if (isInputError(result.error)) {
+            const fields = result.error.fields ?? {};
+            for (const [field, issues] of Object.entries(fields)) {
+              const id = fieldIds[field];
+              if (id && Array.isArray(issues) && issues.length) {
+                showFieldError(field, String(issues[0]));
+              }
+            }
+            const handledFields = ['name', 'email', 'role', 'sport', 'message', 'consent'];
+            if (!handledFields.some((f) => fields[f])) {
+              banner.textContent = result.error.message ?? 'Could not submit. Please try again.';
+              banner.hidden = false;
+              live.textContent = banner.textContent;
+            }
+          } else {
+            banner.textContent = result.error.message ?? 'Could not submit. Please try again.';
+            banner.hidden = false;
+            live.textContent = banner.textContent;
+          }
+          return;
+        }
+
+        const data = result.data;
+        if (data.ok) {
+          formWrap.hidden = true;
+          successWrap.hidden = false;
+          live.textContent = data.demo
+            ? 'Application recorded in demo mode. Thank you.'
+            : 'Application submitted. Thank you.';
+          return;
+        }
+
+        banner.textContent = data.error ?? 'Could not submit. Please try again.';
+        banner.hidden = false;
+        live.textContent = banner.textContent;
+      } catch (err) {
+        const fieldErrors = (err && err.fieldErrors) || {};
+        const message = err?.message ?? 'Could not submit. Please try again.';
+        live.textContent = message;
+
+        for (const [field, errors] of Object.entries(fieldErrors)) {
+          const id = fieldIds[field];
+          if (id && Array.isArray(errors) && errors.length) {
+            showFieldError(field, String(errors[0]));
+          }
+        }
+
+        if (!fieldErrors.name && !fieldErrors.email && !fieldErrors.role && !fieldErrors.sport && !fieldErrors.message && !fieldErrors.consent) {
+          banner.textContent = message;
+          banner.hidden = false;
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute('aria-busy');
+      }
+    });
+
+  })();
+  </script>
+</BaseLayout>

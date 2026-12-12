@@ -1,0 +1,86 @@
+---
+import Accordion from '../ui/Accordion.astro';
+import Button from '../ui/Button.astro';
+
+const troubleshootingItems = [
+  {
+    id: 'no-gps-fix',
+    question: 'No GPS fix acquired',
+    answer: 'Stand outdoors with a clear view of the sky — buildings, trees, and stadium roofs block satellite signals. Wait up to 60 seconds for multi-constellation acquisition (GPS, GLONASS, Galileo, BeiDou). Ensure the back pod is not covered by a backpack or thick clothing. Hardware-specific detail: To be confirmed.',
+    category: 'GPS',
+  },
+  {
+    id: 'band-not-reading-hr',
+    question: 'Chest band not reading heart rate',
+    answer: 'Moisten the electrode pads with water or electrode gel before putting the vest on. Ensure the chest band is snug — the electrodes must maintain consistent skin contact during movement. Check that the band is oriented correctly (logo upright, centered on sternum). If readings drop during high-intensity sprints, tighten the band slightly. Hardware-specific detail: To be confirmed.',
+    category: 'Heart rate',
+  },
+  {
+    id: 'camera-not-found',
+    question: 'Chest camera not found during pairing',
+    answer: 'Confirm the camera is charged (LED solid green). The camera pairs automatically when the back pod pairs — it does not appear as a separate Bluetooth device. If the camera LED is off, charge for at least 30 minutes. Restart the app and re-scan. Hardware-specific detail: To be confirmed.',
+    category: 'Camera',
+  },
+  {
+    id: 'upload-stuck',
+    question: 'Video upload stuck or not starting',
+    answer: 'Uploads only run on 2.4 GHz Wi-Fi — 5 GHz is not supported (To be confirmed). Verify the vest is connected to a known network in Settings → Wi-Fi. The vest must be awake (not in deep sleep) to upload; a short press of the pod button wakes it. Large sessions (90+ min) may take 20–40 minutes on typical club Wi-Fi. Check storage: if under 1 GB free, delete old sessions from the app.',
+    category: 'Wi-Fi / Upload',
+  },
+  {
+    id: 'battery-drains-fast',
+    question: 'Battery drains faster than expected',
+    answer: 'Cold temperatures (< 5 °C) reduce lithium-ion capacity by 20–30%. Continuous 4K recording uses more power than 1080p. GPS at 25 Hz draws more than 10 Hz — lower the rate in Settings if you don\'t need maximum resolution. Firmware updates can improve power management; check for updates in the app. Hardware-specific detail: To be confirmed.',
+    category: 'Battery',
+  },
+  {
+    id: 'firmware-update-failed',
+    question: 'Firmware update failed',
+    answer: 'Keep the vest within 2 m of the phone during the entire update — do not close the app or lock the screen. Ensure both pod and camera are above 50% battery before starting. If the update stalls, force-close the app, power-cycle the pod (hold button 10 s), and retry. A failed update leaves the previous firmware intact. Hardware-specific detail: To be confirmed.',
+    category: 'Firmware',
+  },
+  {
+    id: 'wrong-player-view-angle',
+    question: 'Wrong player view angle in replay',
+    answer: 'During calibration (Step 6), check the camera preview and rotate the vest on your torso until the horizon is level and the pitch fills the frame. The chest camera has a fixed wide-angle lens — it cannot be zoomed or panned in software. If the angle shifts during play, the chest band may be loose; retighten. Hardware-specific detail: To be confirmed.',
+    category: 'Camera / Replay',
+  },
+  {
+    id: 'app-cannot-find-pod',
+    question: 'App cannot find the pod during pairing',
+    answer: 'Ensure Bluetooth is enabled on your phone (iOS: Settings → Privacy → Bluetooth; Android: Location permission required for BLE scanning). The pod must be awake — short-press the pod button to wake it from deep sleep. Move other BLE devices (headphones, watches) away during pairing. Restart the phone\'s Bluetooth if scanning hangs. Hardware-specific detail: To be confirmed.',
+    category: 'Bluetooth',
+  },
+  {
+    id: 'bluetooth-permission-denied',
+    question: 'Bluetooth permission denied',
+    answer: 'iOS: Go to Settings → KINETRA → Bluetooth and toggle on. Android: Settings → Apps → KINETRA → Permissions → Nearby devices / Location → Allow. The app needs Bluetooth permission to scan and connect; without it, the pod will never appear in the device list. Reopen the app after granting permission.',
+    category: 'Permissions',
+  },
+  {
+    id: 'wifi-5ghz-not-supported',
+    question: 'Wi-Fi 5 GHz network not shown / not supported',
+    answer: 'The vest\'s Wi-Fi radio operates on 2.4 GHz only (802.11 b/g/n). 5 GHz networks will not appear in the network list. If your router broadcasts a single SSID for both bands, split them into separate SSIDs (e.g., "ClubWiFi-2.4" and "ClubWiFi-5") and connect the vest to the 2.4 GHz one. Hardware-specific detail: To be confirmed.',
+    category: 'Wi-Fi',
+  },
+];
+
+const { class: className = '' } = Astro.props;
+---
+
+<section id="troubleshooting" class={`mt-ds-section ${className}`} aria-labelledby="troubleshooting-heading">
+  <header class="mb-ds-xl">
+    <p class="font-mono text-eyebrow font-bold uppercase tracking-wider text-primary">SUPPORT</p>
+    <h2 id="troubleshooting-heading" class="mt-2 font-display text-heading-lg text-ink">Troubleshooting</h2>
+    <p class="mt-2 text-lead text-ink/85">Common setup and runtime issues with step-by-step fixes. Items marked <strong>Hardware-specific detail: To be confirmed</strong> are placeholders pending final 2027 hardware validation.</p>
+  </header>
+
+  <Accordion items={troubleshootingItems} class="mb-ds-xl" />
+
+  <div class="text-center">
+    <Button variant="secondary" href="/support">
+      Contact support
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+    </Button>
+  </div>
+</section>

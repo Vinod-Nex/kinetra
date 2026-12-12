@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Card from '../components/ui/Card.astro';
+import DraftLawyerBanner from '../components/ui/DraftLawyerBanner.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Badge from '../components/ui/Badge.astro';
+import { SITE_CONFIG, COMPLIANCE_COPY } from '../lib/brand';
+
+const LAST_UPDATED = '2026-12-10';
+
+const warrantySections = [
+  {
+    id: 'hardware',
+    title: 'Hardware limited warranty',
+    content: `
+      <p class="m-0 mb-ds-md">KINETRA. warrants the Kit (vest, chest camera, back sensor pod, charger, cables) against defects in materials and workmanship under normal use for <strong>2 years</strong> from the date of delivery to the original purchaser (EU consumer law minimum).</p>
+      
+      <h3 class="font-semibold text-ink m-0 mb-ds-sm mt-ds-md">What's covered</h3>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Manufacturing defects in vest fabric, stitching, electrode contacts</li>
+        <li>Camera module: lens, sensor, on-board AI chip, flex cable connection</li>
+        <li>Back pod: GPS/IMU sensors, battery, wireless modules, housing</li>
+        <li>Charger and cables: electrical safety, connector durability</li>
+      </ul>
+      
+      <h3 class="font-semibold text-ink m-0 mb-ds-sm mt-ds-md">What's not covered</h3>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Normal wear and tear (fabric abrasion, electrode contact degradation over time)</li>
+        <li>Damage from misuse, neglect, unauthorized repair, or modification</li>
+        <li>Use outside rated conditions (swimming, combat sports, >35°C/<0°C, immersion)</li>
+        <li>Cosmetic damage that doesn't affect function (scuffs, minor discoloration)</li>
+        <li>Battery capacity loss below 80% after 300 charge cycles (normal aging)</li>
+        <li>Third-party accessories not supplied by KINETRA.</li>
+      </ul>
+      
+      <h3 class="font-semibold text-ink m-0 mb-ds-sm mt-ds-md">Remedy</h3>
+      <p class="m-0 mb-ds-md text-body-sm text-ink/85">At our option: repair, replace with new or refurbished equivalent, or refund purchase price (less depreciation for age >1 year). Replacement parts warranted for remainder of original period or 90 days, whichever is longer.</p>
+    `,
+  },
+  {
+    id: 'software',
+    title: 'Software & firmware updates',
+    content: `
+      <p class="m-0 mb-ds-md"><strong>Free updates for the life of the Gen 1 model generation.</strong> Gen 2 is planned for 2032.</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li><strong>Firmware:</strong> Vest, camera, and pod — bug fixes, sensor calibration, battery optimization, new metrics</li>
+        <li><strong>Mobile app:</strong> iOS/iPadOS and Android — replay features, AI coaching, sharing, data export</li>
+        <li><strong>Web platform:</strong> Coach/team dashboards, scouting tools, data management</li>
+        <li><strong>API:</strong> Documented endpoints for third-party integrations (opt-in)</li>
+      </ul>
+      <div class="rounded-lg bg-blue-soft p-ds-md">
+        <h3 class="font-semibold text-ink m-0 mb-ds-xs">iPhone-style support model</h3>
+        <p class="text-body-sm text-ink/80 m-0">Major OS updates supported for ~5–7 years. Security patches for longer. No forced obsolescence — Gen 1 data remains exportable and accessible after Gen 2 launch.</p>
+      </div>
+    `,
+  },
+  {
+    id: 'claims',
+    title: 'Making a warranty claim',
+    content: `
+      <ol class="list-decimal list-inside text-body-sm text-ink/85 m-0 space-y-ds-md">
+        <li>Email <a href="mailto:${SITE_CONFIG.contactEmail}" class="text-primary underline hover:no-underline">${SITE_CONFIG.contactEmail}</a> with: order number, serial numbers (vest, camera, pod), description of issue, photos/video.</li>
+        <li>We'll assess remotely and issue an RMA if repair/replacement is needed.</li>
+        <li>Ship the Kit (or affected component) using our pre-paid label.</li>
+        <li>Turnaround target: 10 business days from receipt at our facility.</li>
+        <li>Loan unit program: pilot participants and pro athletes may request a temporary replacement (subject to availability).</li>
+      </ol>
+      <p class="mt-ds-md text-caption text-ink/80 m-0">Claims must be made within the warranty period. Proof of purchase required.</p>
+    `,
+  },
+  {
+    id: 'exclusions',
+    title: 'Statutory rights & exclusions',
+    content: `
+      <p class="m-0 mb-ds-md">This warranty gives you specific legal rights. You may have additional rights under your local consumer law (e.g., EU Sale of Goods Directive, national implementations) which this warranty does not limit.</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li><strong>EU consumers:</strong> 2-year legal guarantee of conformity — seller liable for lack of conformity existing at delivery.</li>
+        <li><strong>Ireland:</strong> Consumer Rights Act 2022 — up to 6 years for certain claims (statute of limitations).</li>
+        <li><strong>Commercial buyers:</strong> Warranty terms may differ; contact us for B2B agreements.</li>
+      </ul>
+      <p class="m-0 text-body-sm text-ink/85">To the extent permitted by law, KINETRA. is not liable for indirect, incidental, or consequential damages (lost training time, competition results, data loss).</p>
+    `,
+  },
+  {
+    id: 'battery',
+    title: 'Battery warranty specifics',
+    content: `
+      <p class="m-0 mb-ds-md">The vest, camera, and pod use lithium-ion batteries. Warranty covers:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Defective cells (swelling, failure to hold charge, safety circuit malfunction)</li>
+        <li>Premature capacity loss below 80% of rated capacity within 2 years or 300 cycles</li>
+      </ul>
+      <h3 class="font-semibold text-ink m-0 mb-ds-sm mt-ds-md">Best practices (not warranty conditions)</h3>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Store at 40–60% charge if unused >2 weeks</li>
+        <li>Avoid full discharge; charge after each session</li>
+        <li>Use only KINETRA.-supplied charger</li>
+        <li>Operate/charge in 0–35°C ambient</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'pilot',
+    title: '2027 Pilot hardware',
+    content: `
+      <p class="m-0 mb-ds-md">Pilot participants receive pre-production hardware. Warranty terms:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs mb-ds-md">
+        <li>Functional warranty during pilot period (defects repaired/replaced free)</li>
+        <li>If pilot participant purchases at launch: full 2-year warranty starts from purchase date</li>
+        <li>If not purchasing: return hardware at pilot end (pre-paid label provided)</li>
+        <li>Pilot hardware specs may differ from production — communicated transparently</li>
+      </ul>
+    `,
+  },
+];
+
+---
+
+<BaseLayout
+  title="Warranty & Updates"
+  description="Hardware warranty and iPhone-style free software updates until the model generation leaves support. 2-year limited warranty, Gen 1 support until Gen 2 (planned 2032)."
+  ogImage="/og-kinetra.svg"
+>
+  <div class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl max-w-3xl">
+      <Breadcrumb currentPath="/warranty" />
+      <DraftLawyerBanner />
+
+<!-- Hero -->
+      <SectionHeader
+        clock="00:00"
+        label="SUPPORT / WARRANTY"
+        title="Warranty & Software Updates"
+        subtitle="Free software updates, iPhone-style, until the model generation leaves support. Hardware warranty coverage details ahead of 2028 launch."
+        as="h1"
+      />
+
+      <p class="font-mono text-eyebrow font-semibold text-primary m-0 mb-ds-lg">Last updated: {LAST_UPDATED}</p>
+
+      <!-- Summary Cards -->
+      <div class="grid gap-ds-lg md:grid-cols-2">
+        <Card variant="elevated" radius="lg" padding="xl" class="text-center">
+          <div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-ds-md" aria-hidden="true">
+            <svg class="size-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M6 8h12M10 4v4M14 4v4"></path>
+            </svg>
+          </div>
+          <h3 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-xs">Hardware warranty</h3>
+          <p class="font-mono text-eyebrow font-semibold text-primary m-0 mb-ds-sm">2 years</p>
+          <p class="text-body-sm text-ink/85 m-0">Limited warranty against defects</p>
+        </Card>
+        <Card variant="elevated" radius="lg" padding="xl" class="text-center">
+          <div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-ds-md" aria-hidden="true">
+            <svg class="size-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-xs">Software updates</h3>
+          <p class="font-mono text-eyebrow font-semibold text-primary m-0 mb-ds-sm">Free until Gen 2</p>
+          <p class="text-body-sm text-ink/85 m-0">Gen 2 planned 2032</p>
+        </Card>
+      </div>
+
+      <!-- Detailed Sections -->
+      <div class="space-y-ds-xxl">
+        {warrantySections.map((section) => (
+          <section id={section.id} aria-labelledby={`${section.id}-heading`} class="scroll-mt-24">
+            <h2 id={`${section.id}-heading`} class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-lg">
+              {section.title}
+            </h2>
+            <div class="prose prose-ink max-w-none" set:html={section.content} />
+          </section>
+        ))}
+      </div>
+
+      <!-- Compliance Footer Note -->
+      <div class="rounded-md bg-canvas-soft p-ds-lg border border-hairline mt-ds-xl">
+        <div class="grid gap-ds-sm text-caption text-ink/80">
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Student start-up project:</strong> {COMPLIANCE_COPY.studentProjectNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Important notice:</strong> {COMPLIANCE_COPY.nonMedicalNotice} {COMPLIANCE_COPY.privacyNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Last updated:</strong> {LAST_UPDATED}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

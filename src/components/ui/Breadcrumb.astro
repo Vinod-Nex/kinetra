@@ -1,0 +1,41 @@
+---
+import { buildBreadcrumbJsonLd, generateBreadcrumbs, type BreadcrumbItem } from '../../lib/seo';
+
+export interface Props {
+  items?: BreadcrumbItem[];
+  currentPath?: string;
+  class?: string;
+}
+
+const { items, currentPath = Astro.url.pathname, class: className = '' } = Astro.props;
+
+const breadcrumbs = items ?? generateBreadcrumbs(currentPath);
+---
+
+<nav
+  aria-label="Breadcrumb"
+  class={`flex flex-wrap items-center gap-ds-xs text-caption font-medium ${className}`}
+>
+  {breadcrumbs.map((crumb, index) => (
+    <span class="flex items-center gap-ds-xs">
+      {index > 0 && (
+        <svg class="size-3 text-ink/75 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      )}
+      {index === breadcrumbs.length - 1 ? (
+        <span aria-current="page" class="text-ink font-semibold">{crumb.name}</span>
+      ) : (
+        <a href={crumb.url} class="text-ink/80 hover:text-primary underline hover:no-underline transition-colors">{crumb.name}</a>
+      )}
+    </span>
+  ))}
+</nav>
+
+<style>
+  @media (max-width: 640px) {
+    nav[aria-label="Breadcrumb"] {
+      font-size: 0.75rem;
+    }
+  }
+</style>

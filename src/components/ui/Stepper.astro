@@ -1,0 +1,55 @@
+---
+export interface StepItem {
+  step: string;
+  title: string;
+  detail?: string;
+  status?: 'done' | 'active' | 'upcoming';
+}
+
+export interface Props {
+  steps: StepItem[];
+  ariaLabel?: string;
+  class?: string;
+}
+
+const { steps, ariaLabel = 'Progress steps', class: className = '' } = Astro.props;
+---
+
+<nav aria-label={ariaLabel} class={className}>
+  <ol class="m-0 grid list-none grid-cols-1 gap-ds-md p-0 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      steps.map((item) => {
+        const status = item.status ?? 'upcoming';
+        const cardStyle =
+          status === 'active'
+            ? 'border-primary bg-blue-soft'
+            : status === 'done'
+              ? 'border-hairline bg-canvas'
+              : 'border-hairline bg-canvas-soft';
+        const badgeStyle =
+          status === 'active'
+            ? 'bg-primary text-on-primary'
+            : status === 'done'
+              ? 'bg-blue-soft text-primary'
+              : 'bg-canvas text-ink border border-hairline';
+
+        return (
+          <li
+            aria-current={status === 'active' ? 'step' : undefined}
+            class={`flex flex-col gap-ds-sm rounded-md border p-ds-xl ${cardStyle}`}
+          >
+            <div class="flex items-center justify-between gap-ds-xs">
+              <span
+                class={`inline-flex items-center rounded-full px-ds-sm py-ds-xxs font-mono text-caption font-bold uppercase tracking-wider ${badgeStyle}`}
+              >
+                {item.step}
+              </span>
+            </div>
+            <p class="m-0 font-display text-body-lg font-bold text-ink">{item.title}</p>
+            {item.detail && <p class="m-0 text-body-sm text-ink/80">{item.detail}</p>}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

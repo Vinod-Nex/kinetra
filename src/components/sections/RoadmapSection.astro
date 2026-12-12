@@ -1,0 +1,74 @@
+---
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const milestones = [
+  {
+    year: '2027',
+    status: 'pilot' as const,
+    statusLabel: 'Next phase',
+    line: 'Build and pilot (5 pilot clubs, university validation study, CE and FIFA EPTS testing).',
+  },
+  {
+    year: '2028',
+    status: 'coming-soon' as const,
+    statusLabel: 'Athlete launch',
+    line: 'Launch to individual athletes via own e-shop and ambassadors.',
+  },
+  {
+    year: '2029',
+    status: 'coming-soon' as const,
+    statusLabel: 'Team scale',
+    line: 'Clubs, academies, universities, distributors (ISPO Munich).',
+  },
+  {
+    year: '2032',
+    status: 'coming-soon' as const,
+    statusLabel: 'Next gen',
+    line: 'Gen 2 kit.',
+  },
+] as const;
+---
+
+<section aria-labelledby="roadmap-heading" class="bg-canvas py-ds-section sm:py-16" data-reveal>
+  <div class="container-kinetra">
+    <Card variant="dark-band" radius="lg" padding="section" class="flex flex-col gap-ds-xxl">
+      <div class="flex flex-col justify-between gap-ds-lg md:flex-row md:items-end">
+        <SectionHeader
+          headingId="roadmap-heading"
+          clock="72:00"
+          label="ROADMAP"
+          title="2027 to 2032"
+          subtitle="Measured rollout from club pilot and formal testing to individual athletes and Gen 2 hardware."
+          tone="on-dark"
+        />
+        <Button href="/roadmap" variant="primary" class="w-fit shrink-0">
+          Full roadmap →
+        </Button>
+      </div>
+
+      <ol class="m-0 grid list-none grid-cols-1 gap-ds-md p-0 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          milestones.map((item) => (
+            <li>
+              <Card
+                variant="dark-overlay"
+                radius="md"
+                padding="xl"
+                class="flex h-full flex-col gap-ds-md"
+              >
+                <div class="flex items-center justify-between gap-ds-xs">
+                  <span class="font-display text-heading-lg font-bold text-on-dark">{item.year}</span>
+                  <Badge variant={item.status} label={item.statusLabel} />
+                </div>
+                <p class="m-0 text-body text-on-dark/85">{item.line}</p>
+              </Card>
+            </li>
+          ))
+        }
+      </ol>
+    </Card>
+  </div>
+</section>

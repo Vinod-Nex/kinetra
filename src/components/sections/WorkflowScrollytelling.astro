@@ -1,0 +1,337 @@
+---
+import Badge from '../ui/Badge.astro';
+import Card from '../ui/Card.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const steps = [
+  {
+    id: 'record',
+    num: '01',
+    name: 'RECORD',
+    clock: '09:00',
+    summary: 'Vest logs GPS, motion, heart rate; chest camera films what the player sees.',
+    detail:
+      'During training or match play, the back pod logs 10–25 Hz multi-constellation GPS, 9-axis motion, high-g impacts, and chest-band heart rate while the 4K chest AI camera records the player’s eye line.',
+    badge: 'Edge capture',
+  },
+  {
+    id: 'sync',
+    num: '02',
+    name: 'SYNC',
+    clock: '14:00',
+    summary: 'AI platform fuses both streams second by second.',
+    detail:
+      'Live metrics stream over Bluetooth to the phone while full video uploads over Wi-Fi. Our cloud sync aligns every frame of first-person footage with the matching biometric and GPS timestamp.',
+    badge: 'Frame alignment',
+  },
+  {
+    id: 'rewind',
+    num: '03',
+    name: 'REWIND',
+    clock: '19:00',
+    summary: 'Replay any moment: player view plus speed, distance, load, heart rate, impacts.',
+    detail:
+      'Scrub to any minute of the session to see the exact passing options and defenders on screen alongside speed, distance, heart rate, and impact spikes.',
+    badge: 'Unified replay',
+  },
+  {
+    id: 'improve',
+    num: '04',
+    name: 'IMPROVE',
+    clock: '24:00',
+    summary: 'Personal AI advice on technique, workload and injury risk.',
+    detail:
+      'Receive plain-language coaching prompts on scanning, spacing, and session load. Provides workload and injury-risk insights only — never medical advice.',
+    badge: 'Actionable insight',
+  },
+] as const;
+---
+
+<section aria-labelledby="scrolly-heading" class="bg-canvas py-ds-section sm:py-16" data-scrollytelling>
+  <div class="container-kinetra flex flex-col gap-ds-xxl">
+    <SectionHeader
+      headingId="scrolly-heading"
+      clock="09:00"
+      label="THE FOUR STEPS"
+      title="Record. Sync. Rewind. Improve."
+      subtitle="Scroll through the four stages from live pitch capture to the next training adjustment."
+    />
+
+    <div class="grid grid-cols-1 gap-ds-xxl lg:grid-cols-12 lg:items-start">
+      <!-- Left Column: Step Text Blocks -->
+      <div class="flex flex-col gap-ds-lg lg:col-span-5">
+        {
+          steps.map((step, idx) => (
+            <article
+              data-scrolly-step={step.id}
+              tabindex="0"
+              class={`rounded-md border p-ds-xl transition-colors motion-reduce:transition-none cursor-pointer ${
+                idx === 0
+                  ? 'border-primary bg-blue-soft'
+                  : 'border-hairline bg-canvas hover:bg-canvas-soft'
+              }`}
+            >
+              <div class="flex items-center justify-between gap-ds-sm">
+                <p class="m-0 inline-flex items-center gap-ds-xs font-mono text-eyebrow font-bold uppercase tracking-wider text-primary">
+                  <span class="inline-flex size-7 items-center justify-center rounded-full bg-primary text-caption font-bold text-on-primary">
+                    {step.num}
+                  </span>
+                  <span>{step.name}</span>
+                </p>
+                <Badge variant={idx === 3 ? 'purple' : 'illustrative'} label={step.badge} />
+              </div>
+
+              <h3 class="m-0 mt-ds-md font-display text-heading-md text-ink">{step.summary}</h3>
+              <p class="m-0 mt-ds-sm text-body text-ink/85">{step.detail}</p>
+
+              <!-- Compact inline SVG for small screens (< lg) so mobile users see every step's visual directly -->
+              <div class="mt-ds-md overflow-hidden rounded-sm border border-hairline bg-surface-dark p-ds-sm lg:hidden">
+                {step.id === 'record' && (
+                  <svg viewBox="0 0 320 120" width="320" height="120" class="block h-auto w-full" aria-hidden="true">
+                    <rect width="320" height="120" rx="10" fill="#1f1f21" />
+                    <rect x="14" y="16" width="136" height="88" rx="10" fill="#2b2c2f" stroke="#4d8ced" stroke-width="2" />
+                    <circle cx="32" cy="34" r="5" fill="#964ac0" />
+                    <text x="44" y="38" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">REC 4K POV</text>
+                    <path d="M30 84 Q70 50 130 78" fill="none" stroke="#4d8ced" stroke-width="2" stroke-dasharray="4 4" />
+                    <rect x="170" y="16" width="136" height="88" rx="10" fill="#2b2c2f" stroke="#e4e2e7" stroke-opacity="0.3" stroke-width="1.5" />
+                    <text x="184" y="38" fill="#e9f2fe" font-family="monospace" font-size="11" font-weight="700">BODY TELEMETRY</text>
+                    <polyline points="184,78 204,78 214,56 226,90 238,68 256,78 292,78" fill="none" stroke="#4d8ced" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+                {step.id === 'sync' && (
+                  <svg viewBox="0 0 320 120" width="320" height="120" class="block h-auto w-full" aria-hidden="true">
+                    <rect width="320" height="120" rx="10" fill="#1f1f21" />
+                    <rect x="16" y="18" width="288" height="28" rx="8" fill="#1868db" />
+                    <text x="28" y="36" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">VIDEO STREAM · 42:18.04</text>
+                    <line x1="160" y1="46" x2="160" y2="74" stroke="#f8eefe" stroke-width="2" stroke-dasharray="3 3" />
+                    <rect x="16" y="74" width="288" height="28" rx="8" fill="#964ac0" />
+                    <text x="28" y="92" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">SENSOR STREAM · 42:18.04</text>
+                  </svg>
+                )}
+                {step.id === 'rewind' && (
+                  <svg viewBox="0 0 320 120" width="320" height="120" class="block h-auto w-full" aria-hidden="true">
+                    <rect width="320" height="120" rx="10" fill="#1f1f21" />
+                    <rect x="16" y="14" width="180" height="66" rx="8" fill="#2b2c2f" stroke="#4d8ced" stroke-width="1.5" />
+                    <path d="M56 64 Q106 38 148 34" fill="none" stroke="#4d8ced" stroke-width="2.5" stroke-dasharray="5 4" />
+                    <circle cx="154" cy="34" r="6" fill="#ffffff" />
+                    <rect x="208" y="14" width="96" height="66" rx="8" fill="#2b2c2f" />
+                    <text x="220" y="34" fill="#e9f2fe" font-family="monospace" font-size="10">SPD 27.4</text>
+                    <text x="220" y="52" fill="#e9f2fe" font-family="monospace" font-size="10">HR  176</text>
+                    <text x="220" y="70" fill="#f8eefe" font-family="monospace" font-size="10">LOAD HIGH</text>
+                    <rect x="16" y="92" width="288" height="10" rx="5" fill="#2b2c2f" />
+                    <rect x="16" y="92" width="196" height="10" rx="5" fill="#1868db" />
+                  </svg>
+                )}
+                {step.id === 'improve' && (
+                  <svg viewBox="0 0 320 120" width="320" height="120" class="block h-auto w-full" aria-hidden="true">
+                    <rect width="320" height="120" rx="10" fill="#1f1f21" />
+                    <rect x="16" y="16" width="288" height="40" rx="10" fill="#964ac0" />
+                    <text x="28" y="40" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="700">AI Insight: Scan left before receiving</text>
+                    <text x="16" y="82" fill="#e9f2fe" font-family="monospace" font-size="11">WORKLOAD &amp; INJURY-RISK INSIGHTS</text>
+                    <rect x="16" y="92" width="288" height="10" rx="5" fill="#2b2c2f" />
+                    <rect x="16" y="92" width="220" height="10" rx="5" fill="#4d8ced" />
+                  </svg>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Right Column: Sticky Desktop Stage changing on scroll or click -->
+      <div class="hidden lg:sticky lg:top-24 lg:col-span-7 lg:block">
+        <Card variant="elevated" radius="lg" padding="xl" class="flex flex-col gap-ds-lg">
+          <div class="flex items-center justify-between gap-ds-sm border-b border-hairline pb-ds-md">
+            <div class="flex items-center gap-ds-xs">
+              {
+                steps.map((step, idx) => (
+                  <button
+                    type="button"
+                    data-scrolly-tab={step.id}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                    class={`inline-flex min-h-[36px] items-center rounded-full px-ds-md py-ds-xxs font-mono text-caption font-bold transition cursor-pointer ${
+                      idx === 0
+                        ? 'bg-primary text-on-primary'
+                        : 'bg-canvas-soft text-ink hover:bg-blue-soft'
+                    }`}
+                  >
+                    {step.num} {step.name}
+                  </button>
+                ))
+              }
+            </div>
+            <Badge variant="illustrative" label="Illustrative" />
+          </div>
+
+          <div class="overflow-hidden rounded-md bg-surface-dark p-ds-xl" data-scrolly-stage>
+            <!-- Panel 1: RECORD -->
+            <div data-scrolly-panel="record">
+              <svg viewBox="0 0 560 320" width="560" height="320" class="block h-auto w-full" role="img" aria-label="Step 1 Record visual: chest camera POV and biometric signals capturing simultaneously">
+                <rect width="560" height="320" rx="16" fill="#1f1f21" />
+                <rect x="24" y="24" width="248" height="224" rx="16" fill="#2b2c2f" stroke="#4d8ced" stroke-width="2" />
+                <circle cx="46" cy="48" r="6" fill="#964ac0" />
+                <text x="60" y="53" fill="#ffffff" font-family="monospace" font-size="13" font-weight="700">REC · 4K CHEST CAM</text>
+                <path d="M52 210 Q140 132 220 124" fill="none" stroke="#4d8ced" stroke-width="3" stroke-dasharray="7 5" />
+                <circle cx="228" cy="122" r="10" fill="#4d8ced" />
+                <text x="148" y="278" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="12">First-person video capture</text>
+
+                <rect x="288" y="24" width="248" height="224" rx="16" fill="#2b2c2f" stroke="#e4e2e7" stroke-opacity="0.35" stroke-width="2" />
+                <text x="312" y="53" fill="#e9f2fe" font-family="monospace" font-size="13" font-weight="700">VEST SENSORS</text>
+                <text x="312" y="92" fill="#ffffff" font-family="monospace" font-size="12">GPS 10–25 Hz · 9-Axis · HR</text>
+                <polyline points="312,158 340,158 354,114 370,190 388,136 410,158 446,158 462,126 478,176 496,158 516,158" fill="none" stroke="#4d8ced" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="312" y="206" width="200" height="14" rx="7" fill="#1f1f21" />
+                <rect x="312" y="206" width="144" height="14" rx="7" fill="#964ac0" />
+                <text x="412" y="278" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="12">Continuous body signals</text>
+              </svg>
+            </div>
+
+            <!-- Panel 2: SYNC -->
+            <div data-scrolly-panel="sync" hidden>
+              <svg viewBox="0 0 560 320" width="560" height="320" class="block h-auto w-full" role="img" aria-label="Step 2 Sync visual: AI platform aligning video and body telemetry second by second">
+                <rect width="560" height="320" rx="16" fill="#1f1f21" />
+                <text x="32" y="48" fill="#e9f2fe" font-family="monospace" font-size="13" font-weight="700">SECOND-BY-SECOND STREAM ALIGNMENT</text>
+                <rect x="32" y="76" width="496" height="54" rx="14" fill="#1868db" />
+                <text x="54" y="108" fill="#ffffff" font-family="monospace" font-size="14" font-weight="700">VIDEO FRAMES · Wi-Fi upload · 67:14.00</text>
+                <line x1="160" y1="130" x2="160" y2="188" stroke="#f8eefe" stroke-width="2.5" stroke-dasharray="4 4" />
+                <line x1="280" y1="130" x2="280" y2="188" stroke="#f8eefe" stroke-width="2.5" stroke-dasharray="4 4" />
+                <line x1="400" y1="130" x2="400" y2="188" stroke="#f8eefe" stroke-width="2.5" stroke-dasharray="4 4" />
+                <circle cx="280" cy="159" r="22" fill="#2b2c2f" stroke="#4d8ced" stroke-width="2.5" />
+                <text x="280" y="164" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">SYNC</text>
+                <rect x="32" y="188" width="496" height="54" rx="14" fill="#964ac0" />
+                <text x="54" y="220" fill="#ffffff" font-family="monospace" font-size="14" font-weight="700">BODY TELEMETRY · GPS + HR + IMU · 67:14.00</text>
+                <text x="280" y="284" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="12">One unified timeline ready for review</text>
+              </svg>
+            </div>
+
+            <!-- Panel 3: REWIND -->
+            <div data-scrolly-panel="rewind" hidden>
+              <svg viewBox="0 0 560 320" width="560" height="320" class="block h-auto w-full" role="img" aria-label="Step 3 Rewind visual: unified first-person replay with speed, distance, load, heart rate, and impact metrics">
+                <rect width="560" height="320" rx="16" fill="#1f1f21" />
+                <rect x="24" y="24" width="330" height="210" rx="14" fill="#2b2c2f" stroke="#4d8ced" stroke-width="2" />
+                <path d="M90 198 Q170 120 264 102" fill="none" stroke="#4d8ced" stroke-width="3.5" stroke-dasharray="8 6" />
+                <circle cx="272" cy="100" r="14" fill="#4d8ced" fill-opacity="0.25" stroke="#4d8ced" stroke-width="2" />
+                <circle cx="272" cy="100" r="6" fill="#ffffff" />
+                <text x="42" y="50" fill="#e9f2fe" font-family="monospace" font-size="12" font-weight="700">PLAYER VIEW · 67:14</text>
+
+                <rect x="370" y="24" width="166" height="44" rx="10" fill="#2b2c2f" />
+                <text x="386" y="51" fill="#ffffff" font-family="monospace" font-size="13" font-weight="700">SPD 27.4 km/h</text>
+                <rect x="370" y="78" width="166" height="44" rx="10" fill="#2b2c2f" />
+                <text x="386" y="105" fill="#ffffff" font-family="monospace" font-size="13" font-weight="700">DIST 8.3 km</text>
+                <rect x="370" y="132" width="166" height="44" rx="10" fill="#2b2c2f" />
+                <text x="386" y="159" fill="#ffffff" font-family="monospace" font-size="13" font-weight="700">HR  176 bpm</text>
+                <rect x="370" y="186" width="166" height="48" rx="10" fill="#964ac0" />
+                <text x="386" y="215" fill="#ffffff" font-family="monospace" font-size="13" font-weight="700">IMPACT 6.2 g</text>
+
+                <rect x="24" y="260" width="512" height="14" rx="7" fill="#2b2c2f" />
+                <rect x="24" y="260" width="382" height="14" rx="7" fill="#1868db" />
+                <circle cx="406" cy="267" r="9" fill="#ffffff" stroke="#1868db" stroke-width="3" />
+                <text x="280" y="300" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="11">Illustrative synced replay screen</text>
+              </svg>
+            </div>
+
+            <!-- Panel 4: IMPROVE -->
+            <div data-scrolly-panel="improve" hidden>
+              <svg viewBox="0 0 560 320" width="560" height="320" class="block h-auto w-full" role="img" aria-label="Step 4 Improve visual: personal AI advice on technique, workload and injury risk insights">
+                <rect width="560" height="320" rx="16" fill="#1f1f21" />
+                <rect x="28" y="28" width="504" height="76" rx="16" fill="#964ac0" />
+                <text x="50" y="58" fill="#f8eefe" font-family="monospace" font-size="12" font-weight="700">PERSONAL AI FEEDBACK</text>
+                <text x="50" y="84" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="700">Scan left before you receive: open pass lane detected</text>
+
+                <rect x="28" y="124" width="244" height="132" rx="16" fill="#2b2c2f" />
+                <text x="48" y="156" fill="#e9f2fe" font-family="monospace" font-size="12" font-weight="700">WORKLOAD TREND</text>
+                <polyline points="48,224 96,214 144,186 192,196 248,164" fill="none" stroke="#4d8ced" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                <rect x="288" y="124" width="244" height="132" rx="16" fill="#2b2c2f" />
+                <text x="308" y="156" fill="#e9f2fe" font-family="monospace" font-size="12" font-weight="700">INJURY-RISK INSIGHT</text>
+                <text x="308" y="190" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="600">Deceleration spike flagged</text>
+                <text x="308" y="216" fill="#e9f2fe" font-family="sans-serif" font-size="12">Supports training load decisions.</text>
+                <text x="308" y="236" fill="#e9f2fe" font-family="sans-serif" font-size="12">Not medical advice.</text>
+
+                <text x="280" y="294" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="11">Illustrative insight view — validation planned in 2027 pilot</text>
+              </svg>
+            </div>
+          </div>
+        </Card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const setupScrollytelling = () => {
+    const root = document.querySelector<HTMLElement>('[data-scrollytelling]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const stepCards = root.querySelectorAll<HTMLElement>('[data-scrolly-step]');
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-scrolly-tab]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-scrolly-panel]');
+
+    const activate = (id: string) => {
+      stepCards.forEach((card) => {
+        const isCurrent = card.dataset.scrollyStep === id;
+        card.classList.toggle('border-primary', isCurrent);
+        card.classList.toggle('bg-blue-soft', isCurrent);
+        card.classList.toggle('border-hairline', !isCurrent);
+        card.classList.toggle('bg-canvas', !isCurrent);
+      });
+
+      tabs.forEach((tab) => {
+        const isCurrent = tab.dataset.scrollyTab === id;
+        tab.setAttribute('aria-pressed', String(isCurrent));
+        tab.classList.toggle('bg-primary', isCurrent);
+        tab.classList.toggle('text-on-primary', isCurrent);
+        tab.classList.toggle('bg-canvas-soft', !isCurrent);
+        tab.classList.toggle('text-ink', !isCurrent);
+        tab.classList.toggle('hover:bg-blue-soft', !isCurrent);
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.scrollyPanel !== id;
+      });
+    };
+
+    stepCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.scrollyStep;
+        if (id) activate(id);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const id = card.dataset.scrollyStep;
+          if (id) activate(id);
+        }
+      });
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.scrollyTab;
+        if (id) activate(id);
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = (entry.target as HTMLElement).dataset.scrollyStep;
+              if (id) activate(id);
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -45% 0px', threshold: 0.1 },
+      );
+
+      stepCards.forEach((card) => observer.observe(card));
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupScrollytelling);
+  } else {
+    setupScrollytelling();
+  }
+</script>

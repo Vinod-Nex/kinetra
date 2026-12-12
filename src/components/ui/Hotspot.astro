@@ -1,0 +1,66 @@
+---
+export interface Props {
+  id: string;
+  code: string;
+  label: string;
+  detail: string;
+  x?: number;
+  y?: number;
+  class?: string;
+}
+
+const { id, code, label, detail, x, y, class: className = '' } = Astro.props;
+const positioned = typeof x === 'number' && typeof y === 'number';
+const positionStyle = positioned ? `left: ${x}%; top: ${y}%;` : undefined;
+---
+
+<div
+  class={`kinetra-hotspot ${positioned ? 'absolute -translate-x-1/2 -translate-y-1/2' : 'relative inline-block'} ${className}`.trim()}
+  style={positionStyle}
+  data-hotspot
+>
+  <button
+    type="button"
+    class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-ds-xs rounded-full bg-canvas px-ds-sm py-ds-xs font-mono text-caption font-bold text-ink border border-hairline shadow-pill transition hover:border-primary hover:bg-primary hover:text-on-primary motion-reduce:transition-none cursor-pointer"
+    aria-expanded="false"
+    aria-controls={`${id}-panel`}
+    data-hotspot-trigger
+  >
+    <span class="size-2 rounded-full bg-primary" aria-hidden="true"></span>
+    <span>{code}</span>
+    <span class="sr-only">{label}</span>
+  </button>
+
+  <div
+    id={`${id}-panel`}
+    role="region"
+    aria-label={label}
+    hidden
+    data-hotspot-panel
+    class="mt-ds-xs w-64 rounded-md bg-surface border border-hairline p-ds-md text-left shadow-card z-20"
+  >
+    <p class="m-0 font-mono text-eyebrow uppercase tracking-wider text-primary">{code} / {label}</p>
+    <p class="mt-ds-xxs mb-0 text-body-sm text-ink">{detail}</p>
+  </div>
+</div>
+
+<script>
+  const setupHotspots = () => {
+    document.querySelectorAll<HTMLElement>('[data-hotspot]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const trigger = root.querySelector<HTMLButtonElement>('[data-hotspot-trigger]');
+      const panel = root.querySelector<HTMLElement>('[data-hotspot-panel]');
+      if (!trigger || !panel) return;
+
+      trigger.addEventListener('click', () => {
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+        panel.hidden = isOpen;
+      });
+    });
+  };
+
+  setupHotspots();
+</script>

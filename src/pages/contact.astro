@@ -1,0 +1,349 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormField from '../components/ui/FormField.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import { SOCIAL_LINKS, SITE_CONFIG } from '../lib/brand';
+
+const topicOptions = [
+  { value: 'General', label: 'General' },
+  { value: 'Pilot', label: 'Pilot' },
+  { value: 'Press', label: 'Press' },
+  { value: 'Partnership or distributor', label: 'Partnership or distributor' },
+  { value: 'Order support', label: 'Order support' },
+];
+
+const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
+const supabaseConfigured = Boolean(
+  (import.meta.env.PUBLIC_SUPABASE_URL ?? '').trim() && (import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '').trim(),
+);
+const resendConfigured = Boolean((import.meta.env.RESEND_API_KEY ?? '').trim());
+const demoMode = !supabaseConfigured || !resendConfigured;
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact the KINETRA. student start-up team: pilot inquiries, press, partnerships, distribution, and order support."
+  noIndex
+>
+  <SectionHeader
+    headingId="contact-heading"
+    as="h1"
+    clock="54:00"
+    label="CONTACT"
+    title="Talk with the KINETRA. team"
+    subtitle="Reach out about the 2027 pilot, press, partnerships, distribution, or order support."
+  />
+
+  <div class="container-kinetra mt-ds-section grid gap-ds-section lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <Card variant="elevated" radius="md" padding="section" class="max-w-2xl">
+        <form
+          id="contact-form"
+          data-turnstile-key={turnstileSiteKey || undefined}
+          data-demo={demoMode}
+          class="flex flex-col gap-ds-md"
+        >
+          <div class="grid grid-cols-1 gap-ds-md sm:grid-cols-2">
+            <FormField
+              id="contact-name"
+              name="name"
+              type="text"
+              label="Name"
+              placeholder="Alex Morgan"
+              autocomplete="name"
+              required
+            />
+            <FormField
+              id="contact-email"
+              name="email"
+              type="email"
+              label="Email"
+              placeholder="alex@club.example"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <FormField
+            id="contact-topic"
+            name="topic"
+            type="select"
+            label="Topic"
+            options={topicOptions}
+            required
+          />
+
+          <FormField
+            id="contact-message"
+            name="message"
+            type="textarea"
+            label="Message"
+            placeholder="How can we help you?"
+            rows={5}
+            required
+          />
+
+          <div id="contact-turnstile" class="mt-ds-xs"></div>
+
+          <div class="mt-ds-xs flex flex-col sm:flex-row sm:items-end sm:justify-between gap-ds-md">
+            <p id="contact-banner" role="alert" aria-live="polite" hidden class="m-0 text-caption font-semibold text-accent-purple"></p>
+            <Button id="contact-submit" type="submit" variant="primary">
+              Send message
+            </Button>
+          </div>
+        </form>
+
+        <div id="contact-live" aria-live="polite" class="mt-ds-md hidden"></div>
+      </Card>
+
+      {demoMode && (
+        <p class="mt-ds-xs m-0 text-caption text-ink/60 font-mono">
+          Demo mode: submissions are logged locally and no external email is sent. Configure Supabase and Resend to go live.
+        </p>
+      )}
+    </div>
+
+    <aside class="lg:col-span-5 flex flex-col gap-ds-lg">
+      <Card variant="paper" radius="md" padding="xl">
+        <h2 class="font-semibold text-ink m-0 mb-ds-md">Contact us</h2>
+        <ul class="list-none m-0 space-y-ds-md">
+          <li class="flex items-start gap-ds-md">
+            <span class="shrink-0 font-mono text-caption text-primary">Email</span>
+            <p class="m-0 text-body-sm text-ink/90">
+              <a href={`mailto:${SITE_CONFIG.contactEmail}`} class="text-primary no-underline hover:underline">{SITE_CONFIG.contactEmail}</a>
+            </p>
+          </li>
+          <li class="flex items-start gap-ds-md">
+            <span class="shrink-0 font-mono text-caption text-primary">Response time</span>
+            <p class="m-0 text-body-sm text-ink/90">We aim to reply within 5 working days.</p>
+          </li>
+        </ul>
+      </Card>
+
+      <Card variant="paper" radius="md" padding="xl">
+        <h2 class="font-semibold text-ink m-0 mb-ds-md">Follow us</h2>
+        <ul class="list-none m-0 space-y-ds-sm">
+          {
+            SOCIAL_LINKS.map((social) => (
+              <li class="flex items-center gap-ds-md">
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] items-center gap-ds-sm rounded-full border border-hairline bg-canvas px-ds-md py-ds-xs text-body-sm font-semibold text-ink no-underline hover:bg-canvas-soft transition-colors motion-reduce:transition-none"
+                >
+                  <span aria-hidden="true">{social.name}</span>
+                  <span class="font-mono text-caption text-faint">{social.handle}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </Card>
+
+      <Card variant="paper" radius="md" padding="xl">
+        <h2 class="font-semibold text-ink m-0 mb-ds-md">Address</h2>
+        <p class="m-0 text-body-sm text-ink/90 whitespace-pre-line">
+          KINETRA. Student Start-up Project
+          Unit placeholder
+          City placeholder
+          Country placeholder
+        </p>
+        <p class="mt-ds-md m-0 text-caption text-ink/60">No map here — we are a distributed student start-up with no public office yet.</p>
+      </Card>
+
+      <Card variant="pastel-blue" radius="md" padding="xl">
+        <h2 class="font-semibold text-ink m-0 mb-ds-md">Press and partners</h2>
+        <p class="m-0 text-body-sm text-ink/90 mb-ds-md">
+          Press inquiries and distribution questions go to the team email above. We are planning to exhibit at
+          <strong>ISPO Munich in 2029</strong> as a trade show — nothing is booked yet, and we will share dates here when confirmed.
+        </p>
+        <ul class="list-none m-0 space-y-ds-sm">
+          <li class="flex items-start gap-ds-md">
+            <span class="shrink-0 font-mono text-caption text-accent-purple">Press kit</span>
+            <p class="m-0 text-body-sm text-ink/90">Coming soon. Until then, email us with your publication and deadline.</p>
+          </li>
+          <li class="flex items-start gap-ds-md">
+            <span class="shrink-0 font-mono text-caption text-accent-purple">Partnerships</span>
+            <p class="m-0 text-body-sm text-ink/90">Club, university, and distributor partnerships are open for the 2027 pilot.</p>
+          </li>
+        </ul>
+      </Card>
+    </aside>
+  </div>
+
+  <script>
+    import { actions, isInputError } from 'astro:actions';
+
+    (() => {
+    const form = document.getElementById('contact-form');
+    const live = document.getElementById('contact-live');
+    const banner = document.getElementById('contact-banner');
+    const submitBtn = document.getElementById('contact-submit');
+
+    if (!form || !submitBtn) return;
+
+    const turnstileKey = form.dataset.turnstileKey ?? '';
+    let widgetId = null;
+
+    function loadTurnstile() {
+      if (!turnstileKey || window.turnstile) return;
+      const script = document.createElement('script');
+      script.src = `https://challenges.cloudflare.com/turnstile/v0/?apiKey=${encodeURIComponent(turnstileKey)}&render=onload`;
+      script.async = true;
+      script.onload = () => {
+        if (window.turnstile) {
+          widgetId = window.turnstile.render('contact-turnstile', {
+            sitekey: turnstileKey,
+            callback: () => {},
+            'expired-callback': () => {},
+          });
+        }
+      };
+      document.head.appendChild(script);
+    }
+    loadTurnstile();
+
+    function clearErrors() {
+      banner.hidden = true;
+      banner.textContent = '';
+      live.textContent = '';
+      form.querySelectorAll('[id$="-error"]').forEach((el) => {
+        el.hidden = true;
+        el.textContent = '';
+      });
+      form.querySelectorAll('input, select, textarea').forEach((el) => el.removeAttribute('aria-invalid'));
+    }
+
+    function showFieldError(name, message) {
+      const input = document.getElementById(`contact-${name}`);
+      const errorEl = document.getElementById(`contact-${name}-error`);
+      if (input) input.setAttribute('aria-invalid', 'true');
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.hidden = false;
+      }
+    }
+
+    const fieldIds = {
+      name: 'contact-name',
+      email: 'contact-email',
+      topic: 'contact-topic',
+      message: 'contact-message',
+    };
+
+    form.addEventListener('input', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement)) return;
+      const id = target.id;
+      const errorEl = document.getElementById(`${id}-error`);
+      if (errorEl && !errorEl.hidden) {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+        target.removeAttribute('aria-invalid');
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        live.textContent = 'Please fix the highlighted errors before sending.';
+        return;
+      }
+
+      if (widgetId !== null) {
+        const token = window.turnstile.getResponse(widgetId) ?? '';
+        if (!token) {
+          banner.textContent = 'Please complete the security check.';
+          banner.hidden = false;
+          live.textContent = 'Please complete the security check.';
+          return;
+        }
+      }
+
+      const formData = new FormData(form);
+      const payload = {
+        name: String(formData.get('name') ?? ''),
+        email: String(formData.get('email') ?? ''),
+        topic: String(formData.get('topic') ?? ''),
+        message: String(formData.get('message') ?? ''),
+        turnstileToken: widgetId !== null ? (window.turnstile.getResponse(widgetId) ?? '') : '',
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.setAttribute('aria-busy', 'true');
+      live.textContent = 'Sending your message…';
+
+      try {
+        const result = await actions.contactMessage(payload);
+
+        if (result.error) {
+          if (isInputError(result.error)) {
+            const fields = result.error.fields ?? {};
+            for (const [field, issues] of Object.entries(fields)) {
+              const id = fieldIds[field];
+              if (id && Array.isArray(issues) && issues.length) {
+                showFieldError(field, String(issues[0]));
+              }
+            }
+            const handledFields = ['name', 'email', 'topic', 'message'];
+            if (!handledFields.some((f) => fields[f])) {
+              banner.textContent = result.error.message ?? 'Could not send. Please try again.';
+              banner.hidden = false;
+              live.textContent = banner.textContent;
+            }
+          } else {
+            banner.textContent = result.error.message ?? 'Could not send. Please try again.';
+            banner.hidden = false;
+            live.textContent = banner.textContent;
+          }
+          return;
+        }
+
+        const data = result.data;
+        if (data.ok) {
+          form.reset();
+          live.textContent = data.demo
+            ? 'Message recorded in demo mode. Thank you.'
+            : 'Message sent. Thank you.';
+          form.insertAdjacentHTML(
+            'afterend',
+            `<div role="status" aria-live="polite" class="mt-ds-md p-ds-md rounded-md border border-primary bg-blue-soft text-primary text-caption font-semibold">Thank you — your message has been recorded. We aim to reply within 5 working days.</div>`,
+          );
+          return;
+        }
+
+        banner.textContent = data.error ?? 'Could not send. Please try again.';
+        banner.hidden = false;
+        live.textContent = banner.textContent;
+      } catch (err) {
+        const fieldErrors = (err && err.fieldErrors) || {};
+        const message = err?.message ?? 'Could not send. Please try again.';
+        live.textContent = message;
+
+        for (const [field, errors] of Object.entries(fieldErrors)) {
+          const id = fieldIds[field];
+          if (id && Array.isArray(errors) && errors.length) {
+            showFieldError(field, String(errors[0]));
+          }
+        }
+
+        const handledFields = ['name', 'email', 'topic', 'message'];
+        if (!handledFields.some((f) => fieldErrors[f])) {
+          banner.textContent = message;
+          banner.hidden = false;
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute('aria-busy');
+      }
+    });
+
+  })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+export interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div
+  role="note"
+  class={`flex flex-wrap items-center gap-ds-sm rounded-md border border-accent-purple/35 bg-accent-purple-soft p-ds-md text-body-sm text-ink ${className}`.trim()}
+>
+  <span class="inline-flex shrink-0 items-center rounded-full bg-accent-purple px-ds-xs py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-on-dark">
+    Draft notice
+  </span>
+  <p class="m-0 font-medium text-ink">
+    Draft text — to be reviewed by a lawyer before launch.
+  </p>
+</div>

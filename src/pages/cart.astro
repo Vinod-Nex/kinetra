@@ -1,0 +1,20 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderPage from '../components/PlaceholderPage.astro';
+---
+
+<BaseLayout title="Cart" description="Session-backed shopping cart for your KINETRA. hardware kit." noIndex>
+  <PlaceholderPage
+    clock="39:00"
+    sectionLabel="SHOP / CART"
+    title="Your kit bag"
+    description="Session-backed cart shell. Kit add-to-cart, custom colour selection, and add-ons will connect here in the e-shop milestone."
+    mode="ssr"
+    badgeVariant="coming-soon"
+    badgeLabel="Session Cart Shell"
+    primaryCta={{ label: 'Browse shop', href: '/shop' }}
+    secondaryCta={{ label: 'Proceed to checkout', href: '/checkout' }}
+  />
+</BaseLayout>

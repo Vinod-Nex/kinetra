@@ -1,0 +1,357 @@
+---
+import Card from '../ui/Card.astro';
+
+const components = [
+  {
+    id: 'camera',
+    num: '1',
+    title: 'Chest AI camera',
+    legend: '1 Chest AI camera, 4K wide-angle lens, on-board AI chip.',
+    description:
+      'Mounted centered below the collarbone above the chest band. Records a 4K wide-angle first-person view of the pitch with an on-board AI chip for edge processing and frame alignment.',
+    specs: ['4K wide-angle lens', 'On-board AI chip', 'Linked via over-shoulder flex cable'],
+  },
+  {
+    id: 'electrodes',
+    num: '2',
+    title: 'Heart-rate electrodes',
+    legend: '2 Heart-rate electrodes, built into the chest band.',
+    description:
+      'Integrated directly inside the horizontal chest band to log heart rate cleanly during sprints, cuts, and contact without a separate strap.',
+    specs: ['Built into horizontal chest band', 'Synced second by second', 'Live BLE metrics'],
+  },
+  {
+    id: 'pod',
+    num: '3',
+    title: 'Back sensor pod',
+    legend: '3 Back sensor pod, GPS, 9-axis motion and impact sensor, about 2.5 to 3 h battery.',
+    description:
+      'Sits securely in the upper-back pocket between the shoulder blades. Houses multi-constellation GPS (10 to 25 Hz), 9-axis motion and high-g impact sensing, Bluetooth, Wi-Fi, and an approx. 2.5 to 3 hour battery.',
+    specs: ['GPS 10 to 25 Hz', '9-axis + high-g impact sensor', 'Approx. 2.5 to 3 h battery'],
+  },
+] as const;
+---
+
+<div
+  class="rounded-lg bg-surface-dark p-ds-xl text-on-dark sm:p-ds-section"
+  data-vest-diagram
+>
+  <!-- Top Controls Row -->
+  <div class="flex flex-col justify-between gap-ds-md border-b border-surface-overlay pb-ds-lg sm:flex-row sm:items-center">
+    <div>
+      <p class="m-0 font-mono text-eyebrow font-bold uppercase tracking-wider text-blue-soft">
+        INTERACTIVE HARDWARE VIEW
+      </p>
+      <h2 class="m-0 mt-1 font-display text-heading-md text-on-dark">
+        Front &amp; back component layout
+      </h2>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-ds-sm">
+      <button
+        type="button"
+        data-vest-fade-toggle
+        aria-pressed="false"
+        class="inline-flex min-h-[44px] items-center gap-ds-xs rounded-full border border-surface-overlay bg-surface-overlay px-ds-lg py-ds-xs text-body-sm font-semibold text-on-dark transition hover:border-blue-light motion-reduce:transition-none cursor-pointer"
+      >
+        <span class="size-2 rounded-full bg-blue-light" aria-hidden="true"></span>
+        <span data-fade-label>Fade vest to isolate components</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Diagram + Side Detail Panel Grid -->
+  <div class="mt-ds-xl grid grid-cols-1 gap-ds-xl lg:grid-cols-12 lg:items-start">
+    <!-- Inline SVG Schematic: FRONT + BACK -->
+    <div class="flex flex-col gap-ds-md lg:col-span-7">
+      <div class="rounded-md border border-surface-overlay bg-surface-overlay/50 p-ds-md sm:p-ds-xl">
+        <svg
+          viewBox="0 0 720 380"
+          width="720"
+          height="380"
+          class="block h-auto w-full"
+          role="img"
+          aria-labelledby="vest-svg-title vest-svg-desc"
+        >
+          <title id="vest-svg-title">KINETRA. AI performance vest front and back hardware diagram</title>
+          <desc id="vest-svg-desc">
+            Two-view schematic: Front view with numbered point 1 on the chest AI camera and numbered point 2 on the horizontal chest band; Back view with numbered point 3 on the sensor pod between the shoulder blades, connected by a dashed flex cable over the shoulder.
+          </desc>
+
+          <!-- View headers -->
+          <text x="180" y="28" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2">FRONT</text>
+          <text x="540" y="28" text-anchor="middle" fill="#e9f2fe" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2">BACK</text>
+          <line x1="360" y1="24" x2="360" y2="356" stroke="#2b2c2f" stroke-width="2" stroke-dasharray="4 4" />
+
+          <!-- FRONT VIEW GARMENT -->
+          <g data-vest-fabric class="transition-opacity duration-300 motion-reduce:transition-none">
+            <path
+              d="M110 60 L146 52 C156 84 204 84 214 52 L250 60 L282 122 L248 148 L244 338 L116 338 L112 148 L78 122 Z"
+              fill="#2b2c2f"
+              stroke="#4d8ced"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+            <!-- Front neckline & side seam lines -->
+            <path d="M146 52 C156 96 204 96 214 52" fill="none" stroke="#4d8ced" stroke-opacity="0.65" stroke-width="2" />
+            <line x1="120" y1="150" x2="122" y2="336" stroke="#4d8ced" stroke-opacity="0.25" stroke-width="1.5" />
+            <line x1="240" y1="150" x2="238" y2="336" stroke="#4d8ced" stroke-opacity="0.25" stroke-width="1.5" />
+          </g>
+
+          <!-- Flex cable over front shoulder (camera 1 to shoulder edge) -->
+          <path
+            d="M180 144 C180 108 214 88 228 56"
+            fill="none"
+            stroke="#4d8ced"
+            stroke-width="2.5"
+            stroke-dasharray="6 4"
+          />
+
+          <!-- Component (2): Horizontal Chest Band + Electrodes -->
+          <g
+            data-diagram-item="electrodes"
+            tabindex="0"
+            role="button"
+            aria-label="Component 2: Heart-rate electrodes built into the chest band"
+            aria-pressed="false"
+            class="cursor-pointer transition-opacity duration-200 motion-reduce:transition-none"
+          >
+            <rect x="115" y="172" width="130" height="28" rx="4" fill="#964ac0" stroke="#f8eefe" stroke-opacity="0.55" stroke-width="1.5" />
+            <rect x="126" y="179" width="26" height="14" rx="3" fill="#f8eefe" fill-opacity="0.35" stroke="#ffffff" stroke-width="1" />
+            <rect x="208" y="179" width="26" height="14" rx="3" fill="#f8eefe" fill-opacity="0.35" stroke="#ffffff" stroke-width="1" />
+            <!-- Pin 2 -->
+            <circle cx="144" cy="186" r="15" fill="#964ac0" stroke="#ffffff" stroke-width="2.5" />
+            <text x="144" y="191" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14" font-weight="800">2</text>
+          </g>
+
+          <!-- Component (1): Chest AI Camera -->
+          <g
+            data-diagram-item="camera"
+            tabindex="0"
+            role="button"
+            aria-label="Component 1: Chest AI camera with 4K wide-angle lens and on-board AI chip"
+            aria-pressed="true"
+            class="cursor-pointer transition-opacity duration-200 motion-reduce:transition-none"
+          >
+            <rect x="158" y="142" width="44" height="28" rx="7" fill="#1f1f21" stroke="#4d8ced" stroke-width="2.5" />
+            <circle cx="180" cy="156" r="7.5" fill="#1868db" stroke="#ffffff" stroke-width="1.75" />
+            <circle cx="180" cy="156" r="2.5" fill="#ffffff" />
+            <!-- Pin 1 -->
+            <circle cx="216" cy="130" r="15" fill="#1868db" stroke="#ffffff" stroke-width="2.5" />
+            <text x="216" y="135" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14" font-weight="800">1</text>
+          </g>
+
+          <!-- BACK VIEW GARMENT -->
+          <g data-vest-fabric class="transition-opacity duration-300 motion-reduce:transition-none">
+            <path
+              d="M470 60 L506 52 C518 70 562 70 574 52 L610 60 L642 122 L608 148 L604 338 L476 338 L472 148 L438 122 Z"
+              fill="#2b2c2f"
+              stroke="#4d8ced"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+            <!-- Back neckline & shoulder-blade seam lines -->
+            <path d="M506 52 C518 72 562 72 574 52" fill="none" stroke="#4d8ced" stroke-opacity="0.65" stroke-width="2" />
+            <path d="M488 148 Q540 162 592 148" fill="none" stroke="#4d8ced" stroke-opacity="0.25" stroke-width="1.5" />
+          </g>
+
+          <!-- Flex cable over back shoulder (shoulder edge to back pod 3) -->
+          <path
+            d="M588 56 C580 86 558 102 548 110"
+            fill="none"
+            stroke="#4d8ced"
+            stroke-width="2.5"
+            stroke-dasharray="6 4"
+          />
+
+          <!-- Component (3): Back Sensor Pod (rounded rectangle with three short horizontal lines) -->
+          <g
+            data-diagram-item="pod"
+            tabindex="0"
+            role="button"
+            aria-label="Component 3: Back sensor pod with GPS, 9-axis motion and impact sensor, and about 2.5 to 3 hour battery"
+            aria-pressed="false"
+            class="cursor-pointer transition-opacity duration-200 motion-reduce:transition-none"
+          >
+            <rect x="514" y="106" width="52" height="62" rx="10" fill="#1f1f21" stroke="#4d8ced" stroke-width="2.5" />
+            <!-- Three short horizontal lines -->
+            <line x1="528" y1="126" x2="552" y2="126" stroke="#e9f2fe" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="528" y1="137" x2="552" y2="137" stroke="#e9f2fe" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="528" y1="148" x2="552" y2="148" stroke="#e9f2fe" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Pin 3 -->
+            <circle cx="584" cy="100" r="15" fill="#1868db" stroke="#ffffff" stroke-width="2.5" />
+            <text x="584" y="105" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14" font-weight="800">3</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Accessible Keyboard Selector Pills synced with SVG points -->
+      <div class="grid grid-cols-1 gap-ds-xs sm:grid-cols-3" role="group" aria-label="Select vest component">
+        {
+          components.map((item, idx) => (
+            <button
+              type="button"
+              data-component-btn={item.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              aria-controls="vest-component-detail"
+              class={`flex min-h-[48px] items-center gap-ds-xs rounded-sm border px-ds-sm py-ds-sm text-left text-caption font-semibold whitespace-nowrap transition motion-reduce:transition-none cursor-pointer ${
+                idx === 0
+                  ? 'border-blue-light bg-primary text-on-primary'
+                  : 'border-surface-overlay bg-surface-overlay text-on-dark hover:border-blue-light'
+              }`}
+            >
+              <span class="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-dark font-mono text-caption font-bold text-on-dark">
+                {item.num}
+              </span>
+              <span>{item.title}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Numbered Legend under the drawing (exact copy from W3) -->
+      <ol class="m-0 flex list-none flex-col gap-ds-xs rounded-md bg-surface-overlay/50 p-ds-md">
+        {
+          components.map((item) => (
+            <li class="flex items-baseline gap-ds-sm text-body-sm text-on-dark/90">
+              <span class="font-mono font-bold text-blue-soft">{item.num}</span>
+              <span>{item.legend.replace(/^\d+\s+/, '')}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <!-- Side Panel with Larger Component Description -->
+    <div
+      id="vest-component-detail"
+      aria-live="polite"
+      class="flex flex-col gap-ds-md rounded-md border border-surface-overlay bg-surface-overlay p-ds-xl lg:col-span-5"
+    >
+      {
+        components.map((item, idx) => (
+          <div data-detail-panel={item.id} hidden={idx !== 0} class="flex flex-col gap-ds-md">
+            <div class="flex items-center justify-between gap-ds-sm">
+              <span class="inline-flex items-center gap-ds-xs rounded-full bg-primary px-ds-sm py-ds-xxs font-mono text-caption font-bold text-on-primary">
+                COMPONENT {item.num}
+              </span>
+              <span class="font-mono text-caption font-semibold uppercase tracking-wider text-blue-soft">
+                {idx === 2 ? 'BACK VIEW' : 'FRONT VIEW'}
+              </span>
+            </div>
+
+            <h3 class="m-0 font-display text-heading-lg text-on-dark">{item.title}</h3>
+            <p class="m-0 text-lead text-on-dark/90">{item.description}</p>
+
+            <ul class="m-0 flex list-none flex-col gap-ds-xs border-t border-on-dark/15 pt-ds-md p-0">
+              {item.specs.map((spec) => (
+                <li class="flex items-center gap-ds-xs text-body-sm text-on-dark/85">
+                  <span class="size-1.5 rounded-full bg-blue-light" aria-hidden="true"></span>
+                  <span>{spec}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      <p class="m-0 border-t border-on-dark/15 pt-ds-md text-caption text-on-dark/70">
+        Hover, tap, or use Tab + Enter on any component button or diagram marker to inspect its placement and hardware role.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const setupVestDiagram = () => {
+    const root = document.querySelector<HTMLElement>('[data-vest-diagram]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-component-btn]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-detail-panel]');
+    const svgGroups = root.querySelectorAll<SVGGElement>('[data-diagram-item]');
+    const fadeBtn = root.querySelector<HTMLButtonElement>('[data-vest-fade-toggle]');
+    const fadeLabel = root.querySelector<HTMLElement>('[data-fade-label]');
+    const fabrics = root.querySelectorAll<SVGGElement>('[data-vest-fabric]');
+
+    let activeId = 'camera';
+
+    const selectComponent = (id: string) => {
+      activeId = id;
+
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.componentBtn === id;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.classList.toggle('bg-primary', isActive);
+        btn.classList.toggle('text-on-primary', isActive);
+        btn.classList.toggle('border-blue-light', isActive);
+        btn.classList.toggle('bg-surface-overlay', !isActive);
+        btn.classList.toggle('text-on-dark', !isActive);
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.detailPanel !== id;
+      });
+
+      svgGroups.forEach((group) => {
+        const isSelected = group.dataset.diagramItem === id;
+        group.style.opacity = isSelected ? '1' : '0.45';
+        group.setAttribute('aria-pressed', String(isSelected));
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.componentBtn;
+        if (id) selectComponent(id);
+      });
+      btn.addEventListener('mouseenter', () => {
+        const id = btn.dataset.componentBtn;
+        if (id) selectComponent(id);
+      });
+      btn.addEventListener('focus', () => {
+        const id = btn.dataset.componentBtn;
+        if (id) selectComponent(id);
+      });
+    });
+
+    svgGroups.forEach((group) => {
+      group.addEventListener('click', () => {
+        const id = group.dataset.diagramItem;
+        if (id) selectComponent(id);
+      });
+      group.addEventListener('mouseenter', () => {
+        const id = group.dataset.diagramItem;
+        if (id) selectComponent(id);
+      });
+      group.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          const id = group.dataset.diagramItem;
+          if (id) selectComponent(id);
+        }
+      });
+    });
+
+    fadeBtn?.addEventListener('click', () => {
+      const currentlyFaded = fadeBtn.getAttribute('aria-pressed') === 'true';
+      const nextFaded = !currentlyFaded;
+      fadeBtn.setAttribute('aria-pressed', String(nextFaded));
+      fabrics.forEach((fab) => {
+        fab.style.opacity = nextFaded ? '0.14' : '1';
+      });
+      if (fadeLabel) {
+        fadeLabel.textContent = nextFaded ? 'Show full vest fabric' : 'Fade vest to isolate components';
+      }
+    });
+
+    selectComponent(activeId);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupVestDiagram);
+  } else {
+    setupVestDiagram();
+  }
+</script>

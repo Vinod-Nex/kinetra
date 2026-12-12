@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderPage from '../components/PlaceholderPage.astro';
+---
+
+<BaseLayout title="Replay Demo" description="Illustrative first-person game replay fused with speed, heart rate, workload, and impact metrics.">
+  <PlaceholderPage
+    clock="27:00"
+    sectionLabel="REPLAY DEMO"
+    title="First-person replay + live HUD"
+    description="Preview how player perspective and biometric telemetry align second by second. All demo telemetry numbers are Illustrative."
+    badgeVariant="illustrative"
+    badgeLabel="Illustrative"
+    primaryCta={{ label: 'View kit specs', href: '/kit' }}
+    secondaryCta={{ label: 'Join the pilot', href: '/pilot' }}
+  />
+</BaseLayout>

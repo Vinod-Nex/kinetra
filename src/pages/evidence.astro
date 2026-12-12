@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Card from '../components/ui/Card.astro';
+import DraftLawyerBanner from '../components/ui/DraftLawyerBanner.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import FormField from '../components/ui/FormField.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import { SITE_CONFIG, COMPLIANCE_COPY } from '../lib/brand';
+
+const LAST_UPDATED = '2026-12-10';
+
+const studyDesign = [
+  {
+    title: '5 Pilot clubs',
+    description: 'Semi-pro and academy teams across football, basketball, and rugby. Real match and training sessions captured throughout the 2027 season.',
+    metrics: '~500 athlete-sessions planned',
+  },
+  {
+    title: 'University validation study',
+    description: 'Independent biomechanics lab protocol: concurrent validity against gold-standard motion capture (Vicon) and metabolic cart (COSMED) for workload metrics.',
+    metrics: 'Planned n=30 athletes, crossover design',
+  },
+  {
+    title: 'Accuracy tests',
+    description: 'GPS position error (multi-constellation), heart-rate electrode accuracy vs. ECG, IMU orientation drift, camera-frame-to-sensor synchronization latency.',
+    metrics: 'Target: GPS <1m, HR <2bpm RMSE, sync <10ms',
+  },
+  {
+    title: 'Comfort & wearability',
+    description: 'Athlete-reported comfort (VAS), skin irritation incidence, vest displacement during high-intensity actions, thermal load perception.',
+    metrics: 'Weekly surveys across pilot season',
+  },
+  {
+    title: 'Synchronization validation',
+    description: 'End-to-end timestamp alignment: camera frame → IMU sample → GPS fix → heart-rate R-peak. Network-time-protocol offset measurement.',
+    metrics: 'Target: sub-frame alignment at 30/60 fps',
+  },
+];
+
+const methodsAndLimits = [
+  {
+    title: 'Study design',
+    content: 'Observational pilot study with concurrent validation sub-study. Not a randomized controlled trial. Pilot clubs self-selected; results may not generalize to all levels, sports, or populations.',
+  },
+  {
+    title: 'Population',
+    content: 'Initial focus: adult semi-pro and academy athletes (18+). Minors included only with guardian consent and enhanced safeguards. Female athletes prioritized in recruitment.',
+  },
+  {
+    title: 'Environment',
+    content: 'Outdoor field and indoor court conditions. Swimming, water polo, and full-contact combat sports excluded (vest not rated). Extreme temperatures (>35°C, <0°C) not yet validated.',
+  },
+  {
+    title: 'Data processing',
+    content: 'Workload metrics derived from proprietary sensor-fusion algorithms. Raw data available for independent re-analysis upon request. Video processing uses on-device AI for event detection; false positive/negative rates reported.',
+  },
+  {
+    title: 'Statistical limits',
+    content: 'Pilot sample sizes powered for feasibility and effect-size estimation, not definitive hypothesis testing. Confidence intervals will be wide. No p-value thresholds pre-specified for primary outcomes.',
+  },
+  {
+    title: 'Regulatory status',
+    content: 'KINETRA. is not a medical device. CE marking (MDR 2017/745) and FIFA EPTS testing are planned for 2027. No regulatory clearance has been granted. Accuracy claims are provisional until testing completes.',
+  },
+];
+
+---
+
+<BaseLayout
+  title="Evidence & Testing"
+  description="Validation study plans, CE testing, and FIFA EPTS testing roadmap for KINETRA. Credibility through published pilot results — not unsupported claims."
+  ogImage="/og-kinetra.svg"
+>
+  <div class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl">
+      <!-- Breadcrumb -->
+      <Breadcrumb currentPath="/evidence" />
+
+            <DraftLawyerBanner />
+
+<!-- Hero -->
+      <SectionHeader
+        clock="00:00"
+        label="EVIDENCE"
+        title="Credibility through published results"
+        subtitle="We don't claim accuracy — we measure it. The 2027 pilot is designed to produce peer-reviewable evidence for every metric KINETRA. reports."
+        as="h1"
+      />
+
+      <!-- Critical Disclaimer -->
+      <div class="rounded-lg bg-accent-purple-soft border border-accent-purple/35 p-ds-lg" role="alert">
+        <h2 class="font-display text-body-lg font-bold text-ink m-0 mb-ds-sm flex items-center gap-ds-sm">
+          <span aria-hidden="true">⚠️</span>
+          No accuracy or injury-prevention claim is made until results are published.
+        </h2>
+        <p class="text-body-sm text-ink/85 m-0">
+          All metrics, workload models, and risk indicators shown on this site are illustrative or planned. KINETRA. provides workload and injury-risk insights only — not medical advice, diagnosis, or injury prevention guarantees. CE marking, FIFA EPTS testing, and university validation are planned for the 2027 pilot phase. Nothing is FIFA approved today.
+        </p>
+      </div>
+
+      <!-- Study Design -->
+      <section aria-labelledby="study-design-heading" class="max-w-4xl">
+        <h2 id="study-design-heading" class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-lg">
+          2027 Pilot study design
+        </h2>
+        <div class="grid gap-ds-lg md:grid-cols-2 lg:grid-cols-3">
+          {studyDesign.map((item) => (
+            <Card variant="elevated" radius="lg" padding="xl" class="flex flex-col">
+              <div class="flex items-start justify-between mb-ds-sm">
+                <h3 class="font-display text-heading-md font-bold text-ink m-0 flex-1 pr-ds-md">
+                  {item.title}
+                </h3>
+              </div>
+              <p class="text-body-sm text-ink/85 m-0 flex-1 mb-ds-md">{item.description}</p>
+              <p class="font-mono text-eyebrow font-semibold text-primary m-0">{item.metrics}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <!-- Results Coming / Notify Me -->
+      <section aria-labelledby="results-heading" class="max-w-2xl">
+        <h2 id="results-heading" class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-lg">
+          Results coming
+        </h2>
+        <Card variant="pastel-blue" radius="xl" padding="section" class="text-center">
+          <div class="flex flex-col items-center gap-ds-lg">
+            <div class="size-16 rounded-full bg-primary/10 flex items-center justify-center" aria-hidden="true">
+              <svg class="size-8 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-sm">
+                Pilot results will be published here
+              </h3>
+              <p class="text-body text-ink/85 m-0 mb-ds-lg max-w-md">
+                After the 2027 pilot season concludes, we will publish accuracy, comfort, and synchronization results — including methods, limitations, and raw data availability for independent review.
+              </p>
+              <p class="font-mono text-eyebrow font-semibold text-primary m-0 mb-ds-lg">
+                Expected publication: Q1 2028
+              </p>
+            </div>
+            <form id="notify-form" class="w-full max-w-md flex flex-col sm:flex-row gap-ds-sm" action="/api/evidence-notify" method="POST">
+              <input
+                type="email"
+                name="email"
+                id="notify-email"
+                placeholder="your@email.com"
+                required
+                autocomplete="email"
+                class="flex-1 min-h-[44px] px-ds-md py-ds-sm rounded-input border border-hairline bg-canvas text-ink text-body placeholder:text-ink/85 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                aria-label="Email address for results notification"
+              />
+              <Button type="submit" variant="primary" class="whitespace-nowrap">
+                Notify me
+              </Button>
+            </form>
+            <p class="font-mono text-eyebrow text-ink/80 m-0">
+              We'll email you once when results are live. No marketing, ever. <a href="/privacy" class="text-primary underline hover:no-underline">Privacy</a>
+            </p>
+          </div>
+        </Card>
+      </section>
+
+      <!-- Methods and Limits -->
+      <section aria-labelledby="methods-heading" class="max-w-4xl">
+        <h2 id="methods-heading" class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-lg">
+          Methods and limits
+        </h2>
+        <div class="space-y-ds-lg">
+          {methodsAndLimits.map((item) => (
+            <Card variant="paper" radius="lg" padding="xl" class="border-hairline">
+              <h3 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-sm">
+                {item.title}
+              </h3>
+              <div class="prose prose-ink max-w-none text-body-sm text-ink/80">
+                {item.content.split('\n\n').map((para) => (
+                  <p class="m-0 mb-ds-sm" set:html={para} />
+                ))}
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <!-- Compliance Footer Note -->
+      <div class="rounded-md bg-canvas-soft p-ds-lg border border-hairline mt-ds-xl">
+        <div class="grid gap-ds-sm text-caption text-ink/80">
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Student start-up project:</strong> {COMPLIANCE_COPY.studentProjectNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Important notice:</strong> {COMPLIANCE_COPY.nonMedicalNotice} {COMPLIANCE_COPY.privacyNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Last updated:</strong> {LAST_UPDATED}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('notify-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target as HTMLFormElement;
+      const email = (form.querySelector('input[name="email"]') as HTMLInputElement).value;
+      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      
+      if (!email || !email.includes('@')) return;
+      
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Subscribing...';
+      
+      try {
+        const res = await fetch('/api/evidence-notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        
+        if (res.ok) {
+          btn.textContent = 'Subscribed!';
+          btn.classList.remove('bg-primary', 'hover:bg-primary/92');
+          btn.classList.add('bg-primary', 'text-on-dark');
+          form.querySelector('input')!.disabled = true;
+        } else {
+          throw new Error('Failed');
+        }
+      } catch {
+        btn.textContent = 'Error — try again';
+        btn.classList.remove('bg-primary', 'hover:bg-primary/92');
+        btn.classList.add('bg-accent-purple', 'text-on-dark');
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.disabled = false;
+          btn.classList.remove('bg-accent-purple', 'text-on-dark');
+          btn.classList.add('bg-primary', 'hover:bg-primary/92');
+        }, 3000);
+      }
+    });
+  </script>
+</BaseLayout>

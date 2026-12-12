@@ -1,0 +1,196 @@
+---
+import { HEADER_NAV, SITE_CONFIG } from '../lib/brand';
+import type { PublicAuthUser } from '../lib/authTypes';
+import HeaderAuthMenu from './auth/HeaderAuthMenu';
+import MiniCartDrawer from './shop/MiniCartDrawer';
+
+export interface Props {
+  currentPath?: string;
+  initialUser?: PublicAuthUser | null;
+  initialCsrfToken?: string;
+}
+
+const { currentPath = '/', initialUser, initialCsrfToken } = Astro.props;
+
+function isActive(href: string, path: string): boolean {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-hairline bg-canvas/95 backdrop-blur-md"
+>
+  <div class="container-kinetra flex h-[76px] items-center justify-between gap-ds-md">
+    <a
+      href="/"
+      aria-label={`${SITE_CONFIG.brandName} home`}
+      class="inline-flex min-h-[44px] items-center gap-ds-xs font-display text-[1.35rem] font-extrabold tracking-tight text-ink no-underline"
+    >
+      <span>KINETRA<span class="text-primary">.</span></span>
+    </a>
+
+    <nav aria-label="Main navigation" class="hidden items-center gap-ds-md xl:gap-ds-lg lg:flex">
+      {
+        HEADER_NAV.map((item) => {
+          const active = isActive(item.href, currentPath);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class={`inline-flex min-h-[44px] items-center px-ds-xs text-body-sm font-medium no-underline transition-colors motion-reduce:transition-none ${
+                active
+                  ? 'font-bold text-primary underline decoration-primary decoration-2 underline-offset-8'
+                  : 'text-ink hover:text-primary'
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-ds-xs sm:gap-ds-sm">
+      <MiniCartDrawer client:idle />
+
+      <HeaderAuthMenu
+        client:idle
+        variant="desktop"
+        initialUser={initialUser}
+        initialCsrfToken={initialCsrfToken}
+      />
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="relative z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-canvas text-ink shadow-pill hover:bg-canvas-soft lg:hidden cursor-pointer"
+      >
+        <svg class="pointer-events-none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-nav-drawer"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile navigation"
+  class="fixed inset-0 z-50 lg:hidden"
+>
+  <div
+    data-drawer-backdrop
+    class="fixed inset-0 bg-surface-dark/40 backdrop-blur-sm"
+  ></div>
+
+  <div
+    class="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col justify-between border-l border-hairline bg-canvas p-ds-xl shadow-card overflow-y-auto"
+  >
+    <div class="flex flex-col gap-ds-lg">
+      <div class="flex items-center justify-between border-b border-hairline pb-ds-md">
+        <a
+          href="/"
+          class="inline-flex min-h-[44px] items-center font-display text-[1.25rem] font-extrabold tracking-tight text-ink no-underline"
+        >
+          KINETRA<span class="text-primary">.</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-close"
+          aria-label="Close navigation menu"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-canvas text-ink shadow-pill hover:bg-canvas-soft cursor-pointer"
+        >
+          <svg class="pointer-events-none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Mobile navigation links" class="flex flex-col gap-ds-xs">
+        {
+          HEADER_NAV.map((item) => {
+            const active = isActive(item.href, currentPath);
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class={`flex min-h-[44px] items-center justify-between rounded-sm px-ds-md py-ds-sm text-body font-semibold no-underline ${
+                  active
+                    ? 'bg-blue-soft text-primary'
+                    : 'text-ink hover:bg-canvas-soft'
+                }`}
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true" class="text-caption text-primary">→</span>
+              </a>
+            );
+          })
+        }
+      </nav>
+    </div>
+
+    <div class="mt-ds-xl border-t border-hairline pt-ds-lg">
+      <HeaderAuthMenu
+        client:idle
+        variant="mobile"
+        initialUser={initialUser}
+        initialCsrfToken={initialCsrfToken}
+      />
+    </div>
+  </div>
+</div>
+
+<script>
+  const setupHeaderDrawer = () => {
+    const toggle = document.getElementById('mobile-menu-toggle') as HTMLButtonElement | null;
+    const closeBtn = document.getElementById('mobile-menu-close') as HTMLButtonElement | null;
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const backdrop = drawer?.querySelector<HTMLElement>('[data-drawer-backdrop]');
+
+    if (!toggle || !closeBtn || !drawer) return;
+    if (toggle.dataset.bound === 'true') return;
+    toggle.dataset.bound = 'true';
+
+    const openDrawer = () => {
+      drawer.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    };
+
+    const closeDrawer = () => {
+      if (drawer.hidden) return;
+      drawer.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      toggle.focus();
+    };
+
+    toggle.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    backdrop?.addEventListener('click', closeDrawer);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !drawer.hidden) {
+        closeDrawer();
+      }
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupHeaderDrawer);
+  } else {
+    setupHeaderDrawer();
+  }
+</script>

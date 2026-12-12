@@ -1,0 +1,28 @@
+// Re-export of demo data generators for dashboard API routes.
+// Kept here so dashboard API imports resolve regardless of import depth.
+export {
+  generateDemoSessions,
+  generateReplaySamples,
+  generateMatchEvents,
+  generateAIAdvice,
+  generateSquad,
+  generateScoutShortlist,
+  generateSharingGrants,
+  generateAuditLog,
+  generateSessionCSV,
+  formatClock,
+  formatDuration,
+  getLoadStatusClass,
+  getLoadStatusLabel,
+  getHRZone,
+  HEART_RATE_ZONES,
+  type Session,
+  type ReplaySample,
+  type MatchEvent,
+  type AIAdvice,
+  type SquadPlayer,
+  type ScoutPlayer,
+  type SharingGrant,
+  type AuditLogEntry,
+  type TelemetryMetric,
+} from '../data/metrics';

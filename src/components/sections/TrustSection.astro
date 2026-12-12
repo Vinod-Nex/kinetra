@@ -1,0 +1,61 @@
+---
+import Badge from '../ui/Badge.astro';
+import Card from '../ui/Card.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const pillars = [
+  {
+    tag: 'DATA WALLET & GDPR',
+    title: 'You own your data',
+    body: 'Human-centric Industry 5.0 architecture with a personal data wallet. Built GDPR-first, with strict athlete sharing controls and extra safeguards for minors.',
+  },
+  {
+    tag: '2027 VALIDATION',
+    title: 'Validated before scaled',
+    body: '5 pilot clubs and a university validation study are planned for 2027, alongside CE and FIFA EPTS testing before wider rollout.',
+  },
+  {
+    tag: 'PLAIN COMPLIANCE',
+    title: 'No unsupported claims',
+    body: 'KINETRA. delivers workload and injury-risk insights — never medical advice or injury prevention promises. Built transparently as a student start-up project.',
+  },
+] as const;
+---
+
+<section aria-labelledby="trust-heading" class="bg-canvas py-ds-section sm:py-16" data-reveal>
+  <div class="container-kinetra flex flex-col gap-ds-xxl">
+    <div class="flex flex-col justify-between gap-ds-lg md:flex-row md:items-end">
+      <SectionHeader
+        headingId="trust-heading"
+        clock="54:00"
+        label="BUILT FOR TRUST"
+        title="Privacy, evidence, and honest limits"
+        subtitle="Testing and athlete ownership sit at the core of the platform."
+      />
+      <a
+        href="/evidence"
+        class="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-ds-xs text-body font-bold text-primary no-underline hover:underline"
+      >
+        <span>Evidence &amp; testing plan</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-ds-md md:grid-cols-3">
+      {
+        pillars.map((pillar) => (
+          <Card variant="paper" radius="md" padding="xl" class="flex flex-col gap-ds-md">
+            <div class="flex items-center justify-between gap-ds-xs">
+              <span class="font-mono text-caption font-bold uppercase tracking-wider text-primary">
+                {pillar.tag}
+              </span>
+              {pillar.tag === '2027 VALIDATION' && <Badge variant="pilot" label="Testing planned" />}
+            </div>
+            <h3 class="m-0 font-display text-heading-md text-ink">{pillar.title}</h3>
+            <p class="m-0 text-body text-ink/80">{pillar.body}</p>
+          </Card>
+        ))
+      }
+    </div>
+  </div>
+</section>

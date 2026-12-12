@@ -1,0 +1,71 @@
+---
+/* Decorative 90-minute match-clock scroll progress bar. Strictly aria-hidden. */
+---
+
+<div
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-x-0 top-0 z-50"
+  data-match-clock-bar
+>
+  <div class="h-[3px] w-full bg-canvas-soft">
+    <div
+      data-match-clock-fill
+      class="h-full w-full origin-left scale-x-0 bg-primary transition-transform duration-75 ease-out motion-reduce:transition-none"
+    ></div>
+  </div>
+</div>
+
+<div
+  aria-hidden="true"
+  class="pointer-events-none fixed right-4 bottom-4 z-30 hidden items-center gap-ds-xs rounded-full border border-hairline bg-canvas/95 px-ds-sm py-1 font-mono text-[11px] font-semibold tracking-wider text-ink shadow-pill backdrop-blur-sm md:inline-flex"
+>
+  <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+  <span data-match-clock-time class="tabular-nums text-ink">00:00</span>
+  <span class="text-faint">/</span>
+  <span class="tabular-nums text-ink/75">90:00</span>
+</div>
+
+<script>
+  const setupMatchClock = () => {
+    const fill = document.querySelector<HTMLElement>('[data-match-clock-fill]');
+    const timeEl = document.querySelector<HTMLElement>('[data-match-clock-time]');
+    if (!fill || !timeEl) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let ticking = false;
+
+    const formatClock = (progress: number) => {
+      const totalSeconds = Math.round(Math.min(1, Math.max(0, progress)) * 90 * 60);
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    };
+
+    const update = () => {
+      ticking = false;
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+
+      fill.style.transform = `scaleX(${progress})`;
+      timeEl.textContent = formatClock(progress);
+    };
+
+    const onScroll = () => {
+      if (reducedMotion.matches) {
+        update();
+        return;
+      }
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+  };
+
+  setupMatchClock();
+</script>

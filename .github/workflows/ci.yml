@@ -1,0 +1,86 @@
+name: CI — Build & Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dark-debris
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: dark-debris/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Astro types
+        run: npx astro sync
+
+      - name: Build site & Cloudflare Worker bundle
+        run: npm run build
+
+      - name: Verify strict DESIGN.md palette compliance
+        run: |
+          if rg -n "#[0-9a-fA-F]{3,8}" src/ | rg -vi "#(1868db|1458bd|ffffff|e9f2fe|4d8ced|964ac0|f8eefe|f0f1f2|1f1f21|2b2c2f|292a2e|7d818a|8c8f97|e4e2e7)\b" | rg -v "(&#|src/assets/)"; then
+            echo "Off-palette hex detected"
+            exit 1
+          fi
+
+      - name: Audit built routes for leaked templates, lawyer banners, broken links, and JS budget
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const zlib = require("zlib");
+          const clientDir = path.join(process.cwd(), "dist/client");
+          const routes = new Set(["/", "/login", "/register", "/forgot-password", "/reset-password", "/logout", "/account", "/dashboard", "/order/demo", "/api/auth/session", "/api/auth/export"]);
+          function walk(dir, prefix = "") {
+            for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (ent.name === "_astro" || ent.name === "images" || ent.name === "og") continue;
+              const p = path.join(dir, ent.name);
+              if (ent.isDirectory()) walk(p, prefix + "/" + ent.name);
+              else if (ent.name === "index.html") routes.add(prefix || "/");
+              else if (ent.name.endsWith(".html")) routes.add(prefix + "/" + ent.name.replace(/\.html$/, ""));
+            }
+          }
+          walk(clientDir);
+          function check(dir, prefix = "") {
+            for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, ent.name);
+              if (ent.isDirectory()) { check(full, prefix + "/" + ent.name); continue; }
+              if (!ent.name.endsWith(".html")) continue;
+              const html = fs.readFileSync(full, "utf8");
+              const route = ent.name === "index.html" ? (prefix || "/") : (prefix + "/" + ent.name.replace(/\.html$/, ""));
+              if (/\{SITE_CONFIG|\{LAST_UPDATED|\{COMPLIANCE_COPY|<card\b/i.test(html)) throw new Error("Leaked template on " + route);
+              if (["/privacy", "/terms", "/cookies", "/shipping-returns", "/warranty"].includes(route) && !html.includes("Draft text — to be reviewed by a lawyer before launch.")) throw new Error("Missing lawyer banner on " + route);
+              for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
+                const target = m[1].replace(/\/+$/, "") || "/";
+                if (target.startsWith("/_astro/") || target.startsWith("/og/") || target.startsWith("/images/") || target.endsWith(".svg") || target.endsWith(".ico") || target.endsWith(".xml") || target.startsWith("/order/")) continue;
+                if (!routes.has(target)) throw new Error("Broken internal link " + target + " from " + route);
+              }
+              const scripts = new Set(Array.from(html.matchAll(/(?:src|component-url|renderer-url)="(\/_astro\/[^"]+\.js)"/g)).map(m => m[1]));
+              let gzipBytes = 0;
+              for (const s of scripts) {
+                const jsPath = path.join(clientDir, s);
+                if (fs.existsSync(jsPath)) gzipBytes += zlib.gzipSync(fs.readFileSync(jsPath)).length;
+              }
+              if (route !== "/replay-demo" && gzipBytes / 1024 >= 150) throw new Error("JS budget exceeded on " + route + ": " + (gzipBytes / 1024).toFixed(1) + "KB");
+            }
+          }
+          check(clientDir);
+          console.log("All W12 CI checks passed cleanly.");
+          '

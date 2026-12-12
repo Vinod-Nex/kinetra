@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="48" y="48" width="1104" height="534" rx="44" fill="#e9f2fe" stroke="#e4e2e7" stroke-width="2"/>
+  <circle cx="112" cy="112" r="7" fill="#1868db"/>
+  <text x="132" y="119" fill="#7d818a" font-family="monospace" font-size="22" font-weight="700" letter-spacing="3">00:00 / REC / FIRST-PERSON REPLAY</text>
+  <text x="96" y="295" fill="#292a2e" font-family="sans-serif" font-size="112" font-weight="800" letter-spacing="-2">KINETRA<tspan fill="#1868db">.</tspan></text>
+  <text x="96" y="370" fill="#292a2e" font-family="sans-serif" font-size="34">See what you saw. Understand what you did.</text>
+  <text x="96" y="418" fill="#7d818a" font-family="sans-serif" font-size="34">Improve what comes next.</text>
+  <rect x="96" y="486" width="1008" height="10" rx="5" fill="#ffffff"/>
+  <rect x="96" y="486" width="480" height="10" rx="5" fill="#1868db"/>
+  <rect x="576" y="486" width="110" height="10" rx="5" fill="#964ac0"/>
+  <text x="96" y="534" fill="#1868db" font-family="monospace" font-size="20" font-weight="700">AI PERFORMANCE VEST + FIRST-PERSON CAMERA</text>
+</svg>

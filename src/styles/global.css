@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  /* DESIGN.md Strict Color Palette */
+  --color-primary: #1868db;
+  --color-on-primary: #ffffff;
+  --color-blue-soft: #e9f2fe;
+  --color-blue-light: #4d8ced;
+  --color-accent-purple: #964ac0;
+  --color-accent-purple-soft: #f8eefe;
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #f0f1f2;
+  --color-surface: #ffffff;
+  --color-surface-dark: #1f1f21;
+  --color-surface-overlay: #2b2c2f;
+  --color-ink: #292a2e;
+  --color-muted: #7d818a;
+  --color-faint: #8c8f97;
+  --color-on-dark: #ffffff;
+  --color-hairline: #e4e2e7;
+
+  /* Typography Families (DESIGN.md open-source substitutes) */
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Typography Scale (DESIGN.md exact sizes & line heights) */
+  --text-display-xl: 5.625rem;
+  --text-display-xl--line-height: 1;
+  --text-display-lg: 4.375rem;
+  --text-display-lg--line-height: 1.03;
+  --text-display-md: 3rem;
+  --text-display-md--line-height: 1.14;
+  --text-heading-lg: 2.1875rem;
+  --text-heading-lg--line-height: 1.27;
+  --text-heading-md: 1.6875rem;
+  --text-heading-md--line-height: 1.33;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.52;
+  --text-subtitle: 1.5rem;
+  --text-subtitle--line-height: 1.5;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.65;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-body-sm: 0.9375rem;
+  --text-body-sm--line-height: 1.5;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.45;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+
+  /* Border Radius Scale (DESIGN.md exact tokens) */
+  --radius-xs: 2px;
+  --radius-sm: 12px;
+  --radius-input: 14px;
+  --radius-md: 24px;
+  --radius-lg: 44px;
+  --radius-xl: 72px;
+
+  /* Spacing System (8px base unit from DESIGN.md, prefixed ds-* to preserve Tailwind max-w-* container tokens) */
+  --spacing-ds-hairline: 1px;
+  --spacing-ds-xxs: 6px;
+  --spacing-ds-xs: 8px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 16px;
+  --spacing-ds-lg: 20px;
+  --spacing-ds-xl: 24px;
+  --spacing-ds-xxl: 32px;
+  --spacing-ds-section: 40px;
+
+  /* Elevation & Depth (DESIGN.md Level 1 & Level 2 + 4.56px focus ring) */
+  --shadow-pill: 0 4px 6.4px rgb(0 0 0 / 0.03);
+  --shadow-card: 0 2px 6px rgb(0 0 0 / 0.04), 0 5px 18px rgb(0 0 0 / 0.06), 0 24px 83px rgb(0 0 0 / 0.1);
+  --shadow-focus: 0 0 0 4.56px rgb(24 104 219 / 0.28);
+
+  /* Layout Container (~1200px centered column) */
+  --container-content: 75rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    color-scheme: light;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  input,
+  select,
+  textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    box-shadow: var(--shadow-focus);
+  }
+}
+
+@utility container-kinetra {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: var(--spacing-ds-md);
+
+  @media (width >= 48rem) {
+    padding-inline: var(--spacing-ds-xl);
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: var(--spacing-ds-xxl);
+  }
+}
+
+@utility skip-link {
+  position: fixed;
+  top: -100%;
+  left: var(--spacing-ds-md);
+  z-index: 100;
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: var(--spacing-ds-sm) var(--spacing-ds-xl);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+
+  &:focus {
+    top: var(--spacing-ds-md);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .js-reveal [data-reveal="visible"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

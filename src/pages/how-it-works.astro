@@ -1,0 +1,439 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import WorkflowScrollytelling from '../components/sections/WorkflowScrollytelling.astro';
+import PlatformArchitecture from '../components/sections/PlatformArchitecture.astro';
+
+const measuredSignals = [
+  {
+    metric: 'Speed and distance',
+    sensor: 'Multi-constellation GPS (10 to 25 Hz)',
+    whatYouSee: 'Instant speed, sprint bursts, distance covered, and pitch zones synced to every clip.',
+  },
+  {
+    metric: 'Acceleration and impacts',
+    sensor: '9-axis motion and high-g sensor',
+    whatYouSee: 'Sharp accelerations, decelerations, direction changes, and physical contact intensity.',
+  },
+  {
+    metric: 'Heart rate',
+    sensor: 'Chest-band electrodes',
+    whatYouSee: 'Heart-rate response and recovery windows aligned second by second with game footage.',
+  },
+  {
+    metric: 'View',
+    sensor: '4K chest AI camera',
+    whatYouSee: 'The player’s own field of view: scanning habits, defenders closing, and passing options.',
+  },
+  {
+    metric: 'Load',
+    sensor: 'Combined sensor index',
+    whatYouSee: 'Session workload summary combining movement intensity, distance, and impact peaks.',
+  },
+] as const;
+
+const aiJobs = [
+  {
+    num: '01',
+    title: 'Sync the two streams',
+    body: 'Aligns 4K first-person camera frames with GPS, motion, heart-rate, and impact data second by second.',
+  },
+  {
+    num: '02',
+    title: 'Track players and open passing lanes',
+    body: 'Uses computer vision to highlight teammates, pressing opponents, and open passing lanes inside the player view.',
+  },
+  {
+    num: '03',
+    title: 'Build a digital twin of each athlete',
+    body: 'Learns an athlete’s baseline movement, effort, and workload profile across sessions.',
+  },
+  {
+    num: '04',
+    title: 'Write personal AI advice',
+    body: 'Turns session replays into plain-language guidance on technique, workload, and injury risk.',
+  },
+] as const;
+
+const industrySteps = [
+  { num: '1.0', label: 'Steam', active: false },
+  { num: '2.0', label: 'Electricity', active: false },
+  { num: '3.0', label: 'Automation', active: false },
+  { num: '4.0', label: 'Cyber-physical', active: false },
+  { num: '5.0', label: 'Human-centric', active: true },
+] as const;
+
+const webSteps = [
+  { num: '1.0', label: 'Read-only', active: false },
+  { num: '2.0', label: 'Interactive and social', active: false },
+  { num: '3.0', label: 'Smart and user-owned', active: true },
+] as const;
+
+const permissionRows = [
+  {
+    role: 'Athlete',
+    ownData: 'Full view, download & delete',
+    sharedReplays: 'Chooses who sees every clip',
+    squadDashboards: 'Personal view only',
+    shortlist: 'Opt-in only',
+  },
+  {
+    role: 'Coach',
+    ownData: 'Only if athlete shares',
+    sharedReplays: 'Views athlete-shared replays',
+    squadDashboards: 'Views squad load & clips',
+    shortlist: 'Recommends within team',
+  },
+  {
+    role: 'Team admin',
+    ownData: 'Consent & roster status only',
+    sharedReplays: 'Manages team permissions',
+    squadDashboards: 'Administers squad setup',
+    shortlist: 'Club visibility settings',
+  },
+  {
+    role: 'Scout',
+    ownData: 'No access',
+    sharedReplays: 'Athlete-approved clips only',
+    squadDashboards: 'No access',
+    shortlist: 'Views opt-in shortlists',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="How It Works"
+  description="From sensor to coach: how KINETRA. records, syncs, rewinds, and explains workload and injury-risk insights with GDPR-first athlete ownership."
+>
+  <!-- 1. HERO -->
+  <section aria-labelledby="hiw-hero-heading" class="bg-canvas pt-ds-lg pb-ds-section sm:pt-ds-xxl sm:pb-16">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <div class="flex flex-wrap items-center gap-ds-sm">
+        <Badge variant="illustrative" label="System Guide" />
+        <Badge variant="pilot" label="2027 Validation Planned" />
+      </div>
+
+      <SectionHeader
+        headingId="hiw-hero-heading"
+        clock="00:00"
+        label="HOW IT WORKS"
+        title="Sensor to coach."
+        subtitle="How one kit becomes one replay."
+        as="h1"
+      />
+
+      <p class="m-0 max-w-2xl text-body-lg text-ink/85">
+        KINETRA. captures first-person video and body data during play, fuses both streams second by second, and turns them into clear replays and workload insights owned by the athlete.
+      </p>
+
+      <div class="flex flex-wrap gap-ds-sm">
+        <Button href="/replay-demo" variant="primary">See the replay demo</Button>
+        <Button href="/kit" variant="secondary">Explore the kit</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FOUR-STEP SCROLLYTELLING -->
+  <WorkflowScrollytelling />
+
+  <!-- 3. INTERACTIVE ARCHITECTURE SVG -->
+  <PlatformArchitecture />
+
+  <!-- 4. WHAT THE SYSTEM MEASURES -->
+  <section aria-labelledby="measures-heading" class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl">
+      <SectionHeader
+        headingId="measures-heading"
+        clock="36:00"
+        label="WHAT IT MEASURES"
+        title="Five streams in one timeline"
+        subtitle="Plain mapping from hardware sensor to what appears inside your replay."
+      />
+
+      <!-- Responsive table (clean stacked cells on 360px mobile, full 3-column table on md+) -->
+      <div class="overflow-hidden rounded-md border border-hairline bg-canvas">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-hairline bg-canvas-soft">
+              <th scope="col" class="px-ds-sm py-ds-sm font-mono text-eyebrow font-bold uppercase tracking-wider text-ink/75 sm:px-ds-md">
+                Metric
+              </th>
+              <th scope="col" class="hidden px-ds-md py-ds-sm font-mono text-eyebrow font-bold uppercase tracking-wider text-ink/75 md:table-cell">
+                Sensor
+              </th>
+              <th scope="col" class="px-ds-sm py-ds-sm font-mono text-eyebrow font-bold uppercase tracking-wider text-ink/75 sm:px-ds-md">
+                What you see
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            {
+              measuredSignals.map((row) => (
+                <tr class="bg-canvas">
+                  <th scope="row" class="px-ds-sm py-ds-md align-top text-body-sm font-bold text-ink sm:px-ds-md">
+                    <span>{row.metric}</span>
+                    <span class="mt-1 block font-mono text-caption font-normal text-primary md:hidden">
+                      {row.sensor}
+                    </span>
+                  </th>
+                  <td class="hidden px-ds-md py-ds-md align-top font-mono text-body-sm text-primary md:table-cell">
+                    {row.sensor}
+                  </td>
+                  <td class="px-ds-sm py-ds-md align-top text-body-sm text-ink/85 sm:px-ds-md">
+                    {row.whatYouSee}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Plain Non-Medical Note -->
+      <Card variant="pastel-purple" radius="md" padding="xl" class="flex flex-col gap-ds-sm">
+        <Badge variant="purple" label="Important compliance notice" class="w-fit" />
+        <p class="m-0 text-body-lg font-semibold text-ink">
+          KINETRA gives workload and injury-risk insights to support decisions. It is not a medical device and does not give medical advice.
+        </p>
+      </Card>
+    </div>
+  </section>
+
+  <!-- 5. WHAT THE AI DOES (+ WHAT IT CANNOT DO YET) -->
+  <section aria-labelledby="ai-does-heading" class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra">
+      <Card variant="blue-band" radius="lg" padding="section" class="flex flex-col gap-ds-xxl">
+        <SectionHeader
+          headingId="ai-does-heading"
+          clock="54:00"
+          label="THE AI ENGINE"
+          title="What the AI does"
+          subtitle="Four clear jobs turning raw video and sensor packets into coaching context."
+          tone="on-primary"
+        />
+
+        <div class="grid grid-cols-1 gap-ds-md sm:grid-cols-2 lg:grid-cols-4">
+          {
+            aiJobs.map((job) => (
+              <Card variant="blue-nested" radius="md" padding="xl" class="flex flex-col gap-ds-sm">
+                <span class="font-mono text-caption font-bold text-on-primary">{job.num}</span>
+                <h3 class="m-0 font-display text-heading-md text-on-primary">{job.title}</h3>
+                <p class="m-0 text-body-sm text-on-primary">{job.body}</p>
+              </Card>
+            ))
+          }
+        </div>
+
+        <!-- Honest Box: What the AI cannot do yet -->
+        <div class="rounded-md bg-canvas p-ds-xl text-ink shadow-card">
+          <div class="flex flex-wrap items-center gap-ds-sm">
+            <Badge variant="pilot" label="Honest limits" />
+            <h3 class="m-0 font-display text-heading-md text-ink">What the AI cannot do yet</h3>
+          </div>
+          <p class="m-0 mt-ds-sm text-body text-ink/85">
+            Accuracy is being validated in the 2027 pilot and university study. KINETRA. does not provide medical diagnosis, clinical clearance, or injury prevention guarantees, and CE and FIFA EPTS testing are still planned.
+          </p>
+        </div>
+      </Card>
+    </div>
+  </section>
+
+  <!-- 6. INDUSTRY 5.0 & WEB 3.0 IN PLAIN WORDS -->
+  <section aria-labelledby="industry-web-heading" class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl">
+      <SectionHeader
+        headingId="industry-web-heading"
+        clock="63:00"
+        label="HUMAN-CENTRIC TECH"
+        title="Industry 5.0 and Web 3.0 in plain words"
+        subtitle="Smart connected hardware paired with athlete-owned data — no hype."
+      />
+
+      <div class="grid grid-cols-1 gap-ds-md lg:grid-cols-2">
+        <!-- Industry 1.0 -> 5.0 Scale -->
+        <Card variant="soft" radius="md" padding="xl" class="flex flex-col gap-ds-lg">
+          <div>
+            <p class="m-0 font-mono text-eyebrow font-bold uppercase tracking-wider text-primary">
+              INDUSTRY 1.0 TO 5.0
+            </p>
+            <h3 class="m-0 mt-1 font-display text-heading-md text-ink">Cyber-physical, human-centric</h3>
+          </div>
+
+          <ol class="m-0 flex list-none flex-wrap gap-ds-xs p-0" aria-label="Industry evolution scale 1.0 to 5.0">
+            {
+              industrySteps.map((step) => (
+                <li
+                  class={`inline-flex items-center gap-ds-xxs rounded-full px-ds-sm py-ds-xxs font-mono text-caption font-semibold ${
+                    step.active
+                      ? 'bg-primary text-on-primary'
+                      : 'border border-hairline bg-canvas text-ink'
+                  }`}
+                >
+                  <span>{step.num}</span>
+                  <span>{step.label}</span>
+                </li>
+              ))
+            }
+          </ol>
+
+          <p class="m-0 text-body text-ink/85">
+            Sensors, edge AI, cloud sync, and computer vision form a connected cyber-physical system across the pitch and platform, while people stay firmly in control of every coaching and athletic decision (GDPR first).
+          </p>
+        </Card>
+
+        <!-- Web 1.0 -> 3.0 Scale -->
+        <Card variant="pastel-purple" radius="md" padding="xl" class="flex flex-col gap-ds-lg">
+          <div>
+            <p class="m-0 font-mono text-eyebrow font-bold uppercase tracking-wider text-accent-purple">
+              WEB 1.0 TO 3.0
+            </p>
+            <h3 class="m-0 mt-1 font-display text-heading-md text-ink">Personal AI and user-owned data</h3>
+          </div>
+
+          <ol class="m-0 flex list-none flex-wrap gap-ds-xs p-0" aria-label="Web evolution scale 1.0 to 3.0">
+            {
+              webSteps.map((step) => (
+                <li
+                  class={`inline-flex items-center gap-ds-xxs rounded-full px-ds-sm py-ds-xxs font-mono text-caption font-semibold ${
+                    step.active
+                      ? 'bg-accent-purple text-on-dark'
+                      : 'border border-hairline bg-canvas text-ink'
+                  }`}
+                >
+                  <span>{step.num}</span>
+                  <span>{step.label}</span>
+                </li>
+              ))
+            }
+          </ol>
+
+          <p class="m-0 text-body text-ink/85">
+            Sensors, edge AI, cloud sync, and computer vision work together to deliver personalised AI advice while people stay in control: athletes own their data in a personal data wallet under GDPR, with extra safeguards for minors.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. WHO SEES WHAT (PERMISSION MATRIX) -->
+  <section aria-labelledby="permissions-heading" class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra">
+      <Card variant="dark-band" radius="lg" padding="section" class="flex flex-col gap-ds-xxl">
+        <SectionHeader
+          headingId="permissions-heading"
+          clock="72:00"
+          label="WHO SEES WHAT"
+          title="Permission matrix & athlete control"
+          subtitle="Clear visibility boundaries across every role on the platform."
+          tone="on-dark"
+        />
+
+        <!-- Mobile Role Cards (< md, readable at 360px with zero horizontal clipping) -->
+        <div class="grid grid-cols-1 gap-ds-md md:hidden">
+          {
+            permissionRows.map((row) => (
+              <Card variant="dark-overlay" radius="md" padding="xl" class="flex flex-col gap-ds-sm">
+                <h3 class="m-0 font-display text-heading-md text-on-dark">{row.role}</h3>
+                <dl class="m-0 grid grid-cols-1 gap-ds-xs border-t border-on-dark/15 pt-ds-sm text-body-sm">
+                  <div>
+                    <dt class="font-mono text-caption font-bold uppercase text-blue-soft">Own data</dt>
+                    <dd class="m-0 text-on-dark">{row.ownData}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-mono text-caption font-bold uppercase text-blue-soft">Shared replays</dt>
+                    <dd class="m-0 text-on-dark">{row.sharedReplays}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-mono text-caption font-bold uppercase text-blue-soft">Squad dashboards</dt>
+                    <dd class="m-0 text-on-dark">{row.squadDashboards}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-mono text-caption font-bold uppercase text-blue-soft">Shortlist</dt>
+                    <dd class="m-0 text-on-dark">{row.shortlist}</dd>
+                  </div>
+                </dl>
+              </Card>
+            ))
+          }
+        </div>
+
+        <!-- Desktop Matrix Table (md+) -->
+        <div class="hidden overflow-hidden rounded-md border border-surface-overlay md:block">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-on-dark/15 bg-surface-overlay">
+                <th scope="col" class="px-ds-md py-ds-sm font-mono text-eyebrow font-bold uppercase tracking-wider text-blue-soft">
+                  Role
+                </th>
+                <th scope="col" class="px-ds-md py-ds-sm font-mono text-eyebrow font-bold uppercase tracking-wider text-blue-soft">
+                  Own data
+                </th>
+                <th scope="col" class="px-ds-md py-ds-sm font-mono text-eyebrow font-bold uppercase tracking-wider text-blue-soft">
+                  Shared replays
+                </th>
+                <th scope="col" class="px-ds-md py-ds-sm font-mono text-eyebrow font-bold uppercase tracking-wider text-blue-soft">
+                  Squad dashboards
+                </th>
+                <th scope="col" class="px-ds-md py-ds-sm font-mono text-eyebrow font-bold uppercase tracking-wider text-blue-soft">
+                  Shortlist
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-on-dark/15">
+              {
+                permissionRows.map((row) => (
+                  <tr class="bg-surface-dark">
+                    <th scope="row" class="px-ds-md py-ds-md text-body-sm font-bold text-on-dark">
+                      {row.role}
+                    </th>
+                    <td class="px-ds-md py-ds-md text-body-sm text-on-dark/90">{row.ownData}</td>
+                    <td class="px-ds-md py-ds-md text-body-sm text-on-dark/90">{row.sharedReplays}</td>
+                    <td class="px-ds-md py-ds-md text-body-sm text-on-dark/90">{row.squadDashboards}</td>
+                    <td class="px-ds-md py-ds-md text-body-sm text-on-dark/90">{row.shortlist}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Athlete Consent & Revoke Rule -->
+        <div class="rounded-md bg-surface-overlay p-ds-xl">
+          <p class="m-0 font-mono text-caption font-bold uppercase tracking-wider text-blue-soft">
+            ATHLETE OWNERSHIP RULE
+          </p>
+          <p class="m-0 mt-ds-xs text-body-lg font-semibold text-on-dark">
+            The athlete decides what is shared and can revoke access at any time. Extra safeguards apply for minors under GDPR.
+          </p>
+        </div>
+      </Card>
+    </div>
+  </section>
+
+  <!-- 8. CTA ROW -->
+  <section aria-labelledby="hiw-cta-heading" class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra">
+      <Card variant="pastel-blue" radius="xl" padding="section" class="text-center">
+        <div class="mx-auto flex max-w-3xl flex-col items-center gap-ds-lg">
+          <SectionHeader
+            headingId="hiw-cta-heading"
+            clock="90:00"
+            label="NEXT STEPS"
+            title="See the replay or connect your kit"
+            subtitle="Explore an illustrative first-person session, pair your hardware, or reserve the complete kit."
+            align="center"
+          />
+
+          <div class="flex flex-wrap justify-center gap-ds-sm">
+            <Button href="/replay-demo" variant="primary">See the replay demo</Button>
+            <Button href="/setup" variant="secondary">Connect your kit</Button>
+            <Button href="/shop" variant="secondary">Reserve your kit</Button>
+          </div>
+        </div>
+      </Card>
+    </div>
+  </section>
+</BaseLayout>

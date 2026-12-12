@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderPage from '../components/PlaceholderPage.astro';
+import SiteSearchBox from '../components/ui/SiteSearchBox.astro';
+import { COMPLIANCE_COPY } from '../lib/brand';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you requested could not be found on KINETRA."
+  noIndex
+>
+  <div class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl">
+      <PlaceholderPage
+        clock="90:00"
+        sectionLabel="404 / NOT FOUND"
+        title="Page not found"
+        description="That route is outside the touchline. Search KINETRA. pages below or jump to a core section."
+        badgeVariant="purple"
+        badgeLabel="404"
+        primaryCta={{ label: 'Back to home', href: '/' }}
+        secondaryCta={{ label: 'Explore the kit', href: '/kit' }}
+      />
+
+      <div class="mx-auto flex w-full max-w-xl flex-col gap-ds-lg text-center">
+        <SiteSearchBox />
+
+        <nav aria-label="Key page links" class="flex flex-wrap items-center justify-center gap-ds-sm">
+          <a href="/kit" class="inline-flex min-h-[40px] items-center px-ds-md py-ds-xs rounded-full border border-hairline bg-canvas text-ink text-body-sm font-medium no-underline hover:bg-canvas-soft shadow-pill">Kit</a>
+          <a href="/how-it-works" class="inline-flex min-h-[40px] items-center px-ds-md py-ds-xs rounded-full border border-hairline bg-canvas text-ink text-body-sm font-medium no-underline hover:bg-canvas-soft shadow-pill">How it works</a>
+          <a href="/replay-demo" class="inline-flex min-h-[40px] items-center px-ds-md py-ds-xs rounded-full border border-hairline bg-canvas text-ink text-body-sm font-medium no-underline hover:bg-canvas-soft shadow-pill">Replay demo</a>
+          <a href="/shop" class="inline-flex min-h-[40px] items-center px-ds-md py-ds-xs rounded-full border border-hairline bg-canvas text-ink text-body-sm font-medium no-underline hover:bg-canvas-soft shadow-pill">Shop</a>
+          <a href="/pilot" class="inline-flex min-h-[40px] items-center px-ds-md py-ds-xs rounded-full border border-hairline bg-canvas text-ink text-body-sm font-medium no-underline hover:bg-canvas-soft shadow-pill">Pilot</a>
+          <a href="/support" class="inline-flex min-h-[40px] items-center px-ds-md py-ds-xs rounded-full border border-hairline bg-canvas text-ink text-body-sm font-medium no-underline hover:bg-canvas-soft shadow-pill">Support</a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-canvas-soft p-ds-lg border border-hairline">
+        <div class="grid gap-ds-sm text-caption text-ink/80">
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Student start-up project:</strong> {COMPLIANCE_COPY.studentProjectNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Important notice:</strong> {COMPLIANCE_COPY.nonMedicalNotice}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

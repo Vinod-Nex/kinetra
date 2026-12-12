@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import Badge from '../components/ui/Badge.astro';
+import Card from '../components/ui/Card.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import ShopPurchaseModule from '../components/shop/ShopPurchaseModule';
+import ShopDetailsTabs from '../components/shop/ShopDetailsTabs';
+import { KINETRA_KIT, SHOP_FAQ_ITEMS, SHOP_TRUST_ITEMS } from '../data/products';
+import { buildProductJsonLd } from '../lib/seo';
+
+const productJsonLd = buildProductJsonLd(Astro.site?.toString());
+---
+
+<BaseLayout
+  title="Shop — KINETRA Complete Kit"
+  description="Reserve the KINETRA Complete Kit for EUR 799 incl. VAT. Includes the AI performance vest, 4K chest AI camera, built-in heart-rate electrodes, back GPS/IMU pod, mobile app, and web platform with no subscription."
+  ogType="product"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(productJsonLd)} />
+  </Fragment>
+
+  <!-- Breadcrumb -->
+  <Breadcrumb currentPath="/shop" class="container-kinetra pb-ds-md" />
+
+  <!-- 1 & 2. PRODUCT HERO: GALLERY + BUY BOX -->
+  <section class="bg-canvas py-ds-section">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <SectionHeader
+        headingId="shop-hero-heading"
+        as="h1"
+        clock="36:00"
+        label="E-SHOP · GEN 1 PRE-ORDER"
+        title="Reserve the KINETRA. Complete Kit"
+        subtitle="EUR 799 including VAT. Software, mobile app, web platform, and free generation updates included — no mandatory subscription."
+      />
+
+      <ShopPurchaseModule client:load />
+    </div>
+  </section>
+
+  <!-- 4. WHAT IS INCLUDED -->
+  <section class="bg-canvas-soft py-ds-section" aria-labelledby="included-heading">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <SectionHeader
+        headingId="included-heading"
+        clock="42:00"
+        label="IN THE BOX & PLATFORM"
+        title="What is included with every kit"
+        subtitle="Core hardware, mobile app, and web dashboards come included in EUR 799 incl. VAT. Unconfirmed accessories remain marked until the 2027 pilot."
+      />
+
+      <div class="grid grid-cols-1 gap-ds-md md:grid-cols-2 lg:grid-cols-4">
+        {
+          KINETRA_KIT.includedItems.map((item) => (
+            <Card variant="paper" radius="md" padding="xl" class="flex flex-col justify-between gap-ds-md">
+              <div>
+                <Badge
+                  variant={item.status === 'Included' ? 'illustrative' : 'coming-soon'}
+                  label={item.status}
+                />
+                <h3 class="m-0 mt-ds-sm font-display text-heading-sm text-ink">{item.name}</h3>
+                <p class="m-0 mt-ds-xs text-body-sm text-ink/85">{item.detail}</p>
+              </div>
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PRODUCT DETAILS TABS -->
+  <section class="bg-canvas py-ds-section" aria-labelledby="product-tabs-heading">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <SectionHeader
+        headingId="product-tabs-heading"
+        clock="54:00"
+        label="SPECIFICATIONS & POLICIES"
+        title="Inspect every detail before you reserve"
+        subtitle="Switch tabs to review verified kit architecture, included software, pre-order timing, and support commitments."
+      />
+
+      <ShopDetailsTabs client:load />
+    </div>
+  </section>
+
+  <!-- 7. TRUST ROW -->
+  <section class="bg-surface-dark py-ds-xl text-on-dark" aria-label="Customer assurances">
+    <div class="container-kinetra">
+      <div class="grid grid-cols-1 gap-ds-md sm:grid-cols-2 lg:grid-cols-4">
+        {
+          SHOP_TRUST_ITEMS.map((item) => (
+            <div class="rounded-md bg-surface-overlay p-ds-lg">
+              <p class="m-0 font-mono text-caption font-bold uppercase tracking-wider text-blue-soft">
+                {item.label}
+              </p>
+              <p class="m-0 mt-1 text-body-sm text-on-dark">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SHOP FAQ ACCORDION -->
+  <section class="bg-canvas py-ds-section" aria-labelledby="shop-faq-heading">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <SectionHeader
+        headingId="shop-faq-heading"
+        clock="72:00"
+        label="BUYING QUESTIONS"
+        title="Frequently asked reservation questions"
+        subtitle="Plain answers on pre-order timing, pricing, custom club requests, data ownership, and refunds."
+      />
+
+      <Accordion items={[...SHOP_FAQ_ITEMS]} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+
+const user = Astro.locals.user;
+const { id = 'demo' } = Astro.params;
+
+if (!user) {
+  return Astro.redirect(`/login?next=${encodeURIComponent(`/order/${id}`)}`, 302);
+}
+
+const matchedOrder = user.orders.find((o) => o.id === id);
+---
+
+<BaseLayout
+  title={`Order #${id}`}
+  description={`Protected KINETRA. order status details for reference #${id}.`}
+  noIndex
+>
+  <section class="bg-canvas py-ds-section">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <SectionHeader
+        as="h1"
+        clock="43:00"
+        label="PROTECTED ORDER VIEW"
+        title={`Order #${id}`}
+        subtitle={`Account owner: ${user.fullName} (${user.email})`}
+      />
+
+      <Card variant="soft" radius="md" padding="xl" class="flex flex-col gap-ds-md">
+        <div class="flex flex-wrap items-center justify-between gap-ds-sm">
+          <Badge variant="coming-soon" label={matchedOrder ? matchedOrder.status : 'Reservation reference'} />
+          <span class="font-mono text-caption text-ink/75">
+            Pre-orders ship after the 2027 pilot (expected 2028)
+          </span>
+        </div>
+
+        {
+          matchedOrder ? (
+            <div class="flex flex-col gap-ds-xs">
+              <h2 class="m-0 font-display text-heading-sm text-ink">{matchedOrder.itemName}</h2>
+              <p class="m-0 text-body text-ink/85">
+                Configuration: {matchedOrder.sport} · Size {matchedOrder.size} · {matchedOrder.colour}
+              </p>
+              <p class="m-0 font-mono text-body-sm font-bold text-primary">
+                Total: EUR {Math.round(matchedOrder.totalEurCents / 100)} incl. VAT (refundable deposit)
+              </p>
+            </div>
+          ) : (
+            <p class="m-0 text-body text-ink/85">
+              Detailed fulfillment tracking for reference <strong>#{id}</strong> opens once checkout payment integration connects in W8.
+            </p>
+          )
+        }
+
+        <div class="flex flex-wrap gap-ds-sm pt-ds-sm">
+          <Button href="/account" variant="primary">Back to account</Button>
+          <Button href="/shop" variant="secondary">Return to shop</Button>
+        </div>
+      </Card>
+    </div>
+  </section>
+</BaseLayout>

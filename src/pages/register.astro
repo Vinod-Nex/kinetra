@@ -1,0 +1,37 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import RegisterForm from '../components/auth/RegisterForm';
+
+if (Astro.locals.user) {
+  return Astro.redirect('/account', 302);
+}
+---
+
+<BaseLayout
+  title="Register"
+  description="Create your KINETRA. account with GDPR-first athlete data ownership and minor safeguards."
+  noIndex
+>
+  <section class="bg-canvas py-ds-section">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <div class="mx-auto w-full max-w-[600px]">
+        <SectionHeader
+          as="h1"
+          clock="50:00"
+          label="AUTH / REGISTER"
+          title="Create your account"
+          subtitle="GDPR-first account setup with explicit minor protection rules (under 16 blocked; ages 16–17 require parent or guardian confirmation)."
+        />
+      </div>
+
+      <RegisterForm
+        client:load
+        authMode={Astro.locals.authMode}
+        csrfToken={Astro.locals.csrfToken}
+      />
+    </div>
+  </section>
+</BaseLayout>

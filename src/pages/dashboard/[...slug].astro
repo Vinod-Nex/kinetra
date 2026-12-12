@@ -1,0 +1,24 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DashboardShell from '../../components/dashboard/DashboardShell.tsx';
+
+const user = Astro.locals.user;
+if (!user) {
+  return Astro.redirect(`/login?next=${encodeURIComponent(Astro.url.pathname)}`, 302);
+}
+---
+
+<BaseLayout
+  title="Dashboard"
+  description="Protected KINETRA. web platform for athletes, coaches, and scouts."
+  noIndex
+>
+  <DashboardShell
+    client:load
+    user={user}
+    isDemo={Astro.locals.authMode === 'demo'}
+    csrfToken={Astro.locals.csrfToken}
+  />
+</BaseLayout>

@@ -1,0 +1,243 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from '../components/ui/Card.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import { FAQ_ENTRIES, type FaqCategory } from '../data/faq';
+import { SITE_CONFIG } from '../lib/brand';
+
+const categories: { key: FaqCategory; label: string }[] = [
+  { key: 'Kit', label: 'Kit & product' },
+  { key: 'Software', label: 'App, data & software' },
+  { key: 'Compliance', label: 'Testing & compliance' },
+  { key: 'Pilot', label: '2027 pilot' },
+  { key: 'Orders', label: 'Orders & pricing' },
+  { key: 'Support', label: 'Support & contact' },
+];
+
+const entriesByCategory = Object.fromEntries(
+  categories.map((c) => [c.key, FAQ_ENTRIES.filter((e) => e.category === c.key)]),
+) as Record<FaqCategory, typeof FAQ_ENTRIES>;
+
+const supportTopics = [
+  {
+    key: 'getting-started',
+    title: 'Getting started',
+    summary: 'Unboxing, charging, fitting the vest, and your first session.',
+    href: '/faq#faq-group-kit',
+  },
+  {
+    key: 'connecting-kit',
+    title: 'Connecting your kit',
+    summary: 'Bluetooth live metrics pairing and Wi-Fi video sync help.',
+    href: '/faq#faq-group-software',
+  },
+  {
+    key: 'replay-app',
+    title: 'Replay and app',
+    summary: 'Watching replays, workload metrics, and the web dashboard.',
+    href: '/faq#faq-group-software',
+  },
+  {
+    key: 'orders-delivery',
+    title: 'Orders and delivery',
+    summary: 'Shipping, tracking, delivery times, and order changes.',
+    href: '/faq#faq-group-orders',
+  },
+  {
+    key: 'account-data',
+    title: 'Account and data',
+    summary: 'Login, data export, and asking to delete your data.',
+    href: '/faq#faq-group-software',
+  },
+  {
+    key: 'warranty-returns',
+    title: 'Warranty and returns',
+    summary: 'Manufacturing faults, warranty claims, and returns.',
+    href: '/faq#faq-group-support',
+  },
+];
+---
+
+<BaseLayout
+  title="Support"
+  description="KINETRA. help centre: setup, pairing, replays, orders, account data, warranty, and how to contact the team."
+  noIndex
+>
+  <SectionHeader
+    headingId="support-heading"
+    as="h1"
+    clock="60:00"
+    label="SUPPORT"
+    title="Get help with KINETRA."
+    subtitle="Search the FAQ, browse support topics, or contact the team directly."
+  />
+
+  <div class="container-kinetra mt-ds-section">
+    <div class="relative mb-ds-section">
+      <label for="support-search" class="text-body-sm font-semibold text-ink mb-ds-xs block">Search the help centre</label>
+      <div class="flex gap-ds-xs">
+        <input
+          id="support-search"
+          type="search"
+          placeholder="Ask a question…"
+          class="w-full min-h-[44px] rounded-input bg-canvas px-ds-md py-ds-sm text-body text-ink border border-hairline focus:border-primary"
+          aria-controls="support-results"
+        />
+        <button
+          id="support-clear"
+          type="button"
+          hidden
+          class="min-h-[44px] min-w-[44px] shrink-0 inline-flex items-center justify-center rounded-full border border-hairline bg-canvas text-ink cursor-pointer hover:bg-canvas-soft"
+        >
+          <span aria-hidden="true">×</span>
+          <span class="sr-only">Clear search</span>
+        </button>
+      </div>
+      <p id="support-search-hint" class="m-0 mt-ds-xs text-caption text-ink/60">
+        Search matches question and answer text across the FAQ.
+      </p>
+    </div>
+
+    <h2 class="font-display text-[1.75rem] sm:text-[2.1875rem] font-bold text-ink m-0 mb-ds-md">Support topics</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-ds-md mb-ds-section">
+      {
+        supportTopics.map((topic) => (
+          <Card variant="paper" radius="md" padding="xl" class="flex flex-col gap-ds-sm hover:bg-canvas-soft transition-colors motion-reduce:transition-none">
+            <h3 class="font-semibold text-ink m-0 mb-ds-xs">{topic.title}</h3>
+            <p class="m-0 text-body-sm text-ink/80">{topic.summary}</p>
+            <a
+              href={topic.href}
+              class="mt-ds-xs inline-flex items-center gap-ds-xs text-body-sm font-semibold text-primary no-underline hover:underline"
+            >
+              Go to topic<span aria-hidden="true"> →</span>
+            </a>
+          </Card>
+        ))
+      }
+    </div>
+
+    <h2 class="font-display text-[1.75rem] sm:text-[2.1875rem] font-bold text-ink m-0 mb-ds-md">Frequently asked questions</h2>
+    <div id="support-results" class="space-y-ds-lg" aria-live="polite">
+      {
+        categories.map((cat) => {
+          const items = entriesByCategory[cat.key].map((e) => ({
+            id: e.id,
+            question: e.question,
+            answer: e.answer,
+            category: cat.label,
+          }));
+          return (
+            <section id={`support-group-${cat.key.toLowerCase()}`} aria-labelledby={`support-group-title-${cat.key.toLowerCase()}`}>
+              <h3 id={`support-group-title-${cat.key.toLowerCase()}`} class="font-semibold text-ink m-0 mb-ds-sm">
+                {cat.label}
+              </h3>
+              <div class="flex flex-col gap-ds-sm">
+                {
+                  items.map((e) => (
+                    <details
+                      id={e.id}
+                      class="group rounded-sm bg-canvas-soft border border-hairline open:border-primary/40 transition-colors motion-reduce:transition-none"
+                    >
+                      <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-ds-md p-ds-xl text-body-lg font-semibold text-ink select-none [&::-webkit-details-marker]:hidden">
+                        <span class="flex items-center gap-ds-sm">
+                          <span class="rounded-full bg-blue-soft px-ds-sm py-ds-xxs font-mono text-caption font-semibold uppercase tracking-wider text-primary">
+                            {e.category.slice(0, 3).toUpperCase()}
+                          </span>
+                          <span>{e.question}</span>
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-canvas border border-hairline font-mono text-body-sm text-primary transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                        >
+                          +
+                        </span>
+                      </summary>
+                      <div class="border-t border-hairline px-ds-xl pb-ds-xl pt-ds-md text-body text-ink">
+                        <p class="m-0">{e.answer}</p>
+                      </div>
+                    </details>
+                  ))
+                }
+              </div>
+            </section>
+          );
+        })
+      }
+    </div>
+
+    <p id="support-empty" hidden class="text-body text-ink/60 text-center py-ds-section">
+      No questions match your search. Try different words.
+    </p>
+
+    <Card variant="elevated" radius="md" padding="section" class="mt-ds-section">
+      <div class="flex flex-col lg:flex-row gap-ds-lg items-center">
+        <div>
+          <h2 class="font-semibold text-ink m-0 mb-ds-xs">Still need help?</h2>
+          <p class="m-0 text-body text-ink/80">Email the team and we will reply within 5 working days.</p>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-ds-md justify-end">
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}`}
+            class="inline-flex min-h-[44px] items-center justify-center gap-ds-xs rounded-full border border-hairline bg-canvas px-ds-md py-ds-sm text-body-sm font-semibold text-ink no-underline hover:bg-canvas-soft"
+          >
+            {SITE_CONFIG.contactEmail}
+          </a>
+          <a href="/contact" class="inline-flex min-h-[44px] items-center justify-center gap-ds-xs rounded-full bg-primary px-ds-md py-ds-sm text-body-sm font-semibold text-on-primary no-underline hover:bg-primary/92">
+            Contact form
+          </a>
+        </div>
+      </div>
+    </Card>
+  </div>
+
+  <script>
+    const faqData = JSON.parse(document.getElementById('support-json-data')?.textContent ?? '[]');
+    const searchInput = document.getElementById('support-search');
+    const clearBtn = document.getElementById('support-clear');
+    const groups = document.querySelectorAll<HTMLElement>('[id^="support-group-"]');
+    const empty = document.getElementById('support-empty');
+
+    (() => {
+    if (!searchInput || !groups.length) return;
+
+    function renderMatches(query) {
+      const term = query.toLowerCase().trim();
+      let matchCount = 0;
+
+      groups.forEach((group) => {
+        const items = group.querySelectorAll<HTMLElement>('details');
+        let groupMatches = 0;
+
+        items.forEach((item) => {
+          const entry = faqData.find((e) => e.id === item.id);
+          const text = `${entry?.question ?? ''} ${entry?.answer ?? ''}`.toLowerCase();
+          const visible = !term || text.includes(term);
+
+          item.hidden = !visible;
+          if (visible) groupMatches += 1;
+          matchCount += visible ? 1 : 0;
+        });
+
+        group.hidden = groupMatches === 0 && term !== '';
+      });
+
+      empty.hidden = matchCount > 0 || term === '';
+      clearBtn.hidden = !term;
+    }
+
+    searchInput.addEventListener('input', (event) => {
+      renderMatches((event.target as HTMLInputElement).value);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      renderMatches('');
+      searchInput.focus();
+    });
+  })();
+  </script>
+
+  <script id="support-json-data" type="application/json">
+${JSON.stringify(FAQ_ENTRIES)}
+  </script>
+</BaseLayout>

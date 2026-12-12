@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import Card from '../components/ui/Card.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import { FAQ_ENTRIES, type FaqCategory } from '../data/faq';
+import { buildCanonicalUrl } from '../lib/seo';
+
+const categories: { key: FaqCategory; label: string }[] = [
+  { key: 'Kit', label: 'Kit & product' },
+  { key: 'Software', label: 'App, data & software' },
+  { key: 'Compliance', label: 'Testing & compliance' },
+  { key: 'Pilot', label: '2027 pilot' },
+  { key: 'Orders', label: 'Orders & pricing' },
+  { key: 'Support', label: 'Support & contact' },
+];
+
+const entriesByCategory = Object.fromEntries(
+  categories.map((c) => [c.key, FAQ_ENTRIES.filter((e) => e.category === c.key)]),
+) as Record<FaqCategory, typeof FAQ_ENTRIES>;
+
+const canonicalUrl = buildCanonicalUrl('/faq', Astro.site);
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_ENTRIES.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: entry.answer,
+    },
+    url: `${canonicalUrl}#${entry.id}`,
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ"
+  description="Plain, honest answers about KINETRA.: what it is, how the camera works, pricing, data ownership, testing status, and the 2027 pilot."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  </Fragment>
+
+  <!-- Breadcrumb -->
+  <Breadcrumb currentPath="/faq" class="container-kinetra pb-ds-md" />
+
+  <SectionHeader
+    headingId="faq-heading"
+    as="h1"
+    clock="63:00"
+    label="FAQ"
+    title="Frequently asked questions"
+    subtitle="Plain answers on kit, data, compliance, the 2027 pilot, and support. Everything here matches our public brand copy."
+  />
+
+  <div class="container-kinetra mt-ds-section">
+    <div class="flex flex-col lg:flex-row gap-ds-lg items-start">
+      <div class="flex-none w-full lg:w-64">
+        <h3 id="faq-topics-label" class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink/75 m-0 mb-ds-sm">
+          Topics
+        </h3>
+        <nav aria-labelledby="faq-topics-label" class="flex flex-col gap-ds-xs">
+          {
+            categories.map((cat) => (
+              <a
+                href={`#faq-group-${cat.key.toLowerCase()}`}
+                class="inline-flex min-h-[44px] items-center gap-ds-sm rounded-sm px-ds-md py-ds-xs text-body-sm font-medium no-underline text-ink hover:bg-canvas-soft hover:text-primary transition-colors motion-reduce:transition-none"
+              >
+                {cat.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+
+      <div class="flex-1">
+        <div class="relative mb-ds-lg">
+          <label for="faq-search" class="text-body-sm font-semibold text-ink mb-ds-xs block">Search the FAQ</label>
+          <div class="flex gap-ds-xs">
+            <input
+              id="faq-search"
+              type="search"
+              placeholder="Ask a question…"
+              class="w-full min-h-[44px] rounded-input bg-canvas px-ds-md py-ds-sm text-body text-ink border border-hairline focus:border-primary"
+              aria-controls="faq-results"
+            />
+            <button
+              id="faq-clear"
+              type="button"
+              hidden
+              class="min-h-[44px] min-w-[44px] shrink-0 inline-flex items-center justify-center rounded-full border border-hairline bg-canvas text-ink cursor-pointer hover:bg-canvas-soft"
+            >
+              <span aria-hidden="true">×</span>
+              <span class="sr-only">Clear search</span>
+            </button>
+          </div>
+          <p id="faq-search-hint" class="m-0 mt-ds-xs text-caption text-ink/60">
+            Search matches question and answer text across all topics.
+          </p>
+        </div>
+
+        <div id="faq-results" class="space-y-ds-lg" aria-live="polite">
+          {
+            categories.map((cat) => {
+              const items = entriesByCategory[cat.key].map((e) => ({
+                id: e.id,
+                question: e.question,
+                answer: e.answer,
+                category: cat.label,
+              }));
+              return (
+                <section id={`faq-group-${cat.key.toLowerCase()}`} aria-labelledby={`faq-group-title-${cat.key.toLowerCase()}`}>
+                  <h2 id={`faq-group-title-${cat.key.toLowerCase()}`} class="font-display text-[1.75rem] sm:text-[2.1875rem] font-bold text-ink m-0 mb-ds-md">
+                    {cat.label}
+                  </h2>
+                  <Accordion items={items} />
+                </section>
+              );
+            })
+          }
+        </div>
+
+        <p id="faq-empty" hidden class="text-body text-ink/60 text-center py-ds-section">
+          No questions match your search. Try different words.
+        </p>
+
+        <p class="mt-ds-lg m-0 text-caption text-ink/60 font-mono">
+          Schema: this page publishes FAQPage JSON-LD so the questions and answers appear in search results.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const faqData = JSON.parse(document.getElementById('faq-json-data')?.textContent ?? '[]');
+    const searchInput = document.getElementById('faq-search');
+    const clearBtn = document.getElementById('faq-clear');
+    const groups = document.querySelectorAll<HTMLElement>('[id^="faq-group-"]');
+    const empty = document.getElementById('faq-empty');
+    const results = document.getElementById('faq-results');
+
+    (() => {
+    if (!searchInput || !groups.length) return;
+
+    function renderMatches(query) {
+      const term = query.toLowerCase().trim();
+      let matchCount = 0;
+
+      groups.forEach((group) => {
+        const items = group.querySelectorAll<HTMLElement>('details');
+        let groupMatches = 0;
+
+        items.forEach((item) => {
+          const entry = faqData.find((e) => e.id === item.id);
+          const text = `${entry?.question ?? ''} ${entry?.answer ?? ''}`.toLowerCase();
+          const visible = !term || text.includes(term);
+
+          if (visible) {
+            item.hidden = false;
+            groupMatches += 1;
+            matchCount += 1;
+            if (term) {
+              item.setAttribute('data-match', '');
+            } else {
+              item.removeAttribute('data-match');
+            }
+          } else {
+            item.hidden = true;
+          }
+        });
+
+        group.hidden = groupMatches === 0 && term !== '';
+      });
+
+      empty.hidden = matchCount > 0 || term === '';
+      clearBtn.hidden = !term;
+      results?.setAttribute('data-filter', term || '');
+    }
+
+    searchInput.addEventListener('input', (event) => {
+      renderMatches((event.target as HTMLInputElement).value);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      renderMatches('');
+      searchInput.focus();
+    });
+  })();
+  </script>
+
+  <script id="faq-json-data" type="application/json">
+${JSON.stringify(FAQ_ENTRIES)}
+  </script>
+</BaseLayout>

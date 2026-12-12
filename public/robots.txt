@@ -1,0 +1,24 @@
+# KINETRA. robots.txt
+# Generated at build time
+
+User-agent: *
+Allow: /
+
+# Disallow private/auth/shop routes
+Disallow: /cart
+Disallow: /checkout
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /logout
+Disallow: /account
+Disallow: /dashboard
+Disallow: /order/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://kinetra.sport/sitemap-index.xml
+
+# Crawl-delay (optional, polite)
+Crawl-delay: 10

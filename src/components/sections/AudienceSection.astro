@@ -1,0 +1,53 @@
+---
+import Card from '../ui/Card.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const sports = ['Football', 'Basketball', 'Rugby', "Women's sport"] as const;
+---
+
+<section aria-labelledby="who-it-is-for-heading" class="bg-canvas py-ds-section sm:py-16" data-reveal>
+  <div class="container-kinetra flex flex-col gap-ds-xxl">
+    <SectionHeader
+      headingId="who-it-is-for-heading"
+      clock="27:00"
+      label="WHO IT IS FOR"
+      title="Athletes first, then clubs."
+      subtitle="Built for multi-sport demands with dedicated focus on players who invest in their own game."
+    />
+
+    <!-- Four Sport Chips -->
+    <ul class="m-0 flex list-none flex-wrap gap-ds-sm p-0" aria-label="Supported sports">
+      {
+        sports.map((sport) => (
+          <li class="inline-flex min-h-[40px] items-center gap-ds-xs rounded-full bg-blue-soft px-ds-lg py-ds-xs text-body-sm font-semibold text-primary">
+            <span class="size-2 rounded-full bg-primary" aria-hidden="true"></span>
+            <span>{sport}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Two-Column Phase 1 and Phase 2 -->
+    <div class="grid grid-cols-1 gap-ds-md md:grid-cols-2">
+      <Card variant="pastel-blue" radius="xl" padding="section" class="flex flex-col gap-ds-sm">
+        <p class="m-0 font-mono text-eyebrow font-bold uppercase tracking-wider text-primary">
+          PHASE 1 / INDIVIDUAL ATHLETES
+        </p>
+        <h3 class="m-0 font-display text-heading-md text-ink">Semi-pro and pro players</h3>
+        <p class="m-0 text-body text-ink/85">
+          Individual semi-pro and pro athletes who buy their own tech, in football, basketball and rugby, with a focus on women's teams.
+        </p>
+      </Card>
+
+      <Card variant="soft" radius="xl" padding="section" class="flex flex-col gap-ds-sm">
+        <p class="m-0 font-mono text-eyebrow font-bold uppercase tracking-wider text-ink/75">
+          PHASE 2 / ORGANIZATIONS
+        </p>
+        <h3 class="m-0 font-display text-heading-md text-ink">Clubs, academies, sports universities</h3>
+        <p class="m-0 text-body text-ink/85">
+          Multi-athlete kits, shared team dashboards, and sports university research workflows rolling out after pilot validation.
+        </p>
+      </Card>
+    </div>
+  </div>
+</section>

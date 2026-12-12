@@ -1,0 +1,411 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Card from '../components/ui/Card.astro';
+import DraftLawyerBanner from '../components/ui/DraftLawyerBanner.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Badge from '../components/ui/Badge.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import { SITE_CONFIG, COMPLIANCE_COPY } from '../lib/brand';
+
+const LAST_UPDATED = '2026-12-10';
+
+const privacySections = [
+  {
+    id: 'controller',
+    title: '1. Data controller',
+    content: `
+      <p class="m-0 mb-ds-md">KINETRA Student Start-up Project ("KINETRA.", "we", "us", "our") is the data controller for personal data processed through our website, mobile application, web platform, and hardware products.</p>
+      <p class="m-0"><strong>Contact:</strong> <a href="mailto:${SITE_CONFIG.contactEmail}" class="text-primary underline hover:no-underline">${SITE_CONFIG.contactEmail}</a></p>
+      <p class="m-0 mt-ds-sm"><strong>Legal entity:</strong> ${SITE_CONFIG.legalName}</p>
+      <p class="m-0"><strong>Address:</strong> Unit placeholder, City placeholder, Country placeholder</p>
+    `,
+  },
+  {
+    id: 'data-categories',
+    title: '2. Categories of personal data we collect',
+    content: `
+      <p class="m-0 mb-ds-md">We collect only data necessary to provide the KINETRA. service — generating your replays, workload insights, and enabling athlete-controlled sharing.</p>
+      <div class="space-y-ds-md">
+        <div>
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">Biometric & performance data</h3>
+          <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+            <li><strong>GPS:</strong> Position, speed, distance, acceleration (10–25 Hz multi-constellation)</li>
+            <li><strong>Motion & impact:</strong> 9-axis IMU data (accelerometer, gyroscope, magnetometer), high-g impact events</li>
+            <li><strong>Heart rate:</strong> ECG-grade chest-band electrodes, RR intervals, derived HRV</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">Video data</h3>
+          <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+            <li><strong>First-person video:</strong> 4K wide-angle chest camera footage during sessions</li>
+            <li><strong>Synchronization metadata:</strong> Frame-accurate timestamps linking video to sensor data</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">Account & profile data</h3>
+          <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+            <li>Email address, name, date of birth, sport, position, team/club affiliation</li>
+            <li>Authentication credentials (hashed), session tokens, preferences</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">Usage & technical data</h3>
+          <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+            <li>App/platform interaction logs, error reports, device info, IP address (anonymized)</li>
+            <li>Cloudflare Web Analytics: aggregated, non-personal usage metrics (no cookies)</li>
+          </ul>
+        </div>
+      </div>
+    `,
+  },
+  {
+    id: 'purposes-bases',
+    title: '3. Purposes & legal bases (GDPR Art. 6)',
+    content: `
+      <div class="space-y-ds-md">
+        <div class="rounded-lg bg-blue-soft p-ds-md">
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">Contract performance (Art. 6(1)(b))</h3>
+          <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+            <li>Generating your replays and workload insights</li>
+            <li>Syncing video with sensor data</li>
+            <li>Providing the mobile app and web platform</li>
+            <li>Firmware updates and device management</li>
+          </ul>
+        </div>
+        <div class="rounded-lg bg-canvas-soft p-ds-md">
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">Consent (Art. 6(1)(a))</h3>
+          <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+            <li>Sharing your data with coaches, scouts, or teammates (explicit, revocable)</li>
+            <li>Optional: receiving product updates and pilot communications</li>
+          </ul>
+        </div>
+        <div class="rounded-lg bg-blue-soft p-ds-md">
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">Legitimate interest (Art. 6(1)(f))</h3>
+          <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+            <li>Security monitoring and fraud prevention</li>
+            <li>Improving sensor-fusion algorithms (pseudonymized, aggregated)</li>
+            <li>Essential service communications (security, billing, legal)</li>
+          </ul>
+        </div>
+        <div class="rounded-lg bg-accent-purple-soft p-ds-md">
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">Legal obligation (Art. 6(1)(c))</h3>
+          <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+            <li>Accounting, tax, and consumer protection records</li>
+            <li>Responding to lawful authority requests</li>
+          </ul>
+        </div>
+        <div class="rounded-lg bg-accent-purple-soft p-ds-md">
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">Vital interests (Art. 6(1)(d)) — rare</h3>
+          <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+            <li>Emergency safety situations (e.g., detected severe impact + no movement)</li>
+          </ul>
+        </div>
+      </div>
+    `,
+  },
+  {
+    id: 'data-wallet',
+    title: '4. Your data wallet — athlete ownership',
+    content: `
+      <p class="m-0 mb-ds-md">KINETRA. implements a <strong>personal data wallet</strong> model. You are the controller of your video and biometric data. We are the processor.</p>
+      <div class="space-y-ds-md">
+        <div class="rounded-lg border border-hairline bg-canvas p-ds-md">
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">What this means</h3>
+          <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+            <li>Your recordings never leave your wallet without your explicit action</li>
+            <li>Sharing is <strong>opt-in, granular, and revocable</strong> — per session, per recipient</li>
+            <li>Coaches, scouts, and teammates see only what you choose to share</li>
+            <li>We cannot access your wallet contents for marketing or profiling</li>
+          </ul>
+        </div>
+        <div class="rounded-lg border border-hairline bg-canvas p-ds-md">
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">Technical implementation</h3>
+          <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+            <li>End-to-end encryption for stored video and biometric streams</li>
+            <li>Access keys derived from your authentication — we cannot decrypt</li>
+            <li>Sharing creates time-limited, revocable access tokens</li>
+            <li>Audit log of every share, view, and revocation</li>
+          </ul>
+        </div>
+      </div>
+    `,
+  },
+  {
+    id: 'retention',
+    title: '5. Retention periods',
+    content: `
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-body-sm">
+          <thead>
+            <tr class="border-b border-hairline">
+              <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs pr-ds-lg">Data category</th>
+              <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs pr-ds-lg">Retention</th>
+              <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs">Basis</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            <tr>
+              <td class="py-ds-sm pr-ds-lg font-medium text-ink">Session video & biometric streams</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">Until you delete (default: 2 years inactive)</td>
+              <td class="py-ds-sm text-ink/85">Contract + consent</td>
+            </tr>
+            <tr>
+              <td class="py-ds-sm pr-ds-lg font-medium text-ink">Derived workload metrics & replays</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">Until you delete (default: 5 years)</td>
+              <td class="py-ds-sm text-ink/85">Contract</td>
+            </tr>
+            <tr>
+              <td class="py-ds-sm pr-ds-lg font-medium text-ink">Account & profile data</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">Duration of account + 30 days after closure</td>
+              <td class="py-ds-sm text-ink/85">Contract</td>
+            </tr>
+            <tr>
+              <td class="py-ds-sm pr-ds-lg font-medium text-ink">Sharing audit logs</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">5 years from last action</td>
+              <td class="py-ds-sm text-ink/85">Legitimate interest</td>
+            </tr>
+            <tr>
+              <td class="py-ds-sm pr-ds-lg font-medium text-ink">Security & error logs</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">90 days (anonymized after 30 days)</td>
+              <td class="py-ds-sm text-ink/85">Legitimate interest</td>
+            </tr>
+            <tr>
+              <td class="py-ds-sm pr-ds-lg font-medium text-ink">Billing / order records</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">7 years (legal requirement)</td>
+              <td class="py-ds-sm text-ink/85">Legal obligation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-ds-md text-caption text-ink/80 m-0">You can request earlier deletion at any time via your data wallet or by emailing us.</p>
+    `,
+  },
+  {
+    id: 'rights',
+    title: '6. Your rights (GDPR Chapter III)',
+    content: `
+      <div class="grid gap-ds-md md:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-md border border-hairline bg-canvas p-ds-lg shadow-pill">
+          <h3 class="font-semibold text-ink m-0 mb-ds-sm">Access & portability</h3>
+          <p class="text-body-sm text-ink/85 m-0">Request a copy of all your data in machine-readable format (JSON/CSV/GPX/MP4).</p>
+        </div>
+        <div class="rounded-md border border-hairline bg-canvas p-ds-lg shadow-pill">
+          <h3 class="font-semibold text-ink m-0 mb-ds-sm">Rectification</h3>
+          <p class="text-body-sm text-ink/85 m-0">Correct inaccurate profile or session metadata.</p>
+        </div>
+        <div class="rounded-md border border-hairline bg-canvas p-ds-lg shadow-pill">
+          <h3 class="font-semibold text-ink m-0 mb-ds-sm">Erasure</h3>
+          <p class="text-body-sm text-ink/85 m-0">Delete your account and all associated data (subject to legal retention).</p>
+        </div>
+        <div class="rounded-md border border-hairline bg-canvas p-ds-lg shadow-pill">
+          <h3 class="font-semibold text-ink m-0 mb-ds-sm">Restriction</h3>
+          <p class="text-body-sm text-ink/85 m-0">Pause processing while a dispute is resolved.</p>
+        </div>
+        <div class="rounded-md border border-hairline bg-canvas p-ds-lg shadow-pill">
+          <h3 class="font-semibold text-ink m-0 mb-ds-sm">Objection</h3>
+          <p class="text-body-sm text-ink/85 m-0">Object to legitimate-interest processing (analytics, algorithm improvement).</p>
+        </div>
+        <div class="rounded-md border border-hairline bg-canvas p-ds-lg shadow-pill">
+          <h3 class="font-semibold text-ink m-0 mb-ds-sm">Withdraw consent</h3>
+          <p class="text-body-sm text-ink/85 m-0">Revoke sharing permissions or marketing consent anytime.</p>
+        </div>
+      </div>
+      <div class="mt-ds-lg rounded-lg bg-blue-soft p-ds-md">
+        <p class="m-0 text-body-sm text-primary"><strong>How to exercise:</strong> Use the Data Wallet in the app/web platform, or email <a href="mailto:${SITE_CONFIG.contactEmail}" class="underline hover:no-underline">${SITE_CONFIG.contactEmail}</a>. We respond within 30 days.</p>
+      </div>
+    `,
+  },
+  {
+    id: 'minors',
+    title: '7. Extra protection for minors',
+    content: `
+      <div class="space-y-ds-md">
+        <div class="rounded-lg border-l-4 border-accent-purple bg-accent-purple-soft p-ds-md">
+          <h3 class="font-semibold text-ink m-0 mb-ds-xs">Guardian consent &amp; age limits</h3>
+          <p class="text-body-sm text-ink/85 m-0">Users under 16 cannot register an independent account. Athletes aged 16–17 must provide a parent or guardian email, and the account remains limited until verified guardian confirmation.</p>
+        </div>
+        <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+          <li>Age verification at registration (date of birth + guardian email)</li>
+          <li>Guardian receives separate consent flow with full transparency</li>
+          <li>Guardian can view, restrict, or revoke all sharing at any time</li>
+          <li>No profiling, automated decision-making, or marketing to minors</li>
+          <li>Data minimized: only essential biometric + video for replay generation</li>
+          <li>Right to erasure strengthened: guardian can request full deletion anytime</li>
+        </ul>
+      </div>
+    `,
+  },
+  {
+    id: 'processors',
+    title: '8. Processors & subprocessors',
+    content: `
+      <p class="m-0 mb-ds-md">We use carefully selected subprocessors. All have DPAs in place and provide GDPR-compliant safeguards.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-body-sm">
+          <thead>
+            <tr class="border-b border-hairline">
+              <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs pr-ds-lg">Processor</th>
+              <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs pr-ds-lg">Purpose</th>
+              <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs pr-ds-lg">Location</th>
+              <th class="font-mono text-eyebrow font-bold uppercase tracking-wider text-ink pb-ds-xs">Safeguards</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            <tr>
+              <td class="py-ds-sm pr-ds-lg font-medium text-ink">Supabase</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">Auth, database, storage, edge functions</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">EU (Frankfurt)</td>
+              <td class="py-ds-sm text-ink/85">Standard Contractual Clauses</td>
+            </tr>
+            <tr>
+              <td class="py-ds-sm pr-ds-lg font-medium text-ink">Cloudflare</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">Workers, Pages, R2, Analytics, Images</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">Global (EU edge caching)</td>
+              <td class="py-ds-sm text-ink/85">DPA + SCCs</td>
+            </tr>
+            <tr>
+              <td class="py-ds-sm pr-ds-lg font-medium text-ink">Resend</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">Transactional email (notifications, auth)</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">US (with EU hosting option)</td>
+              <td class="py-ds-sm text-ink/85">SCCs + EU data residency</td>
+            </tr>
+            <tr>
+              <td class="py-ds-sm pr-ds-lg font-medium text-ink">Stripe</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">Payments (future — currently placeholder)</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">Global</td>
+              <td class="py-ds-sm text-ink/85">DPA + PCI DSS</td>
+            </tr>
+            <tr>
+              <td class="py-ds-sm pr-ds-lg font-medium text-ink">[Analytics provider placeholder]</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">Product analytics (opt-in only)</td>
+              <td class="py-ds-sm pr-ds-lg text-ink/85">[TBD]</td>
+              <td class="py-ds-sm text-ink/85">[TBD]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-ds-md text-caption text-ink/80 m-0">This list is updated before any new processor is engaged. Check <a href="/privacy" class="text-primary underline hover:no-underline">this page</a> for the current version.</p>
+    `,
+  },
+  {
+    id: 'transfers',
+    title: '9. International transfers',
+    content: `
+      <p class="m-0 mb-ds-md">Some subprocessors (Cloudflare, Resend, Stripe) may process data outside the EEA. We ensure adequacy via:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+        <li>EU Standard Contractual Clauses (2021/914) with all non-EEA processors</li>
+        <li>Supplementary measures where required (encryption, access controls)</li>
+        <li>EU data residency options preferred (Supabase EU, Cloudflare EU edge)</li>
+        <li>No transfers to jurisdictions without adequate safeguards</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'security',
+    title: '10. Security measures',
+    content: `
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+        <li>End-to-end encryption for video and biometric streams in your data wallet</li>
+        <li>TLS 1.3 for all data in transit</li>
+        <li>Encrypted at rest (AES-256) for all stored data</li>
+        <li>Row-level security (RLS) in Supabase — athlete data isolated by design</li>
+        <li>Regular penetration testing and dependency scanning</li>
+        <li>Incident response plan with 72-hour breach notification</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'changes',
+    title: '11. Changes to this policy',
+    content: `
+      <p class="m-0 mb-ds-md">We may update this policy as our product evolves or regulations change. Material changes will be communicated via:</p>
+      <ul class="list-disc list-inside text-body-sm text-ink/85 m-0 space-y-ds-xs">
+        <li>In-app notification and email (for registered athletes)</li>
+        <li>Prominent notice on this page for 30 days</li>
+        <li>Updated "Last updated" date above</li>
+      </ul>
+      <p class="mt-ds-md m-0 text-body-sm text-ink/85">Continued use after notice constitutes acceptance. You may withdraw consent and delete your account at any time.</p>
+    `,
+  },
+  {
+    id: 'contact',
+    title: '12. Contact & supervisory authority',
+    content: `
+      <div class="space-y-ds-sm">
+        <p class="m-0"><strong>Data Protection Officer (placeholder):</strong> <a href="mailto:${SITE_CONFIG.contactEmail}" class="text-primary underline hover:no-underline">${SITE_CONFIG.contactEmail}</a></p>
+        <p class="m-0"><strong>Postal:</strong> KINETRA Student Start-up Project, Unit placeholder, City placeholder, Country placeholder</p>
+        <p class="m-0 mt-ds-md">You have the right to lodge a complaint with your national Data Protection Authority (e.g., <a href="https://www.dataprotection.ie/" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:no-underline">Data Protection Commission Ireland</a>).</p>
+      </div>
+    `,
+  },
+];
+
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="GDPR-first privacy policy for KINETRA. Athlete personal data wallet principles, data categories (GPS, motion, heart rate, video), purposes, legal bases, retention, rights, extra protection for minors, and processor list."
+  ogImage="/og-kinetra.svg"
+>
+  <div class="bg-canvas py-ds-section sm:py-16">
+    <div class="container-kinetra flex flex-col gap-ds-xxl max-w-4xl">
+      <Breadcrumb currentPath="/privacy" />
+      <DraftLawyerBanner />
+
+<!-- Hero -->
+      <SectionHeader
+        clock="00:00"
+        label="LEGAL / PRIVACY"
+        title="GDPR-first athlete data privacy"
+        subtitle="Athletes stay in control of their video and biometric data, with strict GDPR compliance and extra safeguards for minors."
+        as="h1"
+      />
+
+      <p class="font-mono text-eyebrow font-semibold text-primary m-0 mb-ds-lg">Last updated: {LAST_UPDATED}</p>
+
+      <!-- Table of Contents -->
+      <Card variant="paper" radius="lg" padding="xl" class="border-hairline">
+        <h2 class="font-display text-heading-md font-bold text-ink m-0 mb-ds-md">Table of contents</h2>
+        <nav aria-label="Privacy policy sections">
+          <ul class="list-none m-0 p-0 space-y-ds-xs columns-1 sm:columns-2 lg:columns-3">
+            {privacySections.map((section) => (
+              <li>
+                <a href={`#${section.id}`} class="text-body-sm text-primary no-underline hover:underline">
+                  {section.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Card>
+
+      <!-- Sections -->
+      <div class="space-y-ds-xxl">
+        {privacySections.map((section) => (
+          <section id={section.id} aria-labelledby={`${section.id}-heading`} class="scroll-mt-24">
+            <h2 id={`${section.id}-heading`} class="font-display text-heading-lg font-bold text-ink m-0 mb-ds-lg">
+              {section.title}
+            </h2>
+            <div class="prose prose-ink max-w-none" set:html={section.content} />
+          </section>
+        ))}
+      </div>
+
+      <!-- Compliance Footer Note -->
+      <div class="rounded-md bg-canvas-soft p-ds-lg border border-hairline mt-ds-xl">
+        <div class="grid gap-ds-sm text-caption text-ink/80">
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Student start-up project:</strong> {COMPLIANCE_COPY.studentProjectNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Important notice:</strong> {COMPLIANCE_COPY.nonMedicalNotice} {COMPLIANCE_COPY.privacyNotice}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-ink">Last updated:</strong> {LAST_UPDATED}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

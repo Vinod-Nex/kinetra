@@ -1,0 +1,32 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import AccountPortal from '../components/auth/AccountPortal';
+
+const user = Astro.locals.user;
+if (!user) {
+  return Astro.redirect('/login?next=%2Faccount', 302);
+}
+---
+
+<BaseLayout
+  title="Account & Data Wallet"
+  description="Manage your KINETRA. athlete profile, hardware kits, orders, and GDPR personal data wallet controls."
+  noIndex
+>
+  <section class="bg-canvas py-ds-section">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <SectionHeader
+        as="h1"
+        clock="56:00"
+        label="PERSONAL DATA WALLET"
+        title="Your KINETRA. account"
+        subtitle="Manage profile details, active sessions, registered vests, reservation orders, and GDPR sharing permissions."
+      />
+
+      <AccountPortal client:load initialUser={user} csrfToken={Astro.locals.csrfToken} />
+    </div>
+  </section>
+</BaseLayout>

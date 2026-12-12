@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import SetupStepper from '../components/sections/SetupStepper.astro';
+import SetupTroubleshooting from '../components/sections/SetupTroubleshooting.astro';
+import DeviceStatusPanel from '../components/ui/DeviceStatusPanel.tsx';
+import PhoneFrame from '../components/ui/PhoneFrame.astro';
+---
+
+<BaseLayout
+  title="Vest & App Setup"
+  description="Pair your KINETRA. chest camera and back sensor pod via Bluetooth and Wi-Fi. Guided 8-step setup with live device status simulator."
+>
+  <!-- Hero & Guided 8-Step Setup -->
+  <section class="bg-canvas py-ds-section">
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <SectionHeader
+        as="h1"
+        clock="24:00"
+        label="HARDWARE SETUP"
+        title="Connect your kit"
+        subtitle="Guided onboarding showing how your vest, chest camera, chest band, and mobile companion app pair over Bluetooth and Wi-Fi. Hardware-specific details not confirmed yet remain marked To be confirmed."
+      />
+
+      <SetupStepper />
+    </div>
+  </section>
+
+  <!-- Part 2: Live Device Status Simulator + Synced PhoneFrame -->
+  <section
+    id="device-status"
+    class="bg-canvas-soft py-ds-section no-print"
+    aria-labelledby="device-status-heading"
+  >
+    <div class="container-kinetra flex flex-col gap-ds-xl">
+      <SectionHeader
+        headingId="device-status-heading"
+        clock="30:00"
+        label="DEVICE SIMULATOR"
+        title="Simulate live kit connection states"
+        subtitle="Test searching, connected, weak signal, error, and off states across all six modules and watch the phone mockup update together."
+      />
+
+      <div class="grid grid-cols-1 gap-ds-xl lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-7">
+          <DeviceStatusPanel client:load />
+        </div>
+
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <PhoneFrame screen="home" channel="phone-screen-change" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Part 3: 10 Troubleshooting Issues & Contact Support -->
+  <div class="container-kinetra pb-ds-section no-print">
+    <SetupTroubleshooting />
+  </div>
+
+  <style>
+    @media print {
+      header,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</BaseLayout>

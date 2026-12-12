@@ -1,0 +1,33 @@
+---
+export interface Props {
+  variant?: 'illustrative' | 'pilot' | 'coming-soon' | 'purple';
+  label?: string;
+  class?: string;
+}
+
+const { variant = 'illustrative', label, class: className = '' } = Astro.props;
+
+const defaultLabels: Record<NonNullable<Props['variant']>, string> = {
+  illustrative: 'Illustrative',
+  pilot: 'Pilot',
+  'coming-soon': 'Coming soon',
+  purple: 'AI insight',
+};
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  illustrative: 'bg-blue-soft text-primary',
+  pilot: 'bg-blue-soft text-primary',
+  'coming-soon': 'bg-canvas-soft text-ink border border-hairline',
+  purple: 'bg-accent-purple-soft text-ink',
+};
+
+const text = label ?? defaultLabels[variant];
+---
+
+<span
+  class={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-ds-sm py-ds-xxs text-caption font-semibold leading-none ${variantClasses[variant]} ${className}`.trim()}
+>
+  {variant === 'pilot' && <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>}
+  {variant === 'purple' && <span class="size-1.5 rounded-full bg-accent-purple" aria-hidden="true"></span>}
+  {text}
+</span>

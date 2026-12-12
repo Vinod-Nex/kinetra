@@ -1,0 +1,329 @@
+---
+import Badge from '../ui/Badge.astro';
+import Card from '../ui/Card.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const nodes = [
+  {
+    id: 'vest',
+    num: '01',
+    title: 'Vest + AI camera',
+    subtitle: 'IoT sensors, edge AI',
+    line1: 'IoT sensors',
+    line2: 'Edge AI on chest cam',
+    explanation:
+      'The vest captures 10–25 Hz GPS, 9-axis motion, high-g impacts, and chest-band heart rate, while the 4K chest AI camera runs edge AI on the player’s first-person view.',
+  },
+  {
+    id: 'mobile',
+    num: '02',
+    title: 'Mobile app',
+    subtitle: 'live metrics via Bluetooth, video via Wi-Fi',
+    line1: 'Bluetooth live metrics',
+    line2: 'Wi-Fi video upload',
+    explanation:
+      'Live metrics stream via Bluetooth to the mobile app during or right after play, and full 4K match video uploads over Wi-Fi.',
+  },
+  {
+    id: 'cloud',
+    num: '03',
+    title: 'Cloud AI platform',
+    subtitle: 'sync, computer vision, digital twin',
+    line1: 'Sync & computer vision',
+    line2: 'Athlete digital twin',
+    explanation:
+      'Fuses video and sensor streams second by second, detects teammates and open passing lanes with computer vision, and updates each athlete’s digital twin.',
+  },
+  {
+    id: 'dashboard',
+    num: '04',
+    title: 'App + web dashboard',
+    subtitle: 'replay, metrics, AI advice',
+    line1: 'Replay & metrics',
+    line2: 'Personal AI advice',
+    explanation:
+      'Athletes review personal replays in the mobile app; coaches and teams view shared replays, metrics, and workload insights on the web dashboard.',
+  },
+  {
+    id: 'people',
+    num: '05',
+    title: 'Athlete and coach',
+    subtitle: 'decide, share, own their data',
+    line1: 'Decide & share',
+    line2: 'Own their data',
+    explanation:
+      'Human-centric by design: athletes and coaches make the sporting decisions, and athletes own their data in a personal data wallet with full revoke control.',
+  },
+] as const;
+---
+
+<section aria-labelledby="arch-heading" class="bg-canvas py-ds-section sm:py-16" data-arch-diagram>
+  <div class="container-kinetra">
+    <Card variant="pastel-blue" radius="xl" padding="section" class="flex flex-col gap-ds-xxl">
+      <SectionHeader
+        headingId="arch-heading"
+        clock="27:00"
+        label="PLATFORM ARCHITECTURE"
+        title="Five steps from sensor to decision"
+        subtitle="Click or tap any node in the interactive SVG diagram to read what happens at each step."
+      />
+
+      <div class="rounded-md border border-hairline bg-canvas p-ds-md shadow-card sm:p-ds-xl">
+        <!-- Mobile Vertical Interactive SVG (< md, designed cleanly for 360px screens) -->
+        <svg
+          viewBox="0 0 310 560"
+          width="310"
+          height="560"
+          class="mx-auto block h-auto w-full max-w-[310px] md:hidden"
+          role="group"
+          aria-label="Interactive KINETRA system architecture diagram"
+        >
+          {
+            nodes.map((node, idx) => {
+              const y = 10 + idx * 110;
+              return (
+                <>
+                  <g
+                    data-arch-node={node.id}
+                    tabindex="0"
+                    role="button"
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                    aria-controls="arch-node-detail"
+                    class="cursor-pointer"
+                  >
+                    <rect
+                      x="8"
+                      y={y}
+                      width="294"
+                      height="86"
+                      rx="16"
+                      data-arch-box={node.id}
+                      fill={idx === 0 ? '#1868db' : '#f0f1f2'}
+                      stroke={idx === 0 ? '#1868db' : '#e4e2e7'}
+                      stroke-width="2"
+                    />
+                    <text
+                      x="24"
+                      y={y + 28}
+                      data-arch-title={node.id}
+                      fill={idx === 0 ? '#ffffff' : '#292a2e'}
+                      font-family="sans-serif"
+                      font-size="14"
+                      font-weight="700"
+                    >
+                      {node.num} {node.title}
+                    </text>
+                    {' '}
+                    <text
+                      x="24"
+                      y={y + 50}
+                      data-arch-sub={node.id}
+                      fill={idx === 0 ? '#e9f2fe' : '#292a2e'}
+                      font-family="monospace"
+                      font-size="11"
+                    >
+                      {node.line1}
+                    </text>
+                    {' '}
+                    <text
+                      x="24"
+                      y={y + 68}
+                      data-arch-sub2={node.id}
+                      fill={idx === 0 ? '#e9f2fe' : '#292a2e'}
+                      font-family="monospace"
+                      font-size="11"
+                    >
+                      {node.line2}
+                    </text>
+                  </g>
+                  {idx < nodes.length - 1 && (
+                    <g aria-hidden="true">
+                      <line
+                        x1="155"
+                        y1={y + 86}
+                        x2="155"
+                        y2={y + 108}
+                        stroke="#1868db"
+                        stroke-width="2.5"
+                        stroke-dasharray="4 3"
+                      />
+                      <polygon points={`150,${y + 103} 155,${y + 110} 160,${y + 103}`} fill="#1868db" />
+                    </g>
+                  )}
+                </>
+              );
+            })
+          }
+        </svg>
+
+        <!-- Desktop Horizontal Interactive SVG (md+) -->
+        <svg
+          viewBox="0 0 1020 184"
+          width="1020"
+          height="184"
+          class="hidden h-auto w-full md:block"
+          role="group"
+          aria-label="Interactive KINETRA system architecture diagram"
+        >
+          {
+            nodes.map((node, idx) => {
+              const x = 8 + idx * 204;
+              return (
+                <>
+                  <g
+                    data-arch-node={node.id}
+                    tabindex="0"
+                    role="button"
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                    aria-controls="arch-node-detail"
+                    class="cursor-pointer"
+                  >
+                    <rect
+                      x={x}
+                      y="20"
+                      width="182"
+                      height="142"
+                      rx="20"
+                      data-arch-box={node.id}
+                      fill={idx === 0 ? '#1868db' : '#f0f1f2'}
+                      stroke={idx === 0 ? '#1868db' : '#e4e2e7'}
+                      stroke-width="2"
+                    />
+                    <text
+                      x={x + 16}
+                      y="50"
+                      data-arch-num={node.id}
+                      fill={idx === 0 ? '#e9f2fe' : '#1868db'}
+                      font-family="monospace"
+                      font-size="12"
+                      font-weight="700"
+                    >
+                      {node.num}
+                    </text>
+                    {' '}
+                    <text
+                      x={x + 16}
+                      y="78"
+                      data-arch-title={node.id}
+                      fill={idx === 0 ? '#ffffff' : '#292a2e'}
+                      font-family="sans-serif"
+                      font-size="13.5"
+                      font-weight="700"
+                    >
+                      {node.title}
+                    </text>
+                    {' '}
+                    <text
+                      x={x + 16}
+                      y="108"
+                      data-arch-sub={node.id}
+                      fill={idx === 0 ? '#e9f2fe' : '#292a2e'}
+                      font-family="monospace"
+                      font-size="10.5"
+                    >
+                      {node.line1}
+                    </text>
+                    {' '}
+                    <text
+                      x={x + 16}
+                      y="128"
+                      data-arch-sub2={node.id}
+                      fill={idx === 0 ? '#e9f2fe' : '#292a2e'}
+                      font-family="monospace"
+                      font-size="10.5"
+                    >
+                      {node.line2}
+                    </text>
+                  </g>
+                  {idx < nodes.length - 1 && (
+                    <g aria-hidden="true">
+                      <line x1={x + 182} y1="91" x2={x + 202} y2="91" stroke="#1868db" stroke-width="2.5" stroke-dasharray="4 3" />
+                      <polygon points={`${x + 196},86 ${x + 204},91 ${x + 196},96`} fill="#1868db" />
+                    </g>
+                  )}
+                </>
+              );
+            })
+          }
+        </svg>
+
+        <!-- Short Explanation Box updated on node click / keyboard select -->
+        <div
+          id="arch-node-detail"
+          aria-live="polite"
+          class="mt-ds-lg rounded-md border border-hairline bg-canvas-soft p-ds-xl"
+        >
+          {
+            nodes.map((node, idx) => (
+              <div data-arch-detail={node.id} hidden={idx !== 0} class="flex flex-col gap-ds-xs">
+                <div class="flex flex-wrap items-center gap-ds-sm">
+                  <Badge variant="illustrative" label={`Stage ${node.num}`} />
+                  <h3 class="m-0 font-display text-heading-md text-ink">{node.title}</h3>
+                  <span class="font-mono text-caption font-semibold text-primary">({node.subtitle})</span>
+                </div>
+                <p class="m-0 text-body text-ink/85">{node.explanation}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </Card>
+  </div>
+</section>
+
+<script>
+  const setupArchDiagram = () => {
+    const root = document.querySelector<HTMLElement>('[data-arch-diagram]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const nodeEls = root.querySelectorAll<SVGGElement>('[data-arch-node]');
+    const detailEls = root.querySelectorAll<HTMLElement>('[data-arch-detail]');
+
+    const selectNode = (id: string) => {
+      nodeEls.forEach((el) => {
+        const isCurrent = el.dataset.archNode === id;
+        el.setAttribute('aria-pressed', String(isCurrent));
+
+        const box = el.querySelector<SVGRectElement>(`[data-arch-box="${el.dataset.archNode}"]`);
+        const num = el.querySelector<SVGTextElement>(`[data-arch-num="${el.dataset.archNode}"]`);
+        const title = el.querySelector<SVGTextElement>(`[data-arch-title="${el.dataset.archNode}"]`);
+        const sub = el.querySelector<SVGTextElement>(`[data-arch-sub="${el.dataset.archNode}"]`);
+        const sub2 = el.querySelector<SVGTextElement>(`[data-arch-sub2="${el.dataset.archNode}"]`);
+
+        if (box) {
+          box.setAttribute('fill', isCurrent ? '#1868db' : '#f0f1f2');
+          box.setAttribute('stroke', isCurrent ? '#1868db' : '#e4e2e7');
+        }
+        if (num) num.setAttribute('fill', isCurrent ? '#e9f2fe' : '#1868db');
+        if (title) title.setAttribute('fill', isCurrent ? '#ffffff' : '#292a2e');
+        if (sub) sub.setAttribute('fill', isCurrent ? '#e9f2fe' : '#292a2e');
+        if (sub2) sub2.setAttribute('fill', isCurrent ? '#e9f2fe' : '#292a2e');
+      });
+
+      detailEls.forEach((panel) => {
+        panel.hidden = panel.dataset.archDetail !== id;
+      });
+    };
+
+    nodeEls.forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.archNode;
+        if (id) selectNode(id);
+      });
+      el.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          const id = el.dataset.archNode;
+          if (id) selectNode(id);
+        }
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupArchDiagram);
+  } else {
+    setupArchDiagram();
+  }
+</script>

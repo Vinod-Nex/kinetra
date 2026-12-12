@@ -1,0 +1,13 @@
+---
+import PhoneFrameReact, { type PhoneScreenType } from './PhoneFrame.tsx';
+
+export interface Props {
+  screen?: PhoneScreenType;
+  channel?: string;
+  class?: string;
+}
+
+const { screen = 'home', channel = 'phone-screen-change', class: className = '' } = Astro.props;
+---
+
+<PhoneFrameReact client:load screen={screen} channel={channel} className={className} />

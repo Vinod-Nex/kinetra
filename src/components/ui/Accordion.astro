@@ -1,0 +1,46 @@
+---
+export interface AccordionItem {
+  id?: string;
+  question: string;
+  answer: string;
+  category?: string;
+}
+
+export interface Props {
+  items: AccordionItem[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+---
+
+<div class={`flex flex-col gap-ds-sm ${className}`.trim()}>
+  {
+    items.map((item, idx) => (
+      <details
+        id={item.id ?? `faq-item-${idx}`}
+        class="group rounded-sm bg-canvas-soft border border-hairline open:border-primary/40 transition-colors motion-reduce:transition-none"
+      >
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-ds-md p-ds-xl text-body-lg font-semibold text-ink select-none [&::-webkit-details-marker]:hidden">
+          <span class="flex items-center gap-ds-sm">
+            {item.category && (
+              <span class="rounded-full bg-blue-soft px-ds-sm py-ds-xxs font-mono text-caption font-semibold uppercase tracking-wider text-primary">
+                {item.category}
+              </span>
+            )}
+            <span>{item.question}</span>
+          </span>
+          <span
+            aria-hidden="true"
+            class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-canvas border border-hairline font-mono text-body-sm text-primary transition-transform group-open:rotate-45 motion-reduce:transition-none"
+          >
+            +
+          </span>
+        </summary>
+        <div class="border-t border-hairline px-ds-xl pb-ds-xl pt-ds-md text-body text-ink">
+          <p class="m-0">{item.answer}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>
